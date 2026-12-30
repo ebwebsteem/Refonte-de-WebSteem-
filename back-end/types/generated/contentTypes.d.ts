@@ -443,6 +443,43 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAccueilAccueil extends Struct.SingleTypeSchema {
+  collectionName: 'accueil';
+  info: {
+    displayName: 'Accueil';
+    pluralName: 'accueils';
+    singularName: 'accueil';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    avis: Schema.Attribute.Component<'accueil.avis', false>;
+    blog: Schema.Attribute.Component<'accueil.blog', false>;
+    capCroissance: Schema.Attribute.Component<'accueil.cap-croissance', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    equipe: Schema.Attribute.Component<'accueil.equipe', false>;
+    fin: Schema.Attribute.Component<'accueil.fin', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::accueil.accueil'
+    > &
+      Schema.Attribute.Private;
+    logos: Schema.Attribute.Component<'accueil.logos', false>;
+    ouverture: Schema.Attribute.Component<'accueil.ouverture', false>;
+    projets: Schema.Attribute.Component<'accueil.projets', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    services: Schema.Attribute.Component<'accueil.services', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
@@ -1409,6 +1446,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::accueil.accueil': ApiAccueilAccueil;
       'api::article.article': ApiArticleArticle;
       'api::avis-client.avis-client': ApiAvisClientAvisClient;
       'api::category.category': ApiCategoryCategory;

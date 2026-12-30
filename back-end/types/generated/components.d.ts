@@ -1,5 +1,115 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface AccueilAvis extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_avis';
+  info: {
+    displayName: 'Avis';
+  };
+  attributes: {
+    photo: Schema.Attribute.Media<'images'>;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilBlog extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_blogs';
+  info: {
+    displayName: 'Blog';
+  };
+  attributes: {
+    texteLien: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilCapCroissance extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_cap_croissances';
+  info: {
+    displayName: 'Cap Croissance';
+  };
+  attributes: {
+    offre: Schema.Attribute.Relation<'oneToOne', 'api::offre.offre'>;
+    texte: Schema.Attribute.Text;
+    texteLien: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilEquipe extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_equipes';
+  info: {
+    displayName: '\u00C9quipe';
+  };
+  attributes: {
+    texteLien: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+    titreAgence: Schema.Attribute.String;
+    titrePartenaires: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilFin extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_fins';
+  info: {
+    displayName: 'Fin de page';
+  };
+  attributes: {
+    texte: Schema.Attribute.Text;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilLogos extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_logos';
+  info: {
+    displayName: 'Bande de logos';
+  };
+  attributes: {
+    logos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::logo-client.logo-client'
+    >;
+  };
+}
+
+export interface AccueilOuverture extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_ouvertures';
+  info: {
+    displayName: 'Ouverture';
+  };
+  attributes: {
+    ecrans: Schema.Attribute.Media<'images', true>;
+    intro: Schema.Attribute.Text;
+    photo: Schema.Attribute.Media<'images'>;
+    recitLien: Schema.Attribute.String;
+    recitTexte: Schema.Attribute.Text;
+    recitTitre: Schema.Attribute.String;
+    texteLien: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilProjets extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_projets';
+  info: {
+    displayName: 'Projets choisis';
+  };
+  attributes: {
+    projets: Schema.Attribute.Relation<'oneToMany', 'api::projet.projet'>;
+    titre: Schema.Attribute.String;
+  };
+}
+
+export interface AccueilServices extends Struct.ComponentSchema {
+  collectionName: 'components_accueil_services';
+  info: {
+    displayName: 'Services';
+  };
+  attributes: {
+    titre: Schema.Attribute.String;
+  };
+}
+
 export interface ProjetFait extends Struct.ComponentSchema {
   collectionName: 'components_projet_faits';
   info: {
@@ -70,6 +180,15 @@ export interface SharedSeo extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'accueil.avis': AccueilAvis;
+      'accueil.blog': AccueilBlog;
+      'accueil.cap-croissance': AccueilCapCroissance;
+      'accueil.equipe': AccueilEquipe;
+      'accueil.fin': AccueilFin;
+      'accueil.logos': AccueilLogos;
+      'accueil.ouverture': AccueilOuverture;
+      'accueil.projets': AccueilProjets;
+      'accueil.services': AccueilServices;
       'projet.fait': ProjetFait;
       'shared.encadre': SharedEncadre;
       'shared.lien': SharedLien;

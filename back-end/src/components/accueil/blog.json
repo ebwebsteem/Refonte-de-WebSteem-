@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_accueil_blogs",
+  "info": {
+    "displayName": "Blog"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texteLien": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

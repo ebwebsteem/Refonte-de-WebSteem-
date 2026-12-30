@@ -1,0 +1,65 @@
+{
+  "kind": "singleType",
+  "collectionName": "accueil",
+  "info": {
+    "singularName": "accueil",
+    "pluralName": "accueils",
+    "displayName": "Accueil"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ouverture": {
+      "type": "component",
+      "component": "accueil.ouverture",
+      "repeatable": false
+    },
+    "logos": {
+      "type": "component",
+      "component": "accueil.logos",
+      "repeatable": false
+    },
+    "services": {
+      "type": "component",
+      "component": "accueil.services",
+      "repeatable": false
+    },
+    "projets": {
+      "type": "component",
+      "component": "accueil.projets",
+      "repeatable": false
+    },
+    "equipe": {
+      "type": "component",
+      "component": "accueil.equipe",
+      "repeatable": false
+    },
+    "avis": {
+      "type": "component",
+      "component": "accueil.avis",
+      "repeatable": false
+    },
+    "capCroissance": {
+      "type": "component",
+      "component": "accueil.cap-croissance",
+      "repeatable": false
+    },
+    "blog": {
+      "type": "component",
+      "component": "accueil.blog",
+      "repeatable": false
+    },
+    "fin": {
+      "type": "component",
+      "component": "accueil.fin",
+      "repeatable": false
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

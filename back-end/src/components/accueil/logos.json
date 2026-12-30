@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_accueil_logos",
+  "info": {
+    "displayName": "Bande de logos"
+  },
+  "options": {},
+  "attributes": {
+    "logos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::logo-client.logo-client"
+    }
+  },
+  "config": {}
+}
