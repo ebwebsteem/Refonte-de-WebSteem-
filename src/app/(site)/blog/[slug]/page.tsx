@@ -4,9 +4,9 @@ import { CorpsArticle } from "@/components/sections/CorpsArticle";
 import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { pageArticle } from "@/content/pages/blog";
-import { site } from "@/content/site";
+import { pageArticle, pageBlog } from "@/content/pages/blog";
 import { getArticle, getSlugs } from "@/lib/articles";
+import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { insecables } from "@/lib/typographie";
 
@@ -27,33 +27,28 @@ async function trouve(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await trouve(params);
   if (!article) return metadonneesIntrouvable;
-  const { slug, titre, resume, seo } = article;
-  return metadonnees({ adresse: `/blog/${slug}`, titre, description: resume, seo });
+  const { slug, titre, resume, image, publieLe, auteur, seo } = article;
+  return metadonnees({
+    adresse: `/blog/${slug}`,
+    titre,
+    description: resume,
+    image,
+    article: { publieLe, auteur },
+    seo,
+  });
 }
 
 export default async function PageArticle({ params }: Props) {
   const article = (await trouve(params)) ?? notFound();
-  const { slug, titre, date, publieLe, resume, auteur, image, seo } = article;
-
-  // Données pour les moteurs de recherche (schema.org)
-  const donnees = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: titre,
-    description: seo?.metaDescription || resume,
-    datePublished: publieLe ?? undefined,
-    author: auteur ? { "@type": "Person", name: auteur } : undefined,
-    image: image ? new URL(image, site.url).href : undefined,
-    mainEntityOfPage: `${site.url}/blog/${slug}`,
-  };
+  const { slug, titre, date, auteur, image } = article;
 
   return (
-    <Page>
-      <script
-        type="application/ld+json"
-        // « < » est remplacé pour qu'un titre ne puisse pas fermer la balise
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, "\\u003c") }}
-      />
+    <Page
+      donnees={[
+        filDAriane({ texte: pageBlog.nom, href: "/blog" }, { texte: titre, href: `/blog/${slug}` }),
+        donneesArticle(article),
+      ]}
+    >
       <TitrePage
         variante="article"
         titre={insecables(titre)}

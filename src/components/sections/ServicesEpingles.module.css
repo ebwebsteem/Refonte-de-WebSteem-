@@ -244,6 +244,16 @@
   }
 }
 
+.fiche.autre {
+  display: none;
+}
+
+@media (scripting: none) {
+  .fiche.autre {
+    display: flex;
+  }
+}
+
 /* Sans animation ou sans JavaScript : la section défile comme les autres */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .services {

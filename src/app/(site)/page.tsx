@@ -18,6 +18,7 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { video } from "@/content/video";
 import { getDerniersArticles } from "@/lib/articles";
+import { agence as donneesAgence, filmEmmanuel, siteWeb } from "@/lib/donnees-structurees";
 import { metadonnees } from "@/lib/seo";
 
 export const generateMetadata = () =>
@@ -46,7 +47,7 @@ export default async function PageAccueil() {
   const { site: siteOffre, lien, ...capCroissance } = accueil.capCroissance;
 
   return (
-    <Page>
+    <Page donnees={[siteWeb, donneesAgence(), filmEmmanuel()]}>
       <Parcours>
         <Ouverture {...accueil.ouverture} />
         <BandeLogos logos={accueil.logos} />

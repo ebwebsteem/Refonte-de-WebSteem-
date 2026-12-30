@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { PageLegale } from "@/content/types";
 import { ancres } from "@/lib/ancres";
 import { dateEnFrancais } from "@/lib/dates";
+import { filDAriane, type Donnee } from "@/lib/donnees-structurees";
 import { partiesLegales, type Bloc, type Morceau } from "@/lib/texte-legal";
 import { insecables } from "@/lib/typographie";
 import { Page } from "../structure/Page";
@@ -10,12 +11,19 @@ import styles from "./TexteLegal.module.css";
 import { TexteLong } from "./TexteLong";
 import { TitrePage } from "./TitrePage";
 
+type Props = {
+  page: PageLegale;
+  /** Pour les moteurs de recherche, en plus du chemin de la page */
+  donnees?: Donnee[];
+};
+
 /** Page légale entière : son titre, sa date de mise à jour, son sommaire et ses parties. */
-export function TexteLegal({ page: { nom, misAJour, texte } }: { page: PageLegale }) {
+export function TexteLegal({ page, donnees = [] }: Props) {
+  const { nom, adresse, misAJour, texte } = page;
   const parties = partiesLegales(texte);
   const sommaire = ancres(parties.map(({ titre }) => titre));
   return (
-    <Page>
+    <Page donnees={[filDAriane({ texte: nom, href: adresse }), ...donnees]}>
       <TitrePage titre={nom} intro={`Mise à jour\u00a0: ${dateEnFrancais(misAJour)}`} />
       <TexteLong nomSommaire="Sommaire" sommaire={<Sommaire parties={sommaire} />}>
         {parties.map(({ titre, blocs }, rang) => [

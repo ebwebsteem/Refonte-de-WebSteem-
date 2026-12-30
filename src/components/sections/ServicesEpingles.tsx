@@ -21,7 +21,6 @@ type Props = { titre: string; services: ServiceEpingle[] };
  */
 export function ServicesEpingles({ titre, services }: Props) {
   const { actif, vise } = useParcours();
-  const service = services[actif];
 
   return (
     <section className={styles.services} data-services="">
@@ -49,24 +48,41 @@ export function ServicesEpingles({ titre, services }: Props) {
           </ul>
 
           <div className={styles.fiche}>
-            <h3>{service.titre}</h3>
-            <p>{service.intro}</p>
-            <dl>
-              {service.points.map((point, rang) => (
-                <div key={point.titre} className={rang > 1 ? styles.plus : undefined}>
-                  <dt>{point.titre}</dt>
-                  <dd>{point.texte}</dd>
-                </div>
-              ))}
-              <div className={styles.plus}>
-                <dt>Avec</dt>
-                <dd>{service.avec}</dd>
-              </div>
-            </dl>
-            <Lien href={`/services/${service.id}`}>Voir ce service</Lien>
+            <Fiche service={services[actif]} />
           </div>
+          {/* Les autres fiches sont dans la page, masquées : on peut les lire sans JavaScript */}
+          {services.map(
+            (service, rang) =>
+              rang !== actif && (
+                <div key={service.id} className={`${styles.fiche} ${styles.autre}`}>
+                  <Fiche service={service} />
+                </div>
+              ),
+          )}
         </div>
       </div>
     </section>
+  );
+}
+
+function Fiche({ service: { id, titre, intro, points, avec } }: { service: ServiceEpingle }) {
+  return (
+    <>
+      <h3>{titre}</h3>
+      <p>{intro}</p>
+      <dl>
+        {points.map((point, rang) => (
+          <div key={point.titre} className={rang > 1 ? styles.plus : undefined}>
+            <dt>{point.titre}</dt>
+            <dd>{point.texte}</dd>
+          </div>
+        ))}
+        <div className={styles.plus}>
+          <dt>Avec</dt>
+          <dd>{avec}</dd>
+        </div>
+      </dl>
+      <Lien href={`/services/${id}`}>Voir ce service</Lien>
+    </>
   );
 }

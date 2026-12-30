@@ -14,6 +14,9 @@ import { site } from "@/content/site";
  */
 export const siteIndexable = process.env.SITE_INDEXABLE === "oui";
 
+/** Image de partage des pages qui n'ont pas la leur. */
+const imageParDefaut = { url: "/images/partage.png", width: 1200, height: 630, alt: site.titre };
+
 /** Jamais dans les moteurs de recherche, même si un réglage dit le contraire. */
 const toujoursMasquees = ["/espace-client"];
 
@@ -67,21 +70,49 @@ interface ContenuPage {
   adresse: string;
   titre: string;
   description: string;
+  /** Photo du contenu (projet, article). Sans elle, l'image par défaut est partagée */
+  image?: string | null;
+  article?: { publieLe: string | null; auteur: string | null };
   /** Champs apportés par le contenu lui-même (article de Strapi). Ils passent devant ceux de la page. */
   seo?: Omit<ReglageSeo, "masquer">;
 }
 
-/** Titre, description, adresse de référence et accès des moteurs de recherche pour une page. */
-export async function metadonnees({ adresse, titre, description, seo }: ContenuPage): Promise<Metadata> {
+/** Tout ce que l'on dit d'une page aux moteurs de recherche et aux réseaux sociaux. */
+export async function metadonnees({
+  adresse,
+  titre,
+  description,
+  image,
+  article,
+  seo,
+}: ContenuPage): Promise<Metadata> {
   const page = await reglagesDe(adresse);
   const ouverte = siteIndexable && !(await estMasquee(adresse));
-  const choix = (champ: "metaTitle" | "metaDescription" | "canonicalUrl") => seo?.[champ] || page[champ];
+  const choix = (champ: Exclude<keyof ReglageSeo, "masquer">) => seo?.[champ] || page[champ];
+
+  const reference = choix("canonicalUrl") || adresse;
+  const photo = choix("shareImage") || image;
+  const partage = {
+    title: choix("metaTitle") || titre,
+    description: choix("metaDescription") || description,
+    images: [photo ? { url: photo, alt: titre } : imageParDefaut],
+  };
 
   return {
     title: { absolute: choix("metaTitle") || (adresse === "/" ? titre : `${titre} – ${site.nom}`) },
-    description: choix("metaDescription") || description,
-    alternates: { canonical: choix("canonicalUrl") || adresse },
+    description: partage.description,
+    alternates: { canonical: reference },
     robots: ouverte ? { index: true, follow: true, "max-image-preview": "large" } : { index: false },
+    openGraph: {
+      ...partage,
+      siteName: site.nom,
+      locale: "fr_FR",
+      url: reference,
+      ...(article
+        ? { type: "article", publishedTime: article.publieLe ?? undefined, authors: article.auteur ?? undefined }
+        : { type: "website" }),
+    },
+    twitter: { ...partage, card: "summary_large_image" },
   };
 }
 

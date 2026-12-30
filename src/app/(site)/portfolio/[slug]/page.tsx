@@ -8,7 +8,9 @@ import { ProjetSuivant } from "@/components/sections/ProjetSuivant";
 import { SuiviProjet } from "@/components/sections/SuiviProjet";
 import { Page } from "@/components/structure/Page";
 import { pageProjet } from "@/content/pages/projet";
+import { pageProjets } from "@/content/pages/projets";
 import { projets } from "@/content/projets";
+import { filDAriane, projet as donneesProjet } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 
 type Props = PageProps<"/portfolio/[slug]">;
@@ -28,16 +30,25 @@ async function trouve(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projet = await trouve(params);
   if (!projet) return metadonneesIntrouvable;
-  const { id, nom, fait } = projet;
-  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.` });
+  const { id, nom, fait, image } = projet;
+  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.`, image });
 }
 
 export default async function PageProjet({ params }: Props) {
   const projet = (await trouve(params)) ?? notFound();
-  const { presentation, captures, suivi, avis, suivant } = pageProjet(projet);
+  const contenu = pageProjet(projet);
+  const { presentation, captures, suivi, avis, suivant } = contenu;
 
   return (
-    <Page>
+    <Page
+      donnees={[
+        filDAriane(
+          { texte: pageProjets.nom, href: "/portfolio" },
+          { texte: projet.nom, href: `/portfolio/${projet.id}` },
+        ),
+        donneesProjet(projet, contenu),
+      ]}
+    >
       <PhotoPleine projet={projet} />
       <PresentationProjet {...presentation} />
       {captures && <Captures captures={captures} />}

@@ -6,6 +6,8 @@ import { OuvertureOffre } from "@/components/sections/OuvertureOffre";
 import { Page } from "@/components/structure/Page";
 import { offres } from "@/content/offres";
 import { pageOffre } from "@/content/pages/offre";
+import { pageServices } from "@/content/pages/services";
+import { filDAriane, offre as donneesOffre } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -31,10 +33,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageOffre({ params }: Props) {
-  const { ouverture, points, enSavoirPlus, fin } = pageOffre((await trouve(params)) ?? notFound());
+  const offre = (await trouve(params)) ?? notFound();
+  const { ouverture, points, enSavoirPlus, fin } = pageOffre(offre);
 
   return (
-    <Page>
+    <Page
+      donnees={[
+        filDAriane({ texte: pageServices.nom, href: "/services" }, { texte: offre.nom, href: `/offres/${offre.id}` }),
+        donneesOffre(offre),
+      ]}
+    >
       <OuvertureOffre {...ouverture} />
       <ListePoints {...points}>
         {enSavoirPlus && (

@@ -6,7 +6,9 @@ import { Proximite } from "@/components/sections/Proximite";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageAgence } from "@/content/pages/agence";
+import { pageServices } from "@/content/pages/services";
 import { villes } from "@/content/villes";
+import { agenceLocale, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 
 type Props = PageProps<"/agence-web/[slug]">;
@@ -31,10 +33,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageAgence({ params }: Props) {
-  const { titre, intro, proximite, projets, fin } = pageAgence((await trouve(params)) ?? notFound());
+  const ville = (await trouve(params)) ?? notFound();
+  const { nom, titre, intro, proximite, projets, fin } = pageAgence(ville);
 
   return (
-    <Page>
+    <Page
+      donnees={[
+        filDAriane({ texte: pageServices.nom, href: "/services" }, { texte: nom, href: `/agence-web/${ville.id}` }),
+        agenceLocale(nom, intro, ville),
+      ]}
+    >
       <TitrePage titre={titre} intro={intro} />
       <Proximite {...proximite} />
       {projets.length > 0 ? <ProjetsLies projets={projets} ton="brume" /> : <AppelRendezVous {...fin} />}
