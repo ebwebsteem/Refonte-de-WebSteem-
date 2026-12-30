@@ -20,3 +20,16 @@ export const mentionsLegales: PageLegale = {
     { titre: "Cookies" },
   ],
 };
+
+export const cgv: PageLegale = {
+  nom: "Conditions générales de vente",
+  adresse: "/cgv",
+  parties: [
+    { titre: "Objet" },
+    { titre: "Commandes" },
+    { titre: "Prix et paiement" },
+    { titre: "Livraison" },
+    { titre: "Responsabilité" },
+    { titre: "Litiges" },
+  ],
+};
