@@ -1,0 +1,93 @@
+.film {
+  width: min(1120px, calc(100vw - 32px), calc((100svh - 140px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  overflow: visible;
+  visibility: visible;
+}
+
+.film::backdrop {
+  background: rgb(20 28 63 / 0.9);
+}
+
+.film :focus-visible {
+  outline-color: var(--blanc);
+  outline-offset: -3px;
+}
+
+.fermer {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 4px auto;
+  padding: 1px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ecran {
+  aspect-ratio: 16/9;
+  background: var(--bleu);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ecran > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ecran > .attente {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  padding: clamp(16px, 6%, 72px);
+}
+
+.attente img {
+  width: min(26vw, 280px);
+  border-radius: 8px;
+}
+
+.attente p {
+  font-size: clamp(14px, 1.5vw, 18px);
+}
+
+.attente b {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(19px, 3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5em;
+}
+
+/* L'écran s'ouvre en biais, dans l'angle de la flèche du logo */
+@media (prefers-reduced-motion: no-preference) {
+  .film[open] {
+    animation: film 420ms cubic-bezier(0.3, 0.7, 0.1, 1);
+  }
+
+  @keyframes film {
+    from {
+      clip-path: polygon(-60% -20%, -1% -20%, -46% 120%, -60% 120%);
+    }
+
+    to {
+      clip-path: polygon(-60% -20%, 155% -20%, 110% 120%, -60% 120%);
+    }
+  }
+}
