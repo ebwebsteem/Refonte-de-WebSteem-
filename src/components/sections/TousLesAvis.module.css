@@ -1,0 +1,16 @@
+.colonnes {
+  columns: 2;
+  column-gap: clamp(40px, 6vw, 96px);
+}
+
+.avis {
+  break-inside: avoid;
+  border-top: 1px solid var(--filet);
+  padding: 32px 0 44px;
+}
+
+@media (max-width: 900px) {
+  .colonnes {
+    columns: 1;
+  }
+}

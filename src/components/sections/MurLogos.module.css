@@ -1,0 +1,16 @@
+.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 42%), 1fr));
+  gap: 64px 48px;
+  align-items: center;
+}
+
+.logo {
+  position: relative;
+  height: 72px;
+}
+
+.logo img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
