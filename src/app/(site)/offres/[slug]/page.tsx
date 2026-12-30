@@ -31,17 +31,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageOffre({ params }: Props) {
-  const { ouverture, points, formules, fin } = pageOffre((await trouve(params)) ?? notFound());
+  const { ouverture, points, enSavoirPlus, fin } = pageOffre((await trouve(params)) ?? notFound());
 
   return (
     <Page>
       <OuvertureOffre {...ouverture} />
       <ListePoints {...points}>
-        {formules && (
-          <p className={styles.formules}>
-            {formules.texte}{" "}
-            <a href={formules.lien.href} rel="noopener">
-              {formules.lien.texte}
+        {enSavoirPlus && (
+          <p className={styles.enSavoirPlus}>
+            {enSavoirPlus.texte}{" "}
+            <a href={enSavoirPlus.lien.href} target="_blank" rel="noopener">
+              {enSavoirPlus.lien.texte}
             </a>
           </p>
         )}

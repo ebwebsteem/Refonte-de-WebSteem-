@@ -21,21 +21,24 @@ export const villes: Ville[] = [
     id: "toulon",
     nom: "Toulon",
     intro: "Notre bureau de Saint-Cyr-sur-Mer est dans le Var, comme vous.",
-    texte: "[À FOURNIR : projets et clients du Var]",
+    texte:
+      "En Provence-Alpes-Côte d’Azur, Seydina André, joueur de tennis professionnel à Cannes, et Prodev Solutions, spécialiste de la paie à Marseille, font partie de nos clients.",
     projets: [],
   },
   {
     id: "marseille",
     nom: "Marseille",
     intro: "Nous faisons partie de la Cité des Entrepreneurs d’Euroméditerranée.",
-    texte: "[À FOURNIR : projets et clients marseillais]",
+    texte:
+      "À Marseille, Prodev Solutions, spécialiste de la paie externalisée, fait partie de nos clients. Dans le département, nous comptons aussi Inno V Architecture et Styles Ouvertures, à Saint-Rémy-de-Provence.",
     projets: [],
   },
   {
     id: "aix-en-provence",
     nom: "Aix-en-Provence",
     intro: "Depuis notre bureau du Var, à Saint-Cyr-sur-Mer.",
-    texte: "[À FOURNIR : projets et clients aixois]",
+    texte:
+      "Dans les Bouches-du-Rhône, Inno V Architecture et Styles Ouvertures, à Saint-Rémy-de-Provence, et Prodev Solutions, à Marseille, font partie de nos clients.",
     projets: [],
   },
 ];

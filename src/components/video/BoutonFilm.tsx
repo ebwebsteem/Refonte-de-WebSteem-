@@ -52,7 +52,7 @@ function Lecteur() {
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
         title={video.titre}
-        allow="autoplay; encrypted-media; fullscreen"
+        allow="autoplay; encrypted-media"
         allowFullScreen
       />
     );

@@ -14,7 +14,7 @@ export function pageOffre({ titre, intro, prix, points, lien }: Offre) {
         : { texte: "En parler avec Emmanuel", href: rendezVous.href },
     },
     points: { titre: "Ce que ça comprend.", points },
-    formules: lien && { texte: "Toutes les formules :", lien },
+    enSavoirPlus: lien && { texte: `${lien.intro}\u00a0:`, lien },
     fin: { ...prochain, titre: "Une question sur cette offre ?" },
   };
 }

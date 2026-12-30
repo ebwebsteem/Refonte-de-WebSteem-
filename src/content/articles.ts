@@ -71,7 +71,7 @@ export const articlesLocaux: ArticleLocal[] = [
   {
     slug: "eco-conception",
     titre: "L’éco-conception de sites web : une démarche essentielle",
-    date: "[Date à reprendre]",
+    date: "19 mars 2025",
     image: "/images/b-eco.webp",
     chapo: "Un site plus léger consomme moins et s’affiche plus vite.",
     parties: [],
