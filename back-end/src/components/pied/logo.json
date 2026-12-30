@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_pied_logos",
+  "info": {
+    "displayName": "Logo de partenaire"
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "adresse": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "hauteur": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

@@ -110,6 +110,32 @@ export interface AccueilServices extends Struct.ComponentSchema {
   };
 }
 
+export interface PiedGroupe extends Struct.ComponentSchema {
+  collectionName: 'components_pied_groupes';
+  info: {
+    displayName: 'Groupe de partenaires';
+  };
+  attributes: {
+    logos: Schema.Attribute.Component<'pied.logo', true>;
+    noteTexte: Schema.Attribute.Text;
+    noteTitre: Schema.Attribute.String;
+    titre: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface PiedLogo extends Struct.ComponentSchema {
+  collectionName: 'components_pied_logos';
+  info: {
+    displayName: 'Logo de partenaire';
+  };
+  attributes: {
+    adresse: Schema.Attribute.String;
+    hauteur: Schema.Attribute.Integer;
+    image: Schema.Attribute.Media<'images'>;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ProjetFait extends Struct.ComponentSchema {
   collectionName: 'components_projet_faits';
   info: {
@@ -226,6 +252,8 @@ declare module '@strapi/strapi' {
       'accueil.ouverture': AccueilOuverture;
       'accueil.projets': AccueilProjets;
       'accueil.services': AccueilServices;
+      'pied.groupe': PiedGroupe;
+      'pied.logo': PiedLogo;
       'projet.fait': ProjetFait;
       'services.famille': ServicesFamille;
       'services.titres-offre': ServicesTitresOffre;

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_pied_groupes",
+  "info": {
+    "displayName": "Groupe de partenaires"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "logos": {
+      "type": "component",
+      "component": "pied.logo",
+      "repeatable": true
+    },
+    "noteTitre": {
+      "type": "string"
+    },
+    "noteTexte": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

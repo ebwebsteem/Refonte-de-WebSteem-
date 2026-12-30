@@ -824,6 +824,40 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPiedDePagePiedDePage extends Struct.SingleTypeSchema {
+  collectionName: 'pied_de_page';
+  info: {
+    displayName: 'Pied de page';
+    pluralName: 'pieds-de-page';
+    singularName: 'pied-de-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    coordonneesTexte: Schema.Attribute.Text;
+    coordonneesTitre: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::pied-de-page.pied-de-page'
+    > &
+      Schema.Attribute.Private;
+    partenaires: Schema.Attribute.Component<'pied.groupe', true>;
+    presentation: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    question: Schema.Attribute.Text;
+    reseauxTitre: Schema.Attribute.String;
+    texteContact: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
   collectionName: 'prestations';
   info: {
@@ -1566,6 +1600,7 @@ declare module '@strapi/strapi' {
       'api::page-legale.page-legale': ApiPageLegalePageLegale;
       'api::page-services.page-services': ApiPageServicesPageServices;
       'api::page.page': ApiPagePage;
+      'api::pied-de-page.pied-de-page': ApiPiedDePagePiedDePage;
       'api::prestation.prestation': ApiPrestationPrestation;
       'api::projet.projet': ApiProjetProjet;
       'api::question-frequente.question-frequente': ApiQuestionFrequenteQuestionFrequente;
