@@ -1,6 +1,4 @@
-import { offres } from "./offres";
 import type { LienTexte } from "./types";
-import { villes } from "./villes";
 
 /** Menu principal. */
 export const menu: LienTexte[] = [
@@ -25,20 +23,16 @@ export const rubriques: { debut: string; rubrique: string }[] = [
   { debut: "/agence-web/", rubrique: "/services" },
 ];
 
-/** Colonnes de liens du pied de page. La première est la plus large : ses liens tiennent sur deux colonnes. */
-export const colonnesPied: { titre: string; liens: LienTexte[] }[] = [
-  {
-    titre: "Navigation",
-    liens: [
-      { texte: "Accueil", href: "/" },
-      ...menu,
-      { texte: "FAQ", href: "/faq" },
-      { texte: "Espace client", href: "/espace-client" },
-    ],
-  },
-  { titre: "Nos offres", liens: offres.map((o) => ({ texte: o.nom, href: `/offres/${o.id}` })) },
-  { titre: "Près de vous", liens: villes.map((v) => ({ texte: v.nom, href: `/agence-web/${v.id}` })) },
-];
+/** Colonne de liens du pied de page. */
+export const navigationPied: { titre: string; liens: LienTexte[] } = {
+  titre: "Navigation",
+  liens: [
+    { texte: "Accueil", href: "/" },
+    ...menu,
+    { texte: "FAQ", href: "/faq" },
+    { texte: "Espace client", href: "/espace-client" },
+  ],
+};
 
 /** Dernière ligne du pied de page. */
 export const liensLegaux: LienTexte[] = [

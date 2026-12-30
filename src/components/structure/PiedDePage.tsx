@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cacheLife } from "next/cache";
-import { colonnesPied, liensLegaux } from "@/content/navigation";
+import { liensLegaux, navigationPied } from "@/content/navigation";
 import { groupesPartenaires } from "@/content/partenaires";
 import { pied } from "@/content/pied";
 import { reseauxSociaux, site } from "@/content/site";
@@ -46,12 +46,10 @@ export async function PiedDePage() {
       </div>
 
       <div className={styles.colonnes}>
-        {colonnesPied.map(({ titre, liens }) => (
-          <div key={titre}>
-            <h2>{titre}</h2>
-            <Liens liens={liens} />
-          </div>
-        ))}
+        <div className={styles.navigation}>
+          <h2>{navigationPied.titre}</h2>
+          <Liens liens={navigationPied.liens} />
+        </div>
         <div>
           <h2>{pied.coordonnees.titre}</h2>
           <ul>

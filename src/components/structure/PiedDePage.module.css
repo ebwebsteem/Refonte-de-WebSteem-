@@ -61,10 +61,10 @@
   white-space: nowrap;
 }
 
-/* Colonnes de liens */
+/* Navigation, coordonnées et réseaux sociaux */
 .colonnes {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(4, auto);
+  grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   gap: 40px 44px;
   padding: 48px 0 52px;
@@ -94,17 +94,15 @@
   line-height: 1.6;
   color: var(--filet);
   white-space: pre-line;
-  /* Sans l'équilibrage des lignes : Safari couperait la deuxième */
-  text-wrap: wrap;
 }
 
-.colonnes > :first-child ul {
+.navigation ul {
   columns: 2;
   column-gap: 28px;
-  max-width: 330px;
+  width: 330px;
 }
 
-.colonnes > :first-child li {
+.navigation li {
   break-inside: avoid;
 }
 
@@ -221,10 +219,6 @@
 }
 
 @media (max-width: 1240px) {
-  .colonnes {
-    grid-template-columns: repeat(3, auto);
-  }
-
   .partenaires {
     padding: 28px 28px 30px;
   }
@@ -259,7 +253,7 @@
 }
 
 @media (max-width: 900px) {
-  .colonnes > :first-child {
+  .navigation {
     grid-column: 1 / -1;
   }
 
@@ -302,16 +296,12 @@
   }
 
   .colonnes {
-    grid-template-columns: 1fr 1fr;
-    gap: 34px 20px;
+    grid-template-columns: 1fr;
+    gap: 34px;
   }
 
-  .colonnes > :nth-child(n + 4) {
-    grid-column: 1 / -1;
-  }
-
-  .colonnes > :first-child ul {
-    max-width: none;
+  .navigation ul {
+    width: auto;
     column-gap: 20px;
   }
 
