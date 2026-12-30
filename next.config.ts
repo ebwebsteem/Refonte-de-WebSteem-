@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
   // puis la page : 30 secondes chacun, donc une minute en tout. Sans « expire »,
   // une page périmée reste en ligne tant que Strapi ne répond pas.
   cacheLife: { strapi: { stale: 30, revalidate: 30 } },
+  // En développement, Next signale toute page dont le contenu se garde moins de
+  // 5 minutes : elle n'est pas préchargée en entier. C'est voulu ici, pour que
+  // les contenus restent frais. Sans effet sur le site construit.
+  experimental: { instantInsights: { validationLevel: "manual-warning" } },
 
   images: {
     // Sobriété : AVIF (le plus léger) puis WebP selon ce que le navigateur
