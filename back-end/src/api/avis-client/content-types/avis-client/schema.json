@@ -32,6 +32,11 @@
         "audios"
       ]
     },
+    "projet": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::projet.projet"
+    },
     "ordre": {
       "type": "integer"
     }

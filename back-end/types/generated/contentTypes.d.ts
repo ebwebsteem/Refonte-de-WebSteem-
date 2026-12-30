@@ -506,6 +506,7 @@ export interface ApiAvisClientAvisClient extends Struct.CollectionTypeSchema {
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     nom: Schema.Attribute.String & Schema.Attribute.Required;
     ordre: Schema.Attribute.Integer;
+    projet: Schema.Attribute.Relation<'oneToOne', 'api::projet.projet'>;
     publishedAt: Schema.Attribute.DateTime;
     role: Schema.Attribute.String;
     texte: Schema.Attribute.Text & Schema.Attribute.Required;
