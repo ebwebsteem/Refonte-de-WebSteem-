@@ -6,7 +6,7 @@ import styles from "./PhotoPleine.module.css";
 export function PhotoPleine({ projet }: { projet: Projet }) {
   return (
     <section>
-      <PhotoProjet className={styles.photo} projet={projet} alt={projet.nom} sizes="100vw" prioritaire />
+      <PhotoProjet className={styles.photo} projet={projet} sizes="100vw" prioritaire />
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { pageArticle } from "@/content/pages/blog";
-import type { ArticleComplet } from "@/lib/articles";
+import type { ArticleComplet } from "@/types/contenus";
 import { BoutonLien } from "../ui/Bouton";
 import { Lien } from "../ui/Lien";
 import { LienExterne } from "../ui/LienExterne";

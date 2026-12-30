@@ -1,4 +1,4 @@
-import { getCategories } from "@/lib/articles";
+import { lisCategories } from "@/lib/strapi/articles";
 import { ListeBlog } from "../../ListeBlog";
 import { metadonneesCategorie } from "./metadonnees";
 
@@ -9,7 +9,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export async function generateStaticParams() {
-  const slugs = (await getCategories()).map(({ slug }) => ({ slug }));
+  const slugs = (await lisCategories()).map(({ slug }) => ({ slug }));
   // Next demande au moins une adresse : sans catégorie, celle-ci répond « introuvable »
   return slugs.length > 0 ? slugs : [{ slug: "aucune" }];
 }

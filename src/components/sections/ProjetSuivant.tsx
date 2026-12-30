@@ -18,7 +18,7 @@ export function ProjetSuivant({ surtitre, action, projet }: Props) {
           <h2>{projet.nom}</h2>
           <TexteLien>{action}</TexteLien>
         </div>
-        <PhotoProjet projet={projet} alt="" ratio={1.78} sizes="(max-width: 560px) 90vw, 45vw" />
+        <PhotoProjet projet={projet} voisin={projet.nom} ratio={1.78} sizes="(max-width: 560px) 90vw, 45vw" />
       </Link>
     </Section>
   );

@@ -1,11 +1,13 @@
 import Image from "next/image";
+import { texteAlternatif } from "@/lib/visuels";
+import type { Visuel } from "@/types/contenus";
 import styles from "./Photo.module.css";
 
 type Props = {
   /** Sans image (article sans illustration), un aplat bleu garde la place */
-  src: string | null;
-  /** Vide quand la photo répète le texte voisin */
-  alt: string;
+  image: Visuel | null;
+  /** Texte écrit à côté de la photo : son texte alternatif ne le répète pas */
+  voisin?: string;
   /** Proportions du cadre : largeur / hauteur */
   ratio?: number;
   /** Largeur d'affichage, pour que le navigateur choisisse le bon fichier */
@@ -19,13 +21,21 @@ type Props = {
 };
 
 /** Photo cadrée aux coins légèrement arrondis. */
-export function Photo({ src, alt, ratio, sizes, fondu, prioritaire, className, children }: Props) {
+export function Photo({ image, voisin, ratio, sizes, fondu, prioritaire, className, children }: Props) {
   return (
     <div
-      className={[styles.photo, fondu && styles.fondu, !src && styles.vide, className].filter(Boolean).join(" ")}
+      className={[styles.photo, fondu && styles.fondu, !image && styles.vide, className].filter(Boolean).join(" ")}
       style={ratio ? ({ "--ar": ratio } as React.CSSProperties) : undefined}
     >
-      {src && <Image src={src} alt={alt} fill sizes={sizes} loading={prioritaire ? "eager" : "lazy"} />}
+      {image && (
+        <Image
+          src={image.src}
+          alt={texteAlternatif(image, voisin)}
+          fill
+          sizes={sizes}
+          loading={prioritaire ? "eager" : "lazy"}
+        />
+      )}
       {children}
     </div>
   );

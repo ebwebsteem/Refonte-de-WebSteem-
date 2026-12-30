@@ -2,6 +2,7 @@ import type { Membre } from "@/content/equipe";
 import { site } from "@/content/site";
 import type { LienTexte } from "@/content/types";
 import { tailles } from "@/lib/tailles";
+import { visuelLocal } from "@/lib/visuels";
 import { Lien } from "../ui/Lien";
 import { Photo } from "../ui/Photo";
 import texteCommun from "../ui/texte.module.css";
@@ -13,7 +14,7 @@ type Props = { personne: Membre; titre: string; bureaux: string[]; lien: LienTex
 export function Coordonnees({ personne, titre, bureaux, lien }: Props) {
   return (
     <>
-      <Photo className={styles.photo} src={personne.photo} alt={personne.nom} ratio={1} sizes={tailles(180)} />
+      <Photo className={styles.photo} image={visuelLocal(personne.photo, personne.nom)} ratio={1} sizes={tailles(180)} />
       <h2>{titre}</h2>
       <p className={styles.directes}>
         <a href={site.telephone.href}>{site.telephone.texte}</a>

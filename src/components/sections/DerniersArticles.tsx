@@ -1,5 +1,4 @@
-import type { LienTexte } from "@/content/types";
-import type { ResumeArticle } from "@/lib/articles";
+import type { LienTexte, ResumeArticle } from "@/types/contenus";
 import { Decor } from "../fetes/Decor";
 import { Lien } from "../ui/Lien";
 import { LigneArticle } from "../ui/LigneArticle";

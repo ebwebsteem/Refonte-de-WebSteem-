@@ -5,9 +5,9 @@ import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageArticle, pageBlog } from "@/content/pages/blog";
-import { getArticle, getSlugs } from "@/lib/articles";
 import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisArticle, lisArticles } from "@/lib/strapi/articles";
 import { insecables } from "@/lib/typographie";
 
 type Props = PageProps<"/blog/[slug]">;
@@ -17,11 +17,11 @@ export const ensureStatic = "navigation";
 /** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
 export const instant = false;
 
-export const generateStaticParams = async () => (await getSlugs()).map((slug) => ({ slug }));
+export const generateStaticParams = async () => (await lisArticles()).map(({ slug }) => ({ slug }));
 
 async function trouve(params: Props["params"]) {
   const { slug } = await params;
-  return getArticle(slug);
+  return lisArticle(slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

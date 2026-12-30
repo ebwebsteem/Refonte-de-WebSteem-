@@ -1,3 +1,4 @@
+import { visuelLocal } from "@/lib/visuels";
 import { Photo } from "../ui/Photo";
 import { Section } from "../ui/Section";
 import styles from "./Captures.module.css";
@@ -10,8 +11,7 @@ export function Captures({ captures }: { captures: { src: string; alt: string }[
         {captures.map(({ src, alt }, rang) => (
           <Photo
             key={src}
-            src={src}
-            alt={alt}
+            image={visuelLocal(src, alt)}
             ratio={1.85}
             sizes={rang === 0 ? "90vw" : "45vw"}
           />

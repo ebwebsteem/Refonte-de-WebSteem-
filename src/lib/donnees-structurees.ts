@@ -13,8 +13,8 @@ import type { Service } from "@/content/services";
 import { reseauxSociaux, site } from "@/content/site";
 import type { LienTexte, Point } from "@/content/types";
 import { video } from "@/content/video";
-import type { ArticleComplet, ResumeArticle } from "./articles";
-import { adresseComplete } from "./seo";
+import type { ArticleComplet, ResumeArticle } from "@/types/contenus";
+import { adresseComplete, adresseImage } from "./seo";
 
 export type Donnee = { "@type": string } & Record<string, unknown>;
 
@@ -203,13 +203,13 @@ export function article({ slug, titre, resume, publieLe, auteur, image }: Articl
   };
 }
 
-function articleCite({ slug, titre, publieLe, image }: Omit<ResumeArticle, "date">): Donnee {
+function articleCite({ slug, titre, publieLe, image }: Pick<ResumeArticle, "slug" | "titre" | "publieLe" | "image">): Donnee {
   return {
     "@type": "BlogPosting",
     headline: titre,
     url: adresseComplete(`/blog/${slug}`),
     datePublished: publieLe ?? undefined,
-    image: image ? adresseComplete(image) : undefined,
+    image: image ? adresseImage(image.src) : undefined,
   };
 }
 

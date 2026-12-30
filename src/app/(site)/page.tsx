@@ -17,9 +17,9 @@ import { equipe, membres, partenaires } from "@/content/equipe";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { video } from "@/content/video";
-import { getDerniersArticles } from "@/lib/articles";
 import { agence as donneesAgence, filmEmmanuel, siteWeb } from "@/lib/donnees-structurees";
 import { metadonnees } from "@/lib/seo";
+import { lisDerniersArticles } from "@/lib/strapi/articles";
 
 export const generateMetadata = () =>
   metadonnees({ adresse: "/", titre: site.titre, description: site.description });
@@ -42,7 +42,7 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
 }));
 
 export default async function PageAccueil() {
-  const articles = await getDerniersArticles(3);
+  const articles = await lisDerniersArticles(3);
   const { agence, partenaires: autour, ...apercu } = accueil.equipe;
   const { site: siteOffre, lien, ...capCroissance } = accueil.capCroissance;
 

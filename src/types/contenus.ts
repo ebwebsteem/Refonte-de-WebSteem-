@@ -1,0 +1,147 @@
+/**
+ * Ce que les pages affichent. Ces types ne disent pas d'où vient un contenu :
+ * src/lib/strapi le lit dans Strapi, ou dans src/content pendant un build sans Strapi.
+ *
+ * Un texte facultatif laissé vide vaut "" ; la page n'affiche alors pas l'élément.
+ */
+import type { BlocksContent } from "@strapi/blocks-react-renderer";
+import type { PartieArticle } from "@/content/articles";
+import type { ReglageSeo } from "@/content/seo";
+import type { LienTexte, Point } from "@/content/types";
+import type { Partie } from "@/lib/ancres";
+
+export type { LienTexte, Point, ReglageSeo };
+
+/** Une image et son texte alternatif, vide quand elle n'apprend rien de plus que le texte voisin. */
+export interface Visuel {
+  src: string;
+  alt: string;
+  /** Dimensions du fichier, en pixels */
+  largeur?: number;
+  hauteur?: number;
+}
+
+export interface Bureau {
+  ville: string;
+  departement: string;
+  rue: string;
+  codePostal: string;
+}
+
+export interface ReseauSocial {
+  id: "linkedin" | "instagram" | "facebook" | "youtube";
+  nom: string;
+  href: string;
+}
+
+/** Vidéo de présentation : un identifiant YouTube ou, à sa place, l'adresse d'un fichier. */
+export interface Video {
+  youtube: string;
+  fichier: string;
+  titre: string;
+  /** AAAA-MM-JJ */
+  miseEnLigne: string;
+  minutes: number | null;
+  image: Visuel | null;
+  /** Texte du bouton, et sa version courte pour les petits téléphones */
+  action: string;
+  actionCourte: string;
+}
+
+/** Coordonnées et réglages communs à tout le site. */
+export interface Reglages {
+  titre: string;
+  description: string;
+  email: string;
+  telephone: { texte: string; international: string; href: string } | null;
+  bureaux: Bureau[];
+  tva: string;
+  /** Première année du copyright */
+  depuis: number | null;
+  reseaux: ReseauSocial[];
+  video: Video | null;
+  /** Image de partage des pages qui n'ont pas la leur */
+  partage: Visuel | null;
+  accesIa: { recherche: boolean; entrainement: boolean };
+  /** Phrase et lien communs aux fins de page */
+  fin: { texte: string; lien: string };
+}
+
+export interface LogoPartenaire {
+  nom: string;
+  href: string;
+  image: Visuel;
+  /** Hauteur à l'écran sur ordinateur, en pixels */
+  affichage: number;
+}
+
+export interface GroupePartenaires {
+  titre: string;
+  logos: LogoPartenaire[];
+  /** Texte à droite des logos */
+  note: { titre: string; texte: string } | null;
+}
+
+export interface Pied {
+  presentation: string;
+  question: string;
+  /** Texte du bouton vers /contact */
+  contact: string;
+  coordonnees: { titre: string; bureaux: string };
+  reseaux: string;
+  partenaires: GroupePartenaires[];
+}
+
+export interface Membre {
+  id: string;
+  nom: string;
+  role: string;
+  photo: Visuel | null;
+}
+
+export interface LogoClient {
+  id: string;
+  nom: string;
+  image: Visuel;
+}
+
+export interface Avis {
+  id: string;
+  nom: string;
+  role: string;
+  texte: string;
+  logo: Visuel | null;
+  /** Fin de l'adresse du projet lié */
+  projet: string;
+}
+
+/** Ce qu'il faut pour présenter un article dans une liste. */
+export interface ResumeArticle {
+  slug: string;
+  titre: string;
+  /** Date déjà écrite en français, ex. « 8 septembre 2026 » */
+  date: string | null;
+  /** La même, AAAA-MM-JJ */
+  publieLe: string | null;
+  image: Visuel | null;
+  categorie: Categorie | null;
+  /** Hors de Google et du plan du site */
+  masquer: boolean;
+}
+
+export interface Categorie {
+  slug: string;
+  nom: string;
+}
+
+/** Un article entier. Son texte est fait de blocs, ou d'un chapô et de parties. */
+export interface ArticleComplet extends ResumeArticle {
+  auteur: string | null;
+  sommaire: Partie[];
+  texte: { blocs: BlocksContent } | { chapo: string; parties: PartieArticle[] };
+  /** Lien à la fin de l'article, à côté du bouton de rendez-vous */
+  site?: LienTexte;
+  /** Premières lignes : la description, quand aucune n'est saisie */
+  resume: string;
+  seo: ReglageSeo;
+}

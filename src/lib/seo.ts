@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { pageIntrouvable } from "@/content/pages/introuvable";
 import { reglagesSeo, type ReglageSeo } from "@/content/seo";
 import { site } from "@/content/site";
+import type { Visuel } from "@/types/contenus";
 
 /**
  * Le site ne s'ouvre aux moteurs de recherche que si SITE_INDEXABLE vaut
@@ -65,13 +66,23 @@ export function adresseComplete(adresse: string): string {
   return adresse === "/" ? site.url : new URL(adresse, site.url).href;
 }
 
+/**
+ * Adresse d'une image pour les moteurs de recherche et les réseaux sociaux, qui
+ * la téléchargent depuis chez eux. Une image de Strapi passe par le site : le
+ * back-office peut n'être joignable que depuis le serveur.
+ */
+export function adresseImage(src: string): string {
+  if (src.startsWith("/")) return adresseComplete(src);
+  return adresseComplete(`/_next/image?${new URLSearchParams({ url: src, w: "1200", q: "80" })}`);
+}
+
 /** Ce que la page sait d'elle-même : sert à calculer les champs laissés vides. */
 interface ContenuPage {
   adresse: string;
   titre: string;
   description: string;
   /** Photo du contenu (projet, article). Sans elle, l'image par défaut est partagée */
-  image?: string | null;
+  image?: Visuel | null;
   article?: { publieLe: string | null; auteur: string | null };
   /** Champs apportés par le contenu lui-même (article de Strapi). Ils passent devant ceux de la page. */
   seo?: Omit<ReglageSeo, "masquer">;
@@ -91,11 +102,11 @@ export async function metadonnees({
   const choix = (champ: Exclude<keyof ReglageSeo, "masquer">) => seo?.[champ] || page[champ];
 
   const reference = choix("canonicalUrl") || adresse;
-  const photo = choix("shareImage") || image;
+  const photo = choix("shareImage") || image?.src;
   const partage = {
     title: choix("metaTitle") || titre,
     description: choix("metaDescription") || description,
-    images: [photo ? { url: photo, alt: titre } : imageParDefaut],
+    images: [photo ? { url: adresseImage(photo), alt: titre } : imageParDefaut],
   };
 
   return {

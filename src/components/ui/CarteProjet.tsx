@@ -16,7 +16,7 @@ type Props = {
 export function CarteProjet({ projet, ratio, sizes }: Props) {
   return (
     <Link className={styles.carte} href={`/portfolio/${projet.id}`} transitionTypes={VERS_PROJET}>
-      <PhotoProjet projet={projet} alt="" ratio={ratio ?? projet.ratio} sizes={sizes}>
+      <PhotoProjet projet={projet} voisin={projet.nom} ratio={ratio ?? projet.ratio} sizes={sizes}>
         <i className={styles.voile} aria-hidden="true">
           <Fleche />
           <strong>{projet.nom}</strong>

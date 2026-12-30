@@ -3,16 +3,16 @@ import { ListeArticles } from "@/components/sections/ListeArticles";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageBlog } from "@/content/pages/blog";
-import { getCategories, getListeArticles } from "@/lib/articles";
 import { blog, filDAriane } from "@/lib/donnees-structurees";
+import { lisCategories, lisListeArticles } from "@/lib/strapi/articles";
 
 type Props = { page?: number; categorie?: string };
 
 /** Contenu commun aux quatre adresses de la liste : tout le blog ou une catégorie, première page ou suivantes. */
 export async function ListeBlog({ page = 1, categorie }: Props) {
   const [{ articles, aLaSuite }, categories] = await Promise.all([
-    getListeArticles({ page, categorie }),
-    getCategories(),
+    lisListeArticles({ page, categorie }),
+    lisCategories(),
   ]);
   if (articles.length === 0) notFound();
 

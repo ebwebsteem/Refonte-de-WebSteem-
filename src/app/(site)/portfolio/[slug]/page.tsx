@@ -12,6 +12,7 @@ import { pageProjets } from "@/content/pages/projets";
 import { projets } from "@/content/projets";
 import { filDAriane, projet as donneesProjet } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { visuelLocal } from "@/lib/visuels";
 
 type Props = PageProps<"/portfolio/[slug]">;
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projet = await trouve(params);
   if (!projet) return metadonneesIntrouvable;
   const { id, nom, fait, image } = projet;
-  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.`, image });
+  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.`, image: visuelLocal(image) });
 }
 
 export default async function PageProjet({ params }: Props) {

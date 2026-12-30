@@ -12,6 +12,7 @@ import { pageServices } from "@/content/pages/services";
 import { services } from "@/content/services";
 import { filDAriane, service as donneesService } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { visuelLocal } from "@/lib/visuels";
 
 type Props = PageProps<"/services/[slug]">;
 
@@ -50,7 +51,7 @@ export default async function PageService({ params }: Props) {
       ]}
     >
       <TitrePage titre={service.titre} intro={service.intro} />
-      <PhotoLarge image={service.image} ratio={2.2} />
+      <PhotoLarge image={visuelLocal(service.image)} ratio={2.2} />
       <ListePoints {...points} colle />
       <Gens {...equipe} ton="brume" />
       {avecProjets && <ProjetsLies {...projets} />}

@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
   // Nécessaire pour 'use cache' / cacheLife / cacheTag (appels Strapi)
   cacheComponents: true,
   partialPrefetching: true,
+  // Fraîcheur des contenus de Strapi. Deux caches se suivent, la réponse de Strapi
+  // puis la page : 30 secondes chacun, donc une minute en tout. Sans « expire »,
+  // une page périmée reste en ligne tant que Strapi ne répond pas.
+  cacheLife: { strapi: { stale: 30, revalidate: 30 } },
 
   images: {
     // Sobriété : AVIF (le plus léger) puis WebP selon ce que le navigateur
