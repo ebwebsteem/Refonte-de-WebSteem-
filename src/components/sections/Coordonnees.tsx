@@ -19,11 +19,13 @@ export function Coordonnees({ personne, titre, telephone, email, bureaux, lien }
     <>
       {personne?.photo && <Photo className={styles.photo} image={personne.photo} ratio={1} sizes={tailles(180)} />}
       {titre && <h2>{titre}</h2>}
-      <p className={styles.directes}>
-        {telephone && <a href={telephone.href}>{telephone.texte}</a>}
-        {telephone && email && <br />}
-        {email && <a href={`mailto:${email}`}>{email}</a>}
-      </p>
+      {(telephone || email) && (
+        <p className={styles.directes}>
+          {telephone && <a href={telephone.href}>{telephone.texte}</a>}
+          {telephone && email && <br />}
+          {email && <a href={`mailto:${email}`}>{email}</a>}
+        </p>
+      )}
       {bureaux && (
         <p className={texteCommun.note}>
           {bureaux.split("\n").map((bureau) => (

@@ -94,6 +94,11 @@
   margin: 1.75rem 0 2rem;
 }
 
+/* Sans texte d'introduction, les boutons gardent leur distance avec le titre */
+.accroche h1 + div {
+  margin-top: 2rem;
+}
+
 /* Carré où la flèche se tient avant de s'ouvrir */
 .place {
   aspect-ratio: 1;
