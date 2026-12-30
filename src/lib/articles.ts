@@ -8,9 +8,11 @@ import "server-only";
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import { cacheLife, cacheTag } from "next/cache";
 import { articlesLocaux, type ArticleLocal, type PartieArticle } from "@/content/articles";
+import type { ReglageSeo } from "@/content/seo";
 import type { LienTexte } from "@/content/types";
 import type { Article, StrapiCollectionResponse } from "@/types/strapi";
 import { ancres, type Partie } from "./ancres";
+import { dateEnFrancais } from "./dates";
 import { getArticleBySlug, getArticles, getArticleSlugs, getCategoriesWithCount } from "./strapi/blog";
 import { fetchStrapi, getStrapiMediaUrl } from "./strapi/client";
 
@@ -20,6 +22,8 @@ export interface ResumeArticle {
   titre: string;
   /** Date déjà écrite en français, ex. « 8 septembre 2026 » */
   date: string | null;
+  /** La même, AAAA-MM-JJ */
+  publieLe: string | null;
   image: string | null;
 }
 
@@ -30,29 +34,24 @@ export interface ArticleComplet extends ResumeArticle {
   texte: { blocs: BlocksContent } | { chapo: string; parties: PartieArticle[] };
   /** Lien à la fin de l'article, à côté du bouton de rendez-vous */
   site?: LienTexte;
-  referencement: {
-    /** Titre d'onglet complet saisi dans Strapi */
-    titre?: string;
-    description?: string;
-    canonique?: string | null;
-    /** AAAA-MM-JJ */
-    publieLe?: string | null;
-  };
+  /** Premières lignes : la description, quand aucune n'est saisie */
+  resume: string;
+  /** Réglages de référencement saisis dans Strapi, avec l'article */
+  seo?: ReglageSeo;
 }
-
-const enFrancais = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
 
 function depuisStrapi({ slug, titre, datePublication, image }: Article): ResumeArticle {
   return {
     slug,
     titre,
-    date: datePublication && enFrancais.format(new Date(datePublication)),
+    date: datePublication && dateEnFrancais(datePublication),
+    publieLe: datePublication,
     image: getStrapiMediaUrl(image?.url),
   };
 }
 
 function depuisLocal({ slug, titre, date, image }: ArticleLocal): ResumeArticle {
-  return { slug, titre, date, image };
+  return { slug, titre, date: dateEnFrancais(date), publieLe: date, image };
 }
 
 /**
@@ -129,7 +128,7 @@ export async function getArticle(slug: string): Promise<ArticleComplet | null> {
     sommaire: ancres(parties.map(({ titre }) => titre)),
     texte: { chapo, parties },
     site,
-    referencement: { description: chapo },
+    resume: chapo,
   };
 }
 
@@ -138,8 +137,14 @@ function texteBrut(noeud: { text?: string; children?: unknown[] }): string {
   return noeud.text ?? (noeud.children ?? []).map((n) => texteBrut(n as typeof noeud)).join("");
 }
 
+/** Les 150 premiers caractères au plus, sans couper un mot. */
+function debut(texte: string): string {
+  const propre = texte.replace(/\s+/g, " ").trim();
+  return propre.length <= 150 ? propre : `${propre.slice(0, 150).replace(/\s\S*$/, "")}…`;
+}
+
 function complet(article: Article): ArticleComplet {
-  const { contenu = [], auteur, seo, datePublication } = article;
+  const { contenu = [], auteur, seo } = article;
   const blocs = contenu as BlocksContent;
   const estPartie = (bloc: BlocksContent[number]) => bloc.type === "heading" && bloc.level <= 2;
   const sommaire = ancres(blocs.filter(estPartie).map((bloc) => texteBrut(bloc).trim()));
@@ -157,11 +162,7 @@ function complet(article: Article): ArticleComplet {
         return { ...bloc, image: { ...bloc.image, url: getStrapiMediaUrl(bloc.image.url) ?? bloc.image.url } };
       }),
     },
-    referencement: {
-      titre: seo?.metaTitle,
-      description: seo?.metaDescription,
-      canonique: seo?.canonicalUrl,
-      publieLe: datePublication,
-    },
+    resume: debut(blocs.filter((bloc) => bloc.type === "paragraph").map(texteBrut).join(" ")),
+    seo: seo && { ...seo, shareImage: getStrapiMediaUrl(seo.shareImage?.url) },
   };
 }

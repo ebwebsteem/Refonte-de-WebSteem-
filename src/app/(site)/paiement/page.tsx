@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { FormulaireAbonnement } from "@/components/formulaires/FormulaireAbonnement";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
@@ -6,10 +5,11 @@ import { AvecAparte } from "@/components/ui/AvecAparte";
 import { Lien } from "@/components/ui/Lien";
 import { Section } from "@/components/ui/Section";
 import { pagePaiement } from "@/content/pages/paiement";
+import { metadonnees } from "@/lib/seo";
 
 const { nom, titre, intro, formulaire, explication } = pagePaiement;
 
-export const metadata: Metadata = { title: nom, description: intro, alternates: { canonical: "/paiement" } };
+export const generateMetadata = () => metadonnees({ adresse: "/paiement", titre: nom, description: intro });
 
 export default function PagePaiement() {
   return (

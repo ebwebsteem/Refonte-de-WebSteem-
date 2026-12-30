@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { TableauDeBord } from "@/components/sections/TableauDeBord";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageEspaceClient } from "@/content/pages/espace-client";
+import { metadonnees } from "@/lib/seo";
 
 const { nom, titre, intro, etat, demandes } = pageEspaceClient;
 
-export const metadata: Metadata = { title: nom, description: intro, alternates: { canonical: "/espace-client" } };
+export const generateMetadata = () => metadonnees({ adresse: "/espace-client", titre: nom, description: intro });
 
 export default function PageEspaceClient() {
   return (

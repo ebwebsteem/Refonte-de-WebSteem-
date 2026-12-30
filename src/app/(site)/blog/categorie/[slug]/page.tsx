@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import { pageBlog } from "@/content/pages/blog";
 import { getCategories } from "@/lib/articles";
 import { ListeBlog } from "../../ListeBlog";
+import { metadonneesCategorie } from "./metadonnees";
 
 type Props = PageProps<"/blog/categorie/[slug]">;
 
@@ -15,15 +14,7 @@ export async function generateStaticParams() {
   return slugs.length > 0 ? slugs : [{ slug: "aucune" }];
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const categorie = (await getCategories()).find((c) => c.slug === slug);
-  return {
-    title: categorie ? `${categorie.nom}, ${pageBlog.nom.toLowerCase()}` : pageBlog.nom,
-    description: pageBlog.intro,
-    alternates: { canonical: `/blog/categorie/${slug}` },
-  };
-}
+export const generateMetadata = async ({ params }: Props) => metadonneesCategorie((await params).slug);
 
 export default async function PageCategorie({ params }: Props) {
   return <ListeBlog categorie={(await params).slug} />;

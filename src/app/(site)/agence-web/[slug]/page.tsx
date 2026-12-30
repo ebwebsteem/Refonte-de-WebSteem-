@@ -6,8 +6,8 @@ import { Proximite } from "@/components/sections/Proximite";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageAgence } from "@/content/pages/agence";
-import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { villes } from "@/content/villes";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 
 type Props = PageProps<"/agence-web/[slug]">;
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ville = await trouve(params);
   if (!ville) return metadonneesIntrouvable;
   const { nom, intro } = pageAgence(ville);
-  return { title: nom, description: intro, alternates: { canonical: `/agence-web/${ville.id}` } };
+  return metadonnees({ adresse: `/agence-web/${ville.id}`, titre: nom, description: intro });
 }
 
 export default async function PageAgence({ params }: Props) {

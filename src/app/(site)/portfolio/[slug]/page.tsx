@@ -7,9 +7,9 @@ import { PresentationProjet } from "@/components/sections/PresentationProjet";
 import { ProjetSuivant } from "@/components/sections/ProjetSuivant";
 import { SuiviProjet } from "@/components/sections/SuiviProjet";
 import { Page } from "@/components/structure/Page";
-import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { pageProjet } from "@/content/pages/projet";
 import { projets } from "@/content/projets";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 
 type Props = PageProps<"/portfolio/[slug]">;
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projet = await trouve(params);
   if (!projet) return metadonneesIntrouvable;
   const { id, nom, fait } = projet;
-  return { title: nom, description: `${nom} : ${fait}.`, alternates: { canonical: `/portfolio/${id}` } };
+  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.` });
 }
 
 export default async function PageProjet({ params }: Props) {

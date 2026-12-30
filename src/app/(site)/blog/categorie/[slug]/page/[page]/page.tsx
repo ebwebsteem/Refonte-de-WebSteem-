@@ -1,5 +1,6 @@
 import { ListeBlog, numeroDePage } from "../../../../ListeBlog";
-import { generateMetadata as metadonneesCategorie, generateStaticParams as slugsCategories } from "../../page";
+import { metadonneesCategorie } from "../../metadonnees";
+import { generateStaticParams as slugsCategories } from "../../page";
 
 type Props = PageProps<"/blog/categorie/[slug]/page/[page]">;
 
@@ -11,14 +12,9 @@ export async function generateStaticParams() {
   return (await slugsCategories()).map(({ slug }) => ({ slug, page: "2" }));
 }
 
-export async function generateMetadata({ params, ...props }: Props) {
+export async function generateMetadata({ params }: Props) {
   const { slug, page } = await params;
-  const { title, description } = await metadonneesCategorie({ params, ...props });
-  return {
-    title: `${title}, page ${page}`,
-    description,
-    alternates: { canonical: `/blog/categorie/${slug}/page/${page}` },
-  };
+  return metadonneesCategorie(slug, page);
 }
 
 export default async function PageCategorieSuite({ params }: Props) {

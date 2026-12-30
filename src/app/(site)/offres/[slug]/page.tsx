@@ -4,9 +4,9 @@ import { AppelRendezVous } from "@/components/sections/AppelRendezVous";
 import { ListePoints } from "@/components/sections/ListePoints";
 import { OuvertureOffre } from "@/components/sections/OuvertureOffre";
 import { Page } from "@/components/structure/Page";
-import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { offres } from "@/content/offres";
 import { pageOffre } from "@/content/pages/offre";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import styles from "./page.module.css";
 
 type Props = PageProps<"/offres/[slug]">;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const offre = await trouve(params);
   if (!offre) return metadonneesIntrouvable;
   const { id, nom, intro } = offre;
-  return { title: nom, description: intro, alternates: { canonical: `/offres/${id}` } };
+  return metadonnees({ adresse: `/offres/${id}`, titre: nom, description: intro });
 }
 
 export default async function PageOffre({ params }: Props) {

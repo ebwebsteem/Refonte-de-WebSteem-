@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { FamilleServices } from "@/components/sections/FamilleServices";
 import { OffresADemarrer } from "@/components/sections/OffresADemarrer";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageServices } from "@/content/pages/services";
+import { metadonnees } from "@/lib/seo";
 
 const { nom, titre, intro, familles, offres } = pageServices;
 
-export const metadata: Metadata = { title: nom, description: intro, alternates: { canonical: "/services" } };
+export const generateMetadata = () => metadonnees({ adresse: "/services", titre: nom, description: intro });
 
 export default function PageServices() {
   return (

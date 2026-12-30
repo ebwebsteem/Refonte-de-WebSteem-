@@ -1,5 +1,5 @@
 import { Introuvable } from "@/components/sections/Introuvable";
-import { metadonneesIntrouvable } from "@/content/pages/introuvable";
+import { metadonneesIntrouvable } from "@/lib/seo";
 import SiteLayout from "./(site)/layout";
 
 export const metadata = metadonneesIntrouvable;

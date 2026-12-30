@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageBlog } from "@/content/pages/blog";
+import { metadonnees } from "@/lib/seo";
 import { ListeBlog, numeroDePage } from "../../ListeBlog";
 
 type Props = PageProps<"/blog/page/[page]">;
@@ -13,11 +14,11 @@ export const generateStaticParams = () => [{ page: "2" }];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params;
-  return {
-    title: `${pageBlog.nom}, page ${page}`,
-    description: pageBlog.intro,
-    alternates: { canonical: `/blog/page/${page}` },
-  };
+  return metadonnees({
+    adresse: `/blog/page/${page}`,
+    titre: `${pageBlog.nom}, page ${page}`,
+    description: `${pageBlog.intro} Page ${page}.`,
+  });
 }
 
 export default async function PageBlogSuite({ params }: Props) {

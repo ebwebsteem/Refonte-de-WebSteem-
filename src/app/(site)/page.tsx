@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Parcours } from "@/components/animations/Parcours";
 import { ApercuEquipe } from "@/components/sections/ApercuEquipe";
 import { Appel } from "@/components/sections/Appel";
@@ -16,10 +15,13 @@ import { Vignette } from "@/components/video/Vignette";
 import { accueil, paroles } from "@/content/accueil";
 import { equipe, membres, partenaires } from "@/content/equipe";
 import { services } from "@/content/services";
+import { site } from "@/content/site";
 import { video } from "@/content/video";
 import { getDerniersArticles } from "@/lib/articles";
+import { metadonnees } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const generateMetadata = () =>
+  metadonnees({ adresse: "/", titre: site.titre, description: site.description });
 
 /** Les noms à la suite. Au-delà de cinq personnes, les quatre premiers puis « et 3 autres ». */
 function noms(ids: string[]): string {
@@ -41,7 +43,7 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
 export default async function PageAccueil() {
   const articles = await getDerniersArticles(3);
   const { agence, partenaires: autour, ...apercu } = accueil.equipe;
-  const { site, lien, ...capCroissance } = accueil.capCroissance;
+  const { site: siteOffre, lien, ...capCroissance } = accueil.capCroissance;
 
   return (
     <Page>
@@ -59,7 +61,7 @@ export default async function PageAccueil() {
         />
         <Paroles {...paroles} />
         <Appel ton="bleu" {...capCroissance}>
-          <LienExterne bouton {...site} />
+          <LienExterne bouton {...siteOffre} />
           <Lien href={lien.href}>{lien.texte}</Lien>
         </Appel>
         <DerniersArticles {...accueil.blog} articles={articles} />

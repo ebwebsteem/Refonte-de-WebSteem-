@@ -7,9 +7,9 @@ import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { ProjetsLies } from "@/components/sections/ProjetsLies";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { pageService } from "@/content/pages/service";
 import { services } from "@/content/services";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 
 type Props = PageProps<"/services/[slug]">;
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await trouve(params);
   if (!service) return metadonneesIntrouvable;
   const { id, nom, intro } = service;
-  return { title: nom, description: intro, alternates: { canonical: `/services/${id}` } };
+  return metadonnees({ adresse: `/services/${id}`, titre: nom, description: intro });
 }
 
 export default async function PageService({ params }: Props) {

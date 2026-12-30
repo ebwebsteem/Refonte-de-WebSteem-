@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { Calendrier } from "@/components/formulaires/Calendrier";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { Section } from "@/components/ui/Section";
 import { pageRendezVous } from "@/content/pages/rendez-vous";
+import { metadonnees } from "@/lib/seo";
 
 const { nom, titre, intro, calendrier } = pageRendezVous;
 
-export const metadata: Metadata = { title: nom, description: intro, alternates: { canonical: "/rendez-vous" } };
+export const generateMetadata = () => metadonnees({ adresse: "/rendez-vous", titre: nom, description: intro });
 
 export default function PageRendezVous() {
   return (

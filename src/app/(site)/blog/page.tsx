@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import { pageBlog } from "@/content/pages/blog";
+import { metadonnees } from "@/lib/seo";
 import { ListeBlog } from "./ListeBlog";
 
-export const metadata: Metadata = {
-  title: pageBlog.nom,
-  description: pageBlog.intro,
-  alternates: { canonical: "/blog" },
-};
+export const generateMetadata = () => metadonnees({ adresse: "/blog", titre: pageBlog.nom, description: pageBlog.intro });
 
 export default function PageBlog() {
   return <ListeBlog />;

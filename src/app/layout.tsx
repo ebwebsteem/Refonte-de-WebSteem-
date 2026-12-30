@@ -15,11 +15,8 @@ const instrumentSans = localFont({
   variable: "--police",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.titre, template: `%s – ${site.nom}` },
-  description: site.description,
-};
+/** Le reste est propre à chaque page : voir src/lib/seo.ts. */
+export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
 /** Layout racine : <html>, <body>, la police et le CSS commun. */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

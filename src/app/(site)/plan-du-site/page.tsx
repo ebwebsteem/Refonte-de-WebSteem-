@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { ColonnesLiens } from "@/components/sections/ColonnesLiens";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pagePlan } from "@/content/pages/plan";
+import { metadonnees } from "@/lib/seo";
 
 const { nom, description, colonnes } = pagePlan;
 
-export const metadata: Metadata = { title: nom, description, alternates: { canonical: "/plan-du-site" } };
+export const generateMetadata = () => metadonnees({ adresse: "/plan-du-site", titre: nom, description });
 
 export default function PagePlan() {
   return (
