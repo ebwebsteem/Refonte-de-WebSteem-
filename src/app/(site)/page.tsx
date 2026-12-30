@@ -11,6 +11,7 @@ import { Paroles } from "@/components/sections/Paroles";
 import { ServicesEpingles, type ServiceEpingle } from "@/components/sections/ServicesEpingles";
 import { Page } from "@/components/structure/Page";
 import { Lien } from "@/components/ui/Lien";
+import { LienExterne } from "@/components/ui/LienExterne";
 import { Vignette } from "@/components/video/Vignette";
 import { accueil, paroles } from "@/content/accueil";
 import { equipe, membres, partenaires } from "@/content/equipe";
@@ -40,7 +41,7 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
 export default async function PageAccueil() {
   const articles = await getDerniersArticles(3);
   const { agence, partenaires: autour, ...apercu } = accueil.equipe;
-  const { lien, ...capCroissance } = accueil.capCroissance;
+  const { site, lien, ...capCroissance } = accueil.capCroissance;
 
   return (
     <Page>
@@ -58,6 +59,7 @@ export default async function PageAccueil() {
         />
         <Paroles {...paroles} />
         <Appel ton="bleu" {...capCroissance}>
+          <LienExterne bouton {...site} />
           <Lien href={lien.href}>{lien.texte}</Lien>
         </Appel>
         <DerniersArticles {...accueil.blog} articles={articles} />

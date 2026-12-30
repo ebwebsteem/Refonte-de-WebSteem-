@@ -2,6 +2,7 @@
 import { avis } from "./avis";
 import { logosParId } from "./clients";
 import { rendezVous } from "./navigation";
+import { siteCapCroissance } from "./offres";
 import { projets, projetsParId } from "./projets";
 import { site } from "./site";
 
@@ -50,6 +51,7 @@ export const accueil = {
     titre: "Cap Croissance, l’accompagnement pour vendre plus.",
     texte:
       "Des formules pour les TPE, les PME et les professions libérales qui veulent augmenter leur chiffre d’affaires.",
+    site: siteCapCroissance,
     lien: { texte: "Découvrir l’offre", href: "/offres/cap-croissance" },
   },
   blog: {

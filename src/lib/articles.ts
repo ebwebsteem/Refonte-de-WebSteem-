@@ -8,6 +8,7 @@ import "server-only";
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import { cacheLife, cacheTag } from "next/cache";
 import { articlesLocaux, type ArticleLocal, type PartieArticle } from "@/content/articles";
+import type { LienTexte } from "@/content/types";
 import type { Article, StrapiCollectionResponse } from "@/types/strapi";
 import { ancres, type Partie } from "./ancres";
 import { getArticleBySlug, getArticles, getArticleSlugs, getCategoriesWithCount } from "./strapi/blog";
@@ -27,6 +28,8 @@ export interface ArticleComplet extends ResumeArticle {
   auteur: string | null;
   sommaire: Partie[];
   texte: { blocs: BlocksContent } | { chapo: string; parties: PartieArticle[] };
+  /** Lien à la fin de l'article, à côté du bouton de rendez-vous */
+  site?: LienTexte;
   referencement: {
     /** Titre d'onglet complet saisi dans Strapi */
     titre?: string;
@@ -112,18 +115,20 @@ export async function getSlugs(): Promise<string[]> {
 
 /** Un article entier, ou null si l'adresse ne correspond à rien. */
 export async function getArticle(slug: string): Promise<ArticleComplet | null> {
+  const local = articlesLocaux.find((a) => a.slug === slug);
   if (await strapiFournit("/api/articles")) {
     const article = await getArticleBySlug(slug);
-    return article && complet(article);
+    // Strapi n'a pas de champ pour ce lien : il reste dans src/content/articles.ts
+    return article && { ...complet(article), site: local?.site };
   }
-  const article = articlesLocaux.find((a) => a.slug === slug);
-  if (!article) return null;
-  const { chapo, parties } = article;
+  if (!local) return null;
+  const { chapo, parties, site } = local;
   return {
-    ...depuisLocal(article),
+    ...depuisLocal(local),
     auteur: "Emmanuel Bertrand",
     sommaire: ancres(parties.map(({ titre }) => titre)),
     texte: { chapo, parties },
+    site,
     referencement: { description: chapo },
   };
 }

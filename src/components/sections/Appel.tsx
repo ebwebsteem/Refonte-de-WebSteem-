@@ -9,11 +9,11 @@ type Props = {
   texte: string;
   /** Trait fin au-dessus, quand la section d'avant a le même fond */
   filet?: boolean;
-  /** Lien ou boutons placés sous le texte */
+  /** Bouton et lien, côte à côte sous le texte */
   children: React.ReactNode;
 };
 
-/** Un titre à gauche, un court texte et une action à droite. */
+/** Un titre à gauche, un court texte puis un bouton et un lien à droite. */
 export function Appel({ ton, titre, texte, filet, children }: Props) {
   return (
     <Section ton={ton} className={filet ? styles.filet : undefined}>
@@ -21,7 +21,7 @@ export function Appel({ ton, titre, texte, filet, children }: Props) {
         <h2>{titre}</h2>
         <div className={styles.suite}>
           <p className={texteCommun.intro}>{texte}</p>
-          {children}
+          <div className={`${texteCommun.gestes} ${styles.gestes}`}>{children}</div>
         </div>
       </Colonnes>
     </Section>

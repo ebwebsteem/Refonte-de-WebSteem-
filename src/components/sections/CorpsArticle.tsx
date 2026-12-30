@@ -2,6 +2,7 @@ import type { pageArticle } from "@/content/pages/blog";
 import type { ArticleComplet } from "@/lib/articles";
 import { BoutonLien } from "../ui/Bouton";
 import { Lien } from "../ui/Lien";
+import { LienExterne } from "../ui/LienExterne";
 import { Sommaire } from "../ui/Sommaire";
 import texteCommun from "../ui/texte.module.css";
 import { BlocsStrapi } from "./BlocsStrapi";
@@ -11,7 +12,7 @@ import { TexteLong } from "./TexteLong";
 type Props = { article: ArticleComplet; textes: typeof pageArticle };
 
 /** Le texte de l'article, son sommaire et le bouton de rendez-vous. */
-export function CorpsArticle({ article: { sommaire, texte }, textes }: Props) {
+export function CorpsArticle({ article: { sommaire, texte, site }, textes }: Props) {
   return (
     <TexteLong
       nomSommaire={textes.sommaire}
@@ -44,8 +45,9 @@ export function CorpsArticle({ article: { sommaire, texte }, textes }: Props) {
           )}
         </>
       )}
-      <p className={styles.bouton}>
+      <p className={`${texteCommun.gestes} ${styles.gestes}`}>
         <BoutonLien href={textes.bouton.href}>{textes.bouton.texte}</BoutonLien>
+        {site && <LienExterne {...site} />}
       </p>
     </TexteLong>
   );

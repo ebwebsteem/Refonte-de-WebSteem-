@@ -1,3 +1,6 @@
+import { siteCapCroissance } from "./offres";
+import type { LienTexte } from "./types";
+
 /**
  * Les six articles de la maquette. Le blog lit Strapi en priorité
  * (src/lib/articles.ts) : ceux-ci s'affichent si Strapi est éteint ou vide.
@@ -15,6 +18,8 @@ export interface ArticleLocal {
   image: string;
   chapo: string;
   parties: PartieArticle[];
+  /** Site présenté par l'article : lien à la fin, à côté du bouton de rendez-vous */
+  site?: LienTexte;
 }
 
 export const articlesLocaux: ArticleLocal[] = [
@@ -25,6 +30,7 @@ export const articlesLocaux: ArticleLocal[] = [
     image: "/images/b-cap.webp",
     chapo: "Et si votre entreprise franchissait un cap décisif ce trimestre ?",
     parties: [],
+    site: siteCapCroissance,
   },
   {
     slug: "amortissement-site",

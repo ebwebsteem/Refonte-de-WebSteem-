@@ -1,5 +1,11 @@
 import type { LienTexte, Point } from "./types";
 
+/** Site de l'offre Cap Croissance : lien repris sur l'accueil, la page de l'offre et l'article qui en parle. */
+export const siteCapCroissance: LienTexte = {
+  texte: "Voir le site Cap Croissance",
+  href: "https://capcroissance-sud.fr/",
+};
+
 /** Les offres prêtes à démarrer : /offres/[id]. */
 export interface Offre {
   id: string;
@@ -9,6 +15,8 @@ export interface Offre {
   /** Présent : l'offre se souscrit en ligne (page /paiement) */
   prix?: string;
   points: Point[];
+  /** Site de l'offre : lien à côté du premier bouton, vers un nouvel onglet */
+  site?: LienTexte;
   /** Lien sous la liste, avec le texte qui l'annonce */
   lien?: LienTexte & { intro: string };
 }
@@ -39,7 +47,8 @@ export const offres: Offre[] = [
       { titre: "Avant de choisir", texte: "Un diagnostic offert, sans engagement" },
       { titre: "Avec qui", texte: "Emmanuel Bertrand et Christophe Vitiello, de Mars Conseil" },
     ],
-    lien: { intro: "Toutes les formules", texte: "capcroissance-sud.fr", href: "https://capcroissance-sud.fr/" },
+    site: siteCapCroissance,
+    lien: { intro: "Toutes les formules", texte: "capcroissance-sud.fr", href: siteCapCroissance.href },
   },
   {
     id: "fiche-google",

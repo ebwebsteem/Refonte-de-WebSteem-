@@ -2,7 +2,10 @@
   border-top: 1px solid var(--filet);
 }
 
-.suite > p,
-.suite > a {
+.suite > p {
   margin-top: 20px;
+}
+
+.gestes {
+  margin-top: 28px;
 }
