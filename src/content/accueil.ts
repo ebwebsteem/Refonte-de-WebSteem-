@@ -11,7 +11,8 @@ const [foulards, siladen, caldo, vraac] = projetsParId(["foulards", "siladen", "
 export const accueil = {
   ouverture: {
     titre: "Votre site, créé puis suivi par la même équipe.",
-    intro: "WebSteem accompagne les PME, les commerçants et les associations, à Grenoble et à Saint-Cyr-sur-Mer.",
+    intro:
+      "WebSteem accompagne les PME, les commerçants et les associations, à Grenoble, à Saint-Cyr-sur-Mer et partout en France en visio.",
     action: rendezVous,
     lien: { texte: "Voir nos projets", href: "/portfolio" },
     photo: "/images/ouverture.webp",

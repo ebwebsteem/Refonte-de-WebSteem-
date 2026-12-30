@@ -45,6 +45,7 @@ export function agence({ complete = false } = {}): Donnee {
       addressRegion: departement,
       addressCountry: "FR",
     })),
+    areaServed: { "@type": "Country", name: "France" },
     sameAs: reseauxSociaux.map(({ href }) => href),
   };
 }

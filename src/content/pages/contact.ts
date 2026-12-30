@@ -35,7 +35,7 @@ export const pageContact = {
   coordonnees: {
     personne: membres(["emmanuel"])[0],
     titre: "Emmanuel se fera un plaisir de vous répondre.",
-    bureaux: ["Grenoble (Isère)", "Saint-Cyr-sur-Mer (Var)"],
+    bureaux: ["Grenoble (Isère)", "Saint-Cyr-sur-Mer (Var)", "Partout en France, en visio"],
     lien: { texte: "Choisir un créneau de rendez-vous", href: "/rendez-vous" },
   },
   formulaire: {

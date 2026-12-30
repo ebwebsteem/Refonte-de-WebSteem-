@@ -27,7 +27,10 @@ export const questions: Question[] = [
     question: "Quels outils utilisez-vous ?",
     reponse: "WordPress, PrestaShop, Drupal, Symfony ou React, selon votre projet.",
   },
-  { question: "Où êtes-vous ?", reponse: "À Grenoble, en Isère, et à Saint-Cyr-sur-Mer, dans le Var." },
+  {
+    question: "Où êtes-vous ?",
+    reponse: "À Grenoble, en Isère, à Saint-Cyr-sur-Mer, dans le Var, et partout en France en visio.",
+  },
   {
     question: "Combien coûte un site ?",
     reponse: "Cela dépend de votre projet. Le devis est gratuit et sans engagement.",

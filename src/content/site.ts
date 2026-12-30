@@ -4,7 +4,7 @@ export const site = {
   url: "https://websteem.com",
   titre: "WebSteem, agence web à Grenoble et Saint-Cyr-sur-Mer",
   description:
-    "WebSteem accompagne les PME, les commerçants et les associations, à Grenoble et à Saint-Cyr-sur-Mer.",
+    "WebSteem accompagne les PME, les commerçants et les associations, à Grenoble, à Saint-Cyr-sur-Mer et partout en France en visio.",
   email: "contact@websteem.com",
   telephone: { texte: "06 78 28 19 27", international: "+33 (0)6 78 28 19 27", href: "tel:+33678281927" },
   /** Adresses complètes : les mêmes que dans legales/mentions-legales.ts */

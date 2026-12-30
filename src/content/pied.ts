@@ -9,7 +9,7 @@ export const pied = {
   contact: { texte: "Parlons de votre projet", href: "/contact" },
   coordonnees: {
     titre: "Coordonnées",
-    bureaux: "Bureaux à Grenoble\net à Saint-Cyr-sur-Mer.",
+    bureaux: "Bureaux à Grenoble\net à Saint-Cyr-sur-Mer.\nPartout en France, en visio.",
   },
   reseaux: "Suivez WebSteem",
   haut: "Haut de page",
