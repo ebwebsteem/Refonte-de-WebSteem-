@@ -12,6 +12,18 @@ export interface ProjetFait extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedEncadre extends Struct.ComponentSchema {
+  collectionName: 'components_shared_encadres';
+  info: {
+    displayName: 'Encadr\u00E9';
+  };
+  attributes: {
+    lien: Schema.Attribute.Component<'shared.lien', false>;
+    texte: Schema.Attribute.Text;
+    titre: Schema.Attribute.String;
+  };
+}
+
 export interface SharedLien extends Struct.ComponentSchema {
   collectionName: 'components_shared_liens';
   info: {
@@ -59,6 +71,7 @@ declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'projet.fait': ProjetFait;
+      'shared.encadre': SharedEncadre;
       'shared.lien': SharedLien;
       'shared.point': SharedPoint;
       'shared.seo': SharedSeo;

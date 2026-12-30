@@ -610,6 +610,74 @@ export interface ApiOffreOffre extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPageLegalePageLegale extends Struct.CollectionTypeSchema {
+  collectionName: 'pages_legales';
+  info: {
+    displayName: 'Page l\u00E9gale';
+    pluralName: 'pages-legales';
+    singularName: 'page-legale';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    adresse: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::page-legale.page-legale'
+    > &
+      Schema.Attribute.Private;
+    misAJour: Schema.Attribute.Date;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    texte: Schema.Attribute.RichText;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPagePage extends Struct.CollectionTypeSchema {
+  collectionName: 'pages';
+  info: {
+    description: 'Titre, introduction et r\u00E9f\u00E9rencement des pages du site. Ajouter une fiche ne cr\u00E9e pas de page sur le site.';
+    displayName: 'Textes des pages';
+    pluralName: 'pages';
+    singularName: 'page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    adresse: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    encadre: Schema.Attribute.Component<'shared.encadre', false>;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::page.page'> &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    titre: Schema.Attribute.String;
+    titreSection: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
   collectionName: 'prestations';
   info: {
@@ -1307,6 +1375,8 @@ declare module '@strapi/strapi' {
       'api::category.category': ApiCategoryCategory;
       'api::logo-client.logo-client': ApiLogoClientLogoClient;
       'api::offre.offre': ApiOffreOffre;
+      'api::page-legale.page-legale': ApiPageLegalePageLegale;
+      'api::page.page': ApiPagePage;
       'api::prestation.prestation': ApiPrestationPrestation;
       'api::projet.projet': ApiProjetProjet;
       'api::question-frequente.question-frequente': ApiQuestionFrequenteQuestionFrequente;

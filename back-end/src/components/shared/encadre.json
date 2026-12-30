@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_encadres",
+  "info": {
+    "displayName": "Encadré"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text"
+    },
+    "lien": {
+      "type": "component",
+      "component": "shared.lien",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}
