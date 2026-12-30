@@ -33,3 +33,15 @@ export const cgv: PageLegale = {
     { titre: "Litiges" },
   ],
 };
+
+export const confidentialite: PageLegale = {
+  nom: "Politique de confidentialité",
+  adresse: "/politique-de-confidentialite",
+  parties: [
+    { titre: "Données collectées" },
+    { titre: "Utilisation" },
+    { titre: "Durée de conservation" },
+    { titre: "Vos droits" },
+    { titre: "Cookies" },
+  ],
+};
