@@ -84,8 +84,8 @@ interface ContenuPage {
   /** Photo du contenu (projet, article). Sans elle, l'image par défaut est partagée */
   image?: Visuel | null;
   article?: { publieLe: string | null; auteur: string | null };
-  /** Champs apportés par le contenu lui-même (article de Strapi). Ils passent devant ceux de la page. */
-  seo?: Omit<ReglageSeo, "masquer">;
+  /** Champs apportés par la fiche. Ils passent devant ceux de la page. */
+  seo?: ReglageSeo;
 }
 
 /** Tout ce que l'on dit d'une page aux moteurs de recherche et aux réseaux sociaux. */
@@ -98,7 +98,7 @@ export async function metadonnees({
   seo,
 }: ContenuPage): Promise<Metadata> {
   const page = await reglagesDe(adresse);
-  const ouverte = siteIndexable && !(await estMasquee(adresse));
+  const ouverte = siteIndexable && !seo?.masquer && !(await estMasquee(adresse));
   const choix = (champ: Exclude<keyof ReglageSeo, "masquer">) => seo?.[champ] || page[champ];
 
   const reference = choix("canonicalUrl") || adresse;

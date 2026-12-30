@@ -5,12 +5,10 @@
  */
 import type { Question } from "@/content/faq";
 import type { Offre } from "@/content/offres";
-import type { pageProjet } from "@/content/pages/projet";
-import type { Projet } from "@/content/projets";
 import type { Service } from "@/content/services";
 import { site } from "@/content/site";
 import type { LienTexte, Point } from "@/content/types";
-import type { ArticleComplet, Membre, Pied, Reglages, ResumeArticle, Video } from "@/types/contenus";
+import type { ArticleComplet, Membre, Pied, Projet, Reglages, ResumeArticle, ResumeProjet, Video } from "@/types/contenus";
 import { adresseComplete, adresseImage } from "./seo";
 
 export type Donnee = { "@type": string } & Record<string, unknown>;
@@ -139,30 +137,29 @@ export function offre({ id, nom, intro }: Offre): Donnee {
 }
 
 /** Le récit d'un projet, et le site du client dont il parle. */
-export function projet({ id, nom, image, categories }: Projet, contenu: ReturnType<typeof pageProjet>): Donnee {
-  const { titre, intro, faits } = contenu.presentation;
+export function projet({ id, nom, image, categories, titre, intro, faits }: Projet): Donnee {
   return {
     "@type": "CreativeWork",
     name: titre,
-    description: intro,
+    description: intro || undefined,
     url: adresseComplete(`/portfolio/${id}`),
-    image: adresseComplete(image),
-    keywords: categories.join(", "),
+    image: image ? adresseImage(image.src) : undefined,
+    keywords: categories.join(", ") || undefined,
     inLanguage: "fr",
     about: { "@type": "WebSite", name: nom, url: faits.find(({ href }) => href)?.href },
     publisher: agenceCitee,
   };
 }
 
-export function listeProjets(nom: string, projets: Projet[]): Donnee {
+export function listeProjets(nom: string, projets: ResumeProjet[]): Donnee {
   return liste(
     nom,
     projets.map((p) => ({
       "@type": "CreativeWork",
       name: p.nom,
-      description: p.fait,
+      description: p.fait || undefined,
       url: adresseComplete(`/portfolio/${p.id}`),
-      image: adresseComplete(p.image),
+      image: p.image ? adresseImage(p.image.src) : undefined,
     })),
   );
 }

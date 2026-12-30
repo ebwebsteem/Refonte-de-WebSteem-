@@ -7,6 +7,7 @@ import type { Avis, LogoClient } from "@/types/contenus";
 import type { AvisStrapi, LogoStrapi } from "@/types/strapi";
 import { rangees, VISUEL, visuel } from "./champs";
 import { lisFiches } from "./lecture";
+import { lisProjets } from "./projets";
 
 /** Une fiche sans image n'a rien à montrer : elle est passée. */
 export async function lisLogos(): Promise<LogoClient[]> {
@@ -22,7 +23,10 @@ export async function lisAvis(): Promise<Avis[]> {
   const fiches = await lisFiches<AvisStrapi>("avis-clients", {
     populate: { logo: VISUEL, projet: { fields: ["slug"] } },
   });
-  return fiches ? rangees(fiches).map(depuisStrapi) : local.avis.map(depuisLocal);
+  const avis = fiches ? rangees(fiches).map(depuisStrapi) : local.avis.map(depuisLocal);
+  // Un avis ne mène pas vers un projet dépublié
+  const projets = new Set((await lisProjets()).map(({ id }) => id));
+  return avis.map((un) => (projets.has(un.projet) ? un : { ...un, projet: "" }));
 }
 
 function depuisStrapi({ documentId, nom, role, texte, logo, projet }: AvisStrapi): Avis {

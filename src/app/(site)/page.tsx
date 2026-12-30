@@ -21,6 +21,7 @@ import { lisDerniersArticles } from "@/lib/strapi/articles";
 import { lisAvis, lisLogos } from "@/lib/strapi/clients";
 import { lisEquipe } from "@/lib/strapi/equipe";
 import { lisPied } from "@/lib/strapi/pied";
+import { projetsParId } from "@/lib/strapi/projets";
 import { lisReglages } from "@/lib/strapi/reglages";
 import { visuelLocal } from "@/lib/visuels";
 
@@ -47,12 +48,13 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
 }));
 
 export default async function PageAccueil() {
-  const [reglages, pied, gens, logos, avis, articles] = await Promise.all([
+  const [reglages, pied, gens, logos, avis, choix, articles] = await Promise.all([
     lisReglages(),
     lisPied(),
     lisEquipe(),
     lisLogos(),
     lisAvis(),
+    projetsParId(accueil.projets.choix.map(({ projet }) => projet.id)),
     lisDerniersArticles(3),
   ]);
   const { video } = reglages;
@@ -65,7 +67,7 @@ export default async function PageAccueil() {
         <Ouverture {...accueil.ouverture} />
         <BandeLogos logos={logos.filter(({ nom }) => accueil.logos.some((logo) => logo.nom === nom))} />
         <ServicesEpingles {...accueil.services} services={servicesEpingles} />
-        <ChoixProjets {...accueil.projets} />
+        <ChoixProjets {...accueil.projets} choix={choix} />
         <ApercuEquipe
           {...apercu}
           groupes={[

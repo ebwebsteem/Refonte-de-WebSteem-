@@ -1,3 +1,4 @@
+import { adressesConnues } from "@/lib/adresses";
 import { lisCategories } from "@/lib/strapi/articles";
 import { ListeBlog } from "../../ListeBlog";
 import { metadonneesCategorie } from "./metadonnees";
@@ -9,9 +10,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export async function generateStaticParams() {
-  const slugs = (await lisCategories()).map(({ slug }) => ({ slug }));
-  // Next demande au moins une adresse : sans catégorie, celle-ci répond « introuvable »
-  return slugs.length > 0 ? slugs : [{ slug: "aucune" }];
+  return adressesConnues((await lisCategories()).map(({ slug }) => slug));
 }
 
 export const generateMetadata = async ({ params }: Props) => metadonneesCategorie((await params).slug);

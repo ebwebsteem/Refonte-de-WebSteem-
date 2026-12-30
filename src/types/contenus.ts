@@ -152,3 +152,38 @@ export interface ArticleComplet extends ResumeArticle {
   resume: string;
   seo: ReglageSeo;
 }
+
+/** Ce qu'il faut pour présenter un projet dans une liste. */
+export interface ResumeProjet {
+  /** Fin de son adresse : /portfolio/[id] */
+  id: string;
+  nom: string;
+  /** Ce qui a été fait, en une ligne */
+  fait: string;
+  categories: string[];
+  image: Visuel | null;
+  /** Proportions de la photo dans le mur des projets (largeur / hauteur) */
+  ratio: number;
+  /** Photo sur fond blanc : elle est fondue dans l'aplat et montrée en entier */
+  fondu: boolean;
+}
+
+/** Une ligne de la fiche d'un projet : « Client », « Prestations »… */
+export interface Fait {
+  nom: string;
+  valeur: string;
+  /** Adresse d'un autre site : la valeur devient un lien */
+  href?: string;
+}
+
+/** Un projet et son récit. */
+export interface Projet extends ResumeProjet {
+  titre: string;
+  intro: string;
+  /** Mention affichée tant que le récit n'est pas fourni */
+  manque?: string;
+  faits: Fait[];
+  captures: Visuel[];
+  suivi: { titre: string; texte: string; points: string[] } | null;
+  seo: ReglageSeo;
+}

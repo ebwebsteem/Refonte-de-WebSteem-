@@ -328,6 +328,9 @@ function fiche({ nom, categories }: Projet, recit?: Recit): Fait[] {
   return faits;
 }
 
+/** Textes communs à toutes les pages de projet. */
+export const textesProjet = { suivant: { surtitre: "Projet suivant", action: "Voir le projet" } };
+
 /** Contenu d'une page /portfolio/[slug]. */
 export function pageProjet(projet: Projet) {
   const recit = recits[projet.id];
@@ -342,8 +345,7 @@ export function pageProjet(projet: Projet) {
     suivi: recit?.suivi,
     avis: avis.find((a) => a.projet === projet.id),
     suivant: {
-      surtitre: "Projet suivant",
-      action: "Voir le projet",
+      ...textesProjet.suivant,
       projet: projets[(projets.indexOf(projet) + 1) % projets.length],
     },
   };

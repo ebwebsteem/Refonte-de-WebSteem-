@@ -140,3 +140,29 @@ export interface ArticleStrapi extends FicheStrapi {
   contenu?: BlocksContent | null;
   auteur?: { nom: string } | null;
 }
+
+/* Projets */
+
+export interface PrestationStrapi extends FicheRangee {
+  nom: string;
+}
+
+export interface ProjetStrapi extends FicheRangee {
+  nom: string;
+  slug: string;
+  resume: Texte;
+  photoSurFondBlanc: boolean | null;
+  titre: Texte;
+  intro: Texte;
+  masquerPrestations: boolean | null;
+  suiviTitre: Texte;
+  suiviTexte: Texte;
+  /** Une ligne par point */
+  suiviPoints: Texte;
+  image?: MediaStrapi | null;
+  prestations: PrestationStrapi[];
+  faits: { nom: string; valeur: string; adresse: Texte }[];
+  site: LienStrapi | null;
+  captures?: MediaStrapi[] | null;
+  seo: SeoStrapi | null;
+}

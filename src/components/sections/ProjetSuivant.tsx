@@ -1,12 +1,12 @@
 import Link from "next/link";
-import type { Projet } from "@/content/projets";
+import type { ResumeProjet } from "@/types/contenus";
 import { TexteLien } from "../ui/Lien";
 import { PhotoProjet, VERS_PROJET } from "../ui/PhotoProjet";
 import { Section } from "../ui/Section";
 import texteCommun from "../ui/texte.module.css";
 import styles from "./ProjetSuivant.module.css";
 
-type Props = { surtitre: string; action: string; projet: Projet };
+type Props = { surtitre: string; action: string; projet: ResumeProjet };
 
 /** Fin d'une page projet : le suivant de la liste. */
 export function ProjetSuivant({ surtitre, action, projet }: Props) {

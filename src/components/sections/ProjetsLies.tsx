@@ -1,11 +1,11 @@
-import type { Projet } from "@/content/projets";
 import { tailles } from "@/lib/tailles";
+import type { ResumeProjet } from "@/types/contenus";
 import { CarteProjet } from "../ui/CarteProjet";
 import { Section } from "../ui/Section";
 import texteCommun from "../ui/texte.module.css";
 import styles from "./ProjetsLies.module.css";
 
-type Props = { titre: string; projets: Projet[] };
+type Props = { titre: string; projets: ResumeProjet[] };
 
 /** Trois projets en rapport avec la page. */
 export function ProjetsLies({ titre, projets }: Props) {

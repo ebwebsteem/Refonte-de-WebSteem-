@@ -13,6 +13,7 @@ import { services } from "@/content/services";
 import { filDAriane, service as donneesService } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisEquipe } from "@/lib/strapi/equipe";
+import { projetsParId } from "@/lib/strapi/projets";
 import { visuelLocal } from "@/lib/visuels";
 
 type Props = PageProps<"/services/[slug]">;
@@ -41,7 +42,8 @@ export default async function PageService({ params }: Props) {
   const { points, equipe, projets, fin } = pageService(service);
   const gens = await lisEquipe();
   const noms = equipe.gens.map(({ nom }) => nom);
-  const avecProjets = projets.projets.length > 0;
+  const lies = await projetsParId(service.projets);
+  const avecProjets = lies.length > 0;
 
   return (
     <Page
@@ -57,7 +59,7 @@ export default async function PageService({ params }: Props) {
       <PhotoLarge image={visuelLocal(service.image)} ratio={2.2} />
       <ListePoints {...points} colle />
       <Gens titre={equipe.titre} gens={[...gens.agence, ...gens.partenaires].filter(({ nom }) => noms.includes(nom)).sort((a, b) => noms.indexOf(a.nom) - noms.indexOf(b.nom))} ton="brume" />
-      {avecProjets && <ProjetsLies {...projets} />}
+      {avecProjets && <ProjetsLies titre={projets.titre} projets={lies} />}
       <AppelRendezVous {...fin} filet={!avecProjets} />
     </Page>
   );
