@@ -235,10 +235,6 @@
   .partenaires img {
     height: calc(var(--h) * 0.76);
   }
-
-  .partenaires h2 {
-    font-size: 13px;
-  }
 }
 
 @media (max-width: 1080px) {
@@ -307,5 +303,17 @@
 
   .legal ul {
     margin-left: 0;
+  }
+}
+
+/* Petits téléphones : les trois logos des partenariats tiennent côte à côte */
+@media (max-width: 389px) {
+  .partenaires ul {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .partenaires img {
+    height: calc(var(--h) * 0.57);
   }
 }

@@ -15,7 +15,7 @@
 }
 
 .contenu h2 {
-  font-size: clamp(54px, min(10vw, 22vh), 156px);
+  font-size: clamp(54 * var(--t), min(10vw, 22vh), 156px);
   letter-spacing: -0.045em;
 }
 

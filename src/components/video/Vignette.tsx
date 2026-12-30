@@ -7,7 +7,7 @@ import { TRACE_FLECHE } from "../ui/Fleche";
 import { BoutonFilm } from "./BoutonFilm";
 import styles from "./Vignette.module.css";
 
-type Props = { image: string; titre: string; action: string };
+type Props = { image: string; titre: string; action: string; actionCourte: string };
 
 /** Une fois fermée, la vignette ne revient pas avant le prochain chargement du site. */
 let masquee = false;
@@ -16,7 +16,7 @@ let masquee = false;
  * Vignette vidéo de l'accueil, en bas à droite. Elle sort de l'écran pendant
  * l'ouverture, la liste des services et le passage au bleu, où elle gênerait.
  */
-export function Vignette({ image, titre, action }: Props) {
+export function Vignette({ image, titre, action, actionCourte }: Props) {
   const racine = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -70,7 +70,8 @@ export function Vignette({ image, titre, action }: Props) {
         </span>
         <span>
           <b>{titre}</b>
-          {action}
+          <span className={styles.longue}>{action}</span>
+          <span className={styles.courte}>{actionCourte}</span>
         </span>
       </BoutonFilm>
       <button type="button" className={styles.fermer} aria-label="Masquer la vignette" onClick={masque}>

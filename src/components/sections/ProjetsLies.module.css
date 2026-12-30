@@ -5,7 +5,7 @@
 }
 
 .projets > a > b {
-  font-size: 19px;
+  font-size: max(17px, 19 * var(--t));
   margin-top: 14px;
 }
 

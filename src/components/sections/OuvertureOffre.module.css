@@ -1,5 +1,5 @@
 .titre {
-  font-size: clamp(38px, 4.3vw, 62px);
+  font-size: clamp(38 * var(--t), 4.3vw, 62px);
 }
 
 .intro {

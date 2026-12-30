@@ -11,7 +11,12 @@ export const video = {
   miseEnLigne: "2024-09-29",
   minutes: 3,
   /** Vignette de l'accueil */
-  vignette: { image: "/images/e-emmanuel.webp", action: "Voir la vidéo sur YouTube, 3 min" },
+  vignette: {
+    image: "/images/e-emmanuel.webp",
+    action: "Voir la vidéo sur YouTube, 3 min",
+    /** Sur les petits téléphones, pour tenir sur une ligne */
+    actionCourte: "Vidéo YouTube, 3 min",
+  },
   /** Affiché à la place de la vidéo si les deux champs sont vides */
   attente: {
     image: "/images/e-emmanuel.webp",

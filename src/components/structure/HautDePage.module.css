@@ -2,6 +2,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  /* 44 px de haut pour le doigt, sans déplacer la ligne */
+  min-height: 44px;
+  margin-block: -3px;
   padding: 8px 0;
   border: 0;
   background: none;

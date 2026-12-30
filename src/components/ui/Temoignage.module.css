@@ -27,6 +27,9 @@
 .avis figcaption a {
   display: block;
   width: max-content;
+  /* 24 px de haut au moins, sans déplacer la ligne */
+  margin-block: -2px;
+  padding-block: 2px;
   color: var(--bleu);
   font-weight: 500;
   text-underline-offset: 3px;

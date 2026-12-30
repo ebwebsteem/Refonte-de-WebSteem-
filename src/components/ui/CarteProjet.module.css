@@ -5,7 +5,7 @@
 
 .carte > b {
   display: block;
-  font-size: 20px;
+  font-size: max(17px, 20 * var(--t));
   font-weight: 600;
   letter-spacing: -0.01em;
   margin-top: 16px;
@@ -29,7 +29,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 8px;
-    padding: clamp(18px, 1.9vw, 30px);
+    padding: clamp(18 * var(--t), 1.9vw, 30px);
     background: rgb(37 53 138 / 0.74);
     color: var(--blanc);
     font-style: normal;
@@ -48,7 +48,7 @@
 
   .voile strong {
     font-weight: 600;
-    font-size: clamp(21px, 2vw, 30px);
+    font-size: clamp(21 * var(--t), 2vw, 30px);
     line-height: 1.1;
     letter-spacing: -0.025em;
     text-wrap: balance;

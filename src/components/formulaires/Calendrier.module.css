@@ -7,10 +7,13 @@
 
 .mois > h2 {
   margin: 0;
-  font-size: 27px;
+  /* Le mois le plus long tient toujours entre les deux flèches */
+  font-size: clamp(15px, calc((100vw - 180px) / 7.78), 27px);
+  white-space: nowrap;
 }
 
 .mois button {
+  flex: none;
   width: 46px;
   height: 46px;
   border-radius: 6px;

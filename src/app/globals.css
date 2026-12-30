@@ -21,6 +21,12 @@
   --m: clamp(20px, 5.6vw, 80px);
   --v: clamp(72px, 8.4vw, 120px);
 
+  /*
+   * Un pixel de titre sur téléphone : 1px à partir de 390 px de large, moins en
+   * dessous. Sur un petit écran, un titre garde ainsi les mêmes coupures de ligne.
+   */
+  --t: min(1px, calc((100vw - 40px) / 350));
+
   --vif: 180ms cubic-bezier(0.2, 0, 0, 1);
 
   /*
@@ -83,12 +89,12 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(42px, 5.6vw, 80px);
+  font-size: clamp(42 * var(--t), 5.6vw, 80px);
   max-width: 12.5em;
 }
 
 h2 {
-  font-size: clamp(34px, 3.9vw, 56px);
+  font-size: clamp(34 * var(--t), 3.9vw, 56px);
 }
 
 h3 {

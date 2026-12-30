@@ -2,7 +2,7 @@
 .boite {
   background: var(--brume);
   border-radius: 8px;
-  padding: clamp(20px, 3vw, 40px);
+  padding: clamp(20 * var(--t), 3vw, 40px);
 }
 
 /* :where() laisse chaque bloc choisir une autre taille */

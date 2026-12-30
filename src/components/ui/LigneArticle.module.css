@@ -11,7 +11,7 @@
 .titre {
   letter-spacing: -0.015em;
   line-height: 1.25;
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: clamp(max(18px, 20 * var(--t)), 2vw, 28px);
   padding-top: 8px;
 }
 
@@ -32,9 +32,33 @@
   }
 }
 
-/* Très petits écrans : un mot long du titre ne doit pas déborder */
-@media (max-width: 350px) {
+/* Petits téléphones : un mot long du titre doit tenir à côté de la photo */
+@media (max-width: 389px) {
   .article {
-    column-gap: 24px;
+    grid-template-columns: 88px 1fr;
+    column-gap: 16px;
+  }
+}
+
+/* En dessous, il passe sous la photo */
+@media (max-width: 319px) {
+  .article {
+    grid-template-columns: 1fr;
+  }
+
+  .article > :first-child {
+    max-width: 160px;
+  }
+
+  .date {
+    grid-column: 1;
+  }
+}
+
+/* Entre tablette et ordinateur, téléphone couché compris : la photo et la date laissent plus de place au titre */
+@media (min-width: 801px) and (max-width: 900px) {
+  .article {
+    grid-template-columns: 200px 1fr 160px;
+    column-gap: 32px;
   }
 }
