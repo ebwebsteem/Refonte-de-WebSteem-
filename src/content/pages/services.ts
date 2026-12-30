@@ -3,7 +3,7 @@ import { services } from "../services";
 import type { Point } from "../types";
 
 /** Lignes d'une grande liste de services, dans l'ordre demandé. */
-export function lignesServices(ids: string[] = services.map((s) => s.id)) {
+function lignesServices(ids: string[]) {
   return ids
     .flatMap((id) => services.find((s) => s.id === id) ?? [])
     .map((s) => ({ nom: s.nomCourt, precision: s.resume, href: `/services/${s.id}` }));

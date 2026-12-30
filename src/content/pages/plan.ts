@@ -3,7 +3,6 @@ import { offres } from "../offres";
 import { projets } from "../projets";
 import { services } from "../services";
 import type { LienTexte } from "../types";
-import { villes } from "../villes";
 
 /** Page /plan-du-site. */
 export const pagePlan: { nom: string; description: string; colonnes: { titre: string; liens: LienTexte[] }[] } = {
@@ -32,12 +31,6 @@ export const pagePlan: { nom: string; description: string; colonnes: { titre: st
     },
     { titre: "Services", liens: services.map((s) => ({ texte: s.nom, href: `/services/${s.id}` })) },
     { titre: "Projets", liens: projets.map((p) => ({ texte: p.nom, href: `/portfolio/${p.id}` })) },
-    {
-      titre: "Offres et villes",
-      liens: [
-        ...offres.map((o) => ({ texte: o.nom, href: `/offres/${o.id}` })),
-        ...villes.map((v) => ({ texte: `Agence web à ${v.nom}`, href: `/agence-web/${v.id}` })),
-      ],
-    },
+    { titre: "Offres", liens: offres.map((o) => ({ texte: o.nom, href: `/offres/${o.id}` })) },
   ],
 };

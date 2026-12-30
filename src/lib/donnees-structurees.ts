@@ -101,7 +101,7 @@ export function filmEmmanuel(): Donnee {
   };
 }
 
-/** Une prestation : service, offre ou page locale. */
+/** Une prestation : service ou offre. */
 function prestation(nom: string, description: string, adresse: string, points: Point[] = []): Donnee {
   return {
     "@type": "Service",
@@ -135,13 +135,6 @@ export function listeServices(nom: string, services: Service[]): Donnee {
 
 export function offre({ id, nom, intro }: Offre): Donnee {
   return prestation(nom, intro, `/offres/${id}`);
-}
-
-export function agenceLocale(nom: string, description: string, ville: { id: string; nom: string }): Donnee {
-  return {
-    ...prestation(nom, description, `/agence-web/${ville.id}`),
-    areaServed: { "@type": "City", name: ville.nom },
-  };
 }
 
 /** Le récit d'un projet, et le site du client dont il parle. */

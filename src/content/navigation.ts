@@ -20,7 +20,6 @@ export const rendezVous: LienTexte = { texte: "Prendre rendez-vous", href: "/ren
  */
 export const rubriques: { debut: string; rubrique: string }[] = [
   { debut: "/offres/", rubrique: "/services" },
-  { debut: "/agence-web/", rubrique: "/services" },
 ];
 
 /** Colonne de liens du pied de page. */

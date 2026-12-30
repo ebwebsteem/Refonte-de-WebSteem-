@@ -46,11 +46,6 @@ export const reglagesSeo: Record<string, ReglageSeo> = {
   "/offres/retractation": {},
   "/offres/affiches-ia": {},
 
-  "/agence-web/grenoble": {},
-  "/agence-web/toulon": {},
-  "/agence-web/marseille": {},
-  "/agence-web/aix-en-provence": {},
-
   "/portfolio": {},
   "/portfolio/caf": {},
   "/portfolio/foulards": {},
