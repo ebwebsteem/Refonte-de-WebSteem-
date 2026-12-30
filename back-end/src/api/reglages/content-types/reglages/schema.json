@@ -1,0 +1,76 @@
+{
+  "kind": "singleType",
+  "collectionName": "reglages",
+  "info": {
+    "singularName": "reglages",
+    "pluralName": "reglages-du-site",
+    "displayName": "Réglages du site"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "email": {
+      "type": "email"
+    },
+    "telephone": {
+      "type": "string"
+    },
+    "bureaux": {
+      "type": "component",
+      "component": "reglages.bureau",
+      "repeatable": true
+    },
+    "tva": {
+      "type": "string"
+    },
+    "anneeCreation": {
+      "type": "integer"
+    },
+    "linkedin": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "youtube": {
+      "type": "string"
+    },
+    "video": {
+      "type": "component",
+      "component": "reglages.video",
+      "repeatable": false
+    },
+    "imagePartage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "iaRecherche": {
+      "type": "boolean",
+      "default": true
+    },
+    "iaEntrainement": {
+      "type": "boolean",
+      "default": true
+    },
+    "finTexte": {
+      "type": "text"
+    },
+    "finLien": {
+      "type": "string"
+    }
+  }
+}

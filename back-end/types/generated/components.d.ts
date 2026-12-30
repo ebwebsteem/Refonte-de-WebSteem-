@@ -148,6 +148,36 @@ export interface ProjetFait extends Struct.ComponentSchema {
   };
 }
 
+export interface ReglagesBureau extends Struct.ComponentSchema {
+  collectionName: 'components_reglages_bureaus';
+  info: {
+    displayName: 'Bureau';
+  };
+  attributes: {
+    codePostal: Schema.Attribute.String;
+    departement: Schema.Attribute.String;
+    rue: Schema.Attribute.String;
+    ville: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ReglagesVideo extends Struct.ComponentSchema {
+  collectionName: 'components_reglages_videos';
+  info: {
+    displayName: 'Vid\u00E9o de pr\u00E9sentation';
+  };
+  attributes: {
+    fichier: Schema.Attribute.Media<'videos'>;
+    image: Schema.Attribute.Media<'images'>;
+    minutes: Schema.Attribute.Integer;
+    miseEnLigne: Schema.Attribute.Date;
+    texteBouton: Schema.Attribute.String;
+    texteBoutonCourt: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+    youtube: Schema.Attribute.String;
+  };
+}
+
 export interface ServicesFamille extends Struct.ComponentSchema {
   collectionName: 'components_services_familles';
   info: {
@@ -255,6 +285,8 @@ declare module '@strapi/strapi' {
       'pied.groupe': PiedGroupe;
       'pied.logo': PiedLogo;
       'projet.fait': ProjetFait;
+      'reglages.bureau': ReglagesBureau;
+      'reglages.video': ReglagesVideo;
       'services.famille': ServicesFamille;
       'services.titres-offre': ServicesTitresOffre;
       'services.titres-service': ServicesTitresService;

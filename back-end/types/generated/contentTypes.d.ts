@@ -1000,6 +1000,50 @@ export interface ApiRedirectionRedirection extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiReglagesReglages extends Struct.SingleTypeSchema {
+  collectionName: 'reglages';
+  info: {
+    displayName: 'R\u00E9glages du site';
+    pluralName: 'reglages-du-site';
+    singularName: 'reglages';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anneeCreation: Schema.Attribute.Integer;
+    bureaux: Schema.Attribute.Component<'reglages.bureau', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    email: Schema.Attribute.Email;
+    facebook: Schema.Attribute.String;
+    finLien: Schema.Attribute.String;
+    finTexte: Schema.Attribute.Text;
+    iaEntrainement: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    iaRecherche: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    imagePartage: Schema.Attribute.Media<'images'>;
+    instagram: Schema.Attribute.String;
+    linkedin: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::reglages.reglages'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    telephone: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+    tva: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    video: Schema.Attribute.Component<'reglages.video', false>;
+    youtube: Schema.Attribute.String;
+  };
+}
+
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
@@ -1605,6 +1649,7 @@ declare module '@strapi/strapi' {
       'api::projet.projet': ApiProjetProjet;
       'api::question-frequente.question-frequente': ApiQuestionFrequenteQuestionFrequente;
       'api::redirection.redirection': ApiRedirectionRedirection;
+      'api::reglages.reglages': ApiReglagesReglages;
       'api::service.service': ApiServiceService;
       'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
