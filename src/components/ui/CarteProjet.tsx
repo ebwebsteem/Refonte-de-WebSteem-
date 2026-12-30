@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import type { Projet } from "@/content/projets";
 import styles from "./CarteProjet.module.css";
 import { Fleche } from "./Fleche";
-import { Photo } from "./Photo";
+import { PhotoProjet, VERS_PROJET } from "./PhotoProjet";
 
 type Props = {
   projet: Projet;
@@ -15,8 +15,8 @@ type Props = {
 /** Photo d'un projet : au survol, un voile bleu montre son nom et les prestations. */
 export function CarteProjet({ projet, ratio, sizes }: Props) {
   return (
-    <Link className={styles.carte} href={`/portfolio/${projet.id}`}>
-      <Photo src={projet.image} alt="" ratio={ratio ?? projet.ratio} fondu={projet.fondu} sizes={sizes}>
+    <Link className={styles.carte} href={`/portfolio/${projet.id}`} transitionTypes={VERS_PROJET}>
+      <PhotoProjet projet={projet} alt="" ratio={ratio ?? projet.ratio} sizes={sizes}>
         <i className={styles.voile} aria-hidden="true">
           <Fleche />
           <strong>{projet.nom}</strong>
@@ -29,7 +29,7 @@ export function CarteProjet({ projet, ratio, sizes }: Props) {
             ))}
           </small>
         </i>
-      </Photo>
+      </PhotoProjet>
       <b>{projet.nom}</b>
       <span>{projet.fait}</span>
     </Link>

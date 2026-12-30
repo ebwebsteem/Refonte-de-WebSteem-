@@ -1,4 +1,5 @@
 import { EnTete } from "@/components/structure/EnTete";
+import { FocusTitre } from "@/components/structure/FocusTitre";
 import { LienEvitement } from "@/components/structure/LienEvitement";
 import { PiedDePage } from "@/components/structure/PiedDePage";
 import { menu, rendezVous, rubriques } from "@/content/navigation";
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         {children}
       </main>
       <PiedDePage />
+      <FocusTitre />
     </>
   );
 }

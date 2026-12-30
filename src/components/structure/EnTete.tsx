@@ -8,6 +8,7 @@ import { mouvementReduit, position, suisDefilement } from "../animations/defilem
 import { BoutonLien } from "../ui/Bouton";
 import styles from "./EnTete.module.css";
 import { Logo } from "./Logo";
+import { transitionCadre } from "./transition";
 
 type Props = {
   menu: LienTexte[];
@@ -89,7 +90,11 @@ export function EnTete({ menu, rendezVous, rubriques }: Props) {
   ];
 
   return (
-    <header className={classes.filter(Boolean).join(" ")} onFocus={() => setCache(false)}>
+    <header
+      className={classes.filter(Boolean).join(" ")}
+      style={transitionCadre("tete", chemin)}
+      onFocus={() => setCache(false)}
+    >
       <div className={styles.barre}>
         <Link className={styles.logo} href="/" aria-label="WebSteem, accueil" data-logo-tete="" onNavigate={remonte("/")}>
           <Logo />

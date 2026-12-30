@@ -147,6 +147,13 @@ main:focus {
   animation: 220ms 60ms linear both entree;
 }
 
+/* La photo d'un projet passe de sa carte au haut de sa page, par-dessus le reste (voir ui/PhotoProjet.tsx) */
+::view-transition-group(.photo) {
+  z-index: 1;
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
 @keyframes sortie {
   to {
     opacity: 0;
