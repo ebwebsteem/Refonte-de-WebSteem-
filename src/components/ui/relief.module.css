@@ -1,13 +1,14 @@
 /*
  * Courbes de niveau : seulement sur les fonds bleus et les titres de page,
  * jamais derrière un long texte. Le motif sert de masque à un aplat de couleur.
+ * :where() ne pèse rien : la section qui l'utilise garde toujours le dernier mot.
  */
-.relief {
+:where(.relief) {
   position: relative;
   isolation: isolate;
 }
 
-.relief::before {
+:where(.relief)::before {
   content: "";
   position: absolute;
   inset: 0;
