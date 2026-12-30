@@ -647,6 +647,80 @@ export interface ApiOffreOffre extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPageEngagementsPageEngagements
+  extends Struct.SingleTypeSchema {
+  collectionName: 'page_engagements';
+  info: {
+    displayName: 'Page Engagements';
+    pluralName: 'pages-engagements';
+    singularName: 'page-engagements';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    intro: Schema.Attribute.Text;
+    listeImage: Schema.Attribute.Media<'images'>;
+    listeTitre: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::page-engagements.page-engagements'
+    > &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    points: Schema.Attribute.Component<'shared.point', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    raisonTexte: Schema.Attribute.Text;
+    raisonTitre: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    titre: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPageEquipePageEquipe extends Struct.SingleTypeSchema {
+  collectionName: 'page_equipe';
+  info: {
+    displayName: 'Page \u00C9quipe';
+    pluralName: 'pages-equipe';
+    singularName: 'page-equipe';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    gerantBouton: Schema.Attribute.String;
+    gerantNote: Schema.Attribute.Text;
+    gerantTexte: Schema.Attribute.Text;
+    gerantVideo: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::page-equipe.page-equipe'
+    > &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    titre: Schema.Attribute.String;
+    titreEquipe: Schema.Attribute.String;
+    titrePartenaires: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPageLegalePageLegale extends Struct.CollectionTypeSchema {
   collectionName: 'pages_legales';
   info: {
@@ -675,6 +749,41 @@ export interface ApiPageLegalePageLegale extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     texte: Schema.Attribute.RichText;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPageServicesPageServices extends Struct.SingleTypeSchema {
+  collectionName: 'page_services';
+  info: {
+    displayName: 'Page Services';
+    pluralName: 'pages-services';
+    singularName: 'page-services';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    familles: Schema.Attribute.Component<'services.famille', true>;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::page-services.page-services'
+    > &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    titre: Schema.Attribute.String;
+    titreOffres: Schema.Attribute.String;
+    titresOffre: Schema.Attribute.Component<'services.titres-offre', false>;
+    titresService: Schema.Attribute.Component<'services.titres-service', false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1452,7 +1561,10 @@ declare module '@strapi/strapi' {
       'api::category.category': ApiCategoryCategory;
       'api::logo-client.logo-client': ApiLogoClientLogoClient;
       'api::offre.offre': ApiOffreOffre;
+      'api::page-engagements.page-engagements': ApiPageEngagementsPageEngagements;
+      'api::page-equipe.page-equipe': ApiPageEquipePageEquipe;
       'api::page-legale.page-legale': ApiPageLegalePageLegale;
+      'api::page-services.page-services': ApiPageServicesPageServices;
       'api::page.page': ApiPagePage;
       'api::prestation.prestation': ApiPrestationPrestation;
       'api::projet.projet': ApiProjetProjet;

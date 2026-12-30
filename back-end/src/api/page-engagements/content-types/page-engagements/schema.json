@@ -1,0 +1,51 @@
+{
+  "kind": "singleType",
+  "collectionName": "page_engagements",
+  "info": {
+    "singularName": "page-engagements",
+    "pluralName": "pages-engagements",
+    "displayName": "Page Engagements"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "raisonTitre": {
+      "type": "string"
+    },
+    "raisonTexte": {
+      "type": "text"
+    },
+    "listeTitre": {
+      "type": "string"
+    },
+    "listeImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "points": {
+      "type": "component",
+      "component": "shared.point",
+      "repeatable": true
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

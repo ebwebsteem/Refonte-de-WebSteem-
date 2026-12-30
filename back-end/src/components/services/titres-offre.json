@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_services_titres_offres",
+  "info": {
+    "displayName": "Titres des pages d’offre"
+  },
+  "options": {},
+  "attributes": {
+    "titrePoints": {
+      "type": "string"
+    },
+    "titreFin": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

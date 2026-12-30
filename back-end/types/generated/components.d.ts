@@ -122,6 +122,43 @@ export interface ProjetFait extends Struct.ComponentSchema {
   };
 }
 
+export interface ServicesFamille extends Struct.ComponentSchema {
+  collectionName: 'components_services_familles';
+  info: {
+    displayName: 'Famille de services';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    services: Schema.Attribute.Relation<'oneToMany', 'api::service.service'>;
+    texte: Schema.Attribute.Text;
+    titre: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ServicesTitresOffre extends Struct.ComponentSchema {
+  collectionName: 'components_services_titres_offres';
+  info: {
+    displayName: 'Titres des pages d\u2019offre';
+  };
+  attributes: {
+    titreFin: Schema.Attribute.String;
+    titrePoints: Schema.Attribute.String;
+  };
+}
+
+export interface ServicesTitresService extends Struct.ComponentSchema {
+  collectionName: 'components_services_titres_services';
+  info: {
+    displayName: 'Titres des pages de service';
+  };
+  attributes: {
+    titreEquipe: Schema.Attribute.String;
+    titreFin: Schema.Attribute.String;
+    titrePoints: Schema.Attribute.String;
+    titreProjets: Schema.Attribute.String;
+  };
+}
+
 export interface SharedEncadre extends Struct.ComponentSchema {
   collectionName: 'components_shared_encadres';
   info: {
@@ -190,6 +227,9 @@ declare module '@strapi/strapi' {
       'accueil.projets': AccueilProjets;
       'accueil.services': AccueilServices;
       'projet.fait': ProjetFait;
+      'services.famille': ServicesFamille;
+      'services.titres-offre': ServicesTitresOffre;
+      'services.titres-service': ServicesTitresService;
       'shared.encadre': SharedEncadre;
       'shared.lien': SharedLien;
       'shared.point': SharedPoint;
