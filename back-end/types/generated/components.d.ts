@@ -1,5 +1,28 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ProjetFait extends Struct.ComponentSchema {
+  collectionName: 'components_projet_faits';
+  info: {
+    displayName: 'Ligne de la fiche';
+  };
+  attributes: {
+    adresse: Schema.Attribute.String;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    valeur: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedLien extends Struct.ComponentSchema {
+  collectionName: 'components_shared_liens';
+  info: {
+    displayName: 'Lien';
+  };
+  attributes: {
+    adresse: Schema.Attribute.String;
+    texte: Schema.Attribute.String;
+  };
+}
+
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seos';
   info: {
@@ -24,6 +47,8 @@ export interface SharedSeo extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'projet.fait': ProjetFait;
+      'shared.lien': SharedLien;
       'shared.seo': SharedSeo;
     }
   }

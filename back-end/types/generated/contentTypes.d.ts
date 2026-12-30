@@ -576,6 +576,86 @@ export interface ApiLogoClientLogoClient extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
+  collectionName: 'prestations';
+  info: {
+    displayName: 'Prestation';
+    pluralName: 'prestations';
+    singularName: 'prestation';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::prestation.prestation'
+    > &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    ordre: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProjetProjet extends Struct.CollectionTypeSchema {
+  collectionName: 'projets';
+  info: {
+    displayName: 'Projet';
+    pluralName: 'projets';
+    singularName: 'projet';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    captures: Schema.Attribute.Media<'images', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faits: Schema.Attribute.Component<'projet.fait', true>;
+    image: Schema.Attribute.Media<'images'>;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::projet.projet'
+    > &
+      Schema.Attribute.Private;
+    masquerPrestations: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    ordre: Schema.Attribute.Integer;
+    photoSurFondBlanc: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    prestations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::prestation.prestation'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    resume: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    site: Schema.Attribute.Component<'shared.lien', false>;
+    slug: Schema.Attribute.UID<'nom'> & Schema.Attribute.Required;
+    suiviPoints: Schema.Attribute.Text;
+    suiviTexte: Schema.Attribute.Text;
+    suiviTitre: Schema.Attribute.String;
+    titre: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
@@ -1161,6 +1241,8 @@ declare module '@strapi/strapi' {
       'api::avis-client.avis-client': ApiAvisClientAvisClient;
       'api::category.category': ApiCategoryCategory;
       'api::logo-client.logo-client': ApiLogoClientLogoClient;
+      'api::prestation.prestation': ApiPrestationPrestation;
+      'api::projet.projet': ApiProjetProjet;
       'api::service.service': ApiServiceService;
       'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
