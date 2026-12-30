@@ -690,6 +690,37 @@ export interface ApiProjetProjet extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiQuestionFrequenteQuestionFrequente
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'questions_frequentes';
+  info: {
+    displayName: 'Question fr\u00E9quente';
+    pluralName: 'questions-frequentes';
+    singularName: 'question-frequente';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::question-frequente.question-frequente'
+    > &
+      Schema.Attribute.Private;
+    ordre: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+    reponse: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
@@ -1278,6 +1309,7 @@ declare module '@strapi/strapi' {
       'api::offre.offre': ApiOffreOffre;
       'api::prestation.prestation': ApiPrestationPrestation;
       'api::projet.projet': ApiProjetProjet;
+      'api::question-frequente.question-frequente': ApiQuestionFrequenteQuestionFrequente;
       'api::service.service': ApiServiceService;
       'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
