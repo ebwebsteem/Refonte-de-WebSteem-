@@ -34,6 +34,17 @@
       "relation": "oneToMany",
       "target": "api::article.article",
       "mappedBy": "auteur"
+    },
+    "groupe": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "equipe",
+        "partenaire"
+      ]
+    },
+    "ordre": {
+      "type": "integer"
     }
   }
 }
