@@ -25,34 +25,25 @@ export const rubriques: { debut: string; rubrique: string }[] = [
   { debut: "/agence-web/", rubrique: "/services" },
 ];
 
-/** Colonnes de liens du pied de page. */
+/** Colonnes de liens du pied de page. La première est la plus large : ses liens tiennent sur deux colonnes. */
 export const colonnesPied: { titre: string; liens: LienTexte[] }[] = [
   {
-    titre: "Le site",
+    titre: "Navigation",
     liens: [
-      { texte: "Services", href: "/services" },
-      { texte: "Projets", href: "/portfolio" },
-      { texte: "Références", href: "/references" },
-      { texte: "Blog", href: "/blog" },
-      { texte: "Questions fréquentes", href: "/faq" },
-    ],
-  },
-  {
-    titre: "L’agence",
-    liens: [
-      { texte: "Équipe", href: "/equipe" },
-      { texte: "Engagements", href: "/engagements-rse" },
-      { texte: "Contact", href: "/contact" },
+      { texte: "Accueil", href: "/" },
+      ...menu,
+      { texte: "FAQ", href: "/faq" },
       { texte: "Espace client", href: "/espace-client" },
-      { texte: "Plan du site", href: "/plan-du-site" },
     ],
   },
-  { titre: "Offres", liens: offres.map((o) => ({ texte: o.nom, href: `/offres/${o.id}` })) },
+  { titre: "Nos offres", liens: offres.map((o) => ({ texte: o.nom, href: `/offres/${o.id}` })) },
   { titre: "Près de vous", liens: villes.map((v) => ({ texte: v.nom, href: `/agence-web/${v.id}` })) },
 ];
 
+/** Dernière ligne du pied de page. */
 export const liensLegaux: LienTexte[] = [
   { texte: "Mentions légales", href: "/mentions-legales" },
-  { texte: "Conditions générales de vente", href: "/cgv" },
-  { texte: "Confidentialité", href: "/politique-de-confidentialite" },
+  { texte: "CGV", href: "/cgv" },
+  { texte: "Politique de confidentialité (RGPD)", href: "/politique-de-confidentialite" },
+  { texte: "Plan du site", href: "/plan-du-site" },
 ];

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { LienTexte } from "@/content/types";
-import { mouvementReduit, position, suisDefilement } from "../animations/defilement";
+import { position, suisDefilement } from "../animations/defilement";
 import { BoutonLien } from "../ui/Bouton";
 import styles from "./EnTete.module.css";
 import { Logo } from "./Logo";
+import { remonte } from "./remonte";
 import { transitionCadre } from "./transition";
 
 type Props = {
@@ -69,11 +70,11 @@ export function EnTete({ menu, rendezVous, rubriques }: Props) {
   }, [ouvert]);
 
   /** Lien vers la page en cours : on remonte en haut au lieu de la recharger. */
-  const remonte = (href: string) => (e: { preventDefault: () => void }) => {
+  const auClic = (href: string) => (e: { preventDefault: () => void }) => {
     if (href !== chemin) return;
     e.preventDefault();
     setOuvert(false);
-    scrollTo({ top: 0, behavior: mouvementReduit().matches ? "auto" : "smooth" });
+    remonte();
   };
 
   const rubrique = rubriques.find((r) => chemin.startsWith(r.debut))?.rubrique;
@@ -96,7 +97,7 @@ export function EnTete({ menu, rendezVous, rubriques }: Props) {
       onFocus={() => setCache(false)}
     >
       <div className={styles.barre}>
-        <Link className={styles.logo} href="/" aria-label="WebSteem, accueil" data-logo-tete="" onNavigate={remonte("/")}>
+        <Link className={styles.logo} href="/" aria-label="WebSteem, accueil" data-logo-tete="" onNavigate={auClic("/")}>
           <Logo />
         </Link>
         <button
@@ -111,11 +112,11 @@ export function EnTete({ menu, rendezVous, rubriques }: Props) {
         </button>
         <nav className={styles.nav} id="menu-principal" aria-label="Navigation principale">
           {menu.map(({ texte, href }) => (
-            <Link key={href} className={styles.entree} href={href} aria-current={etat(href)} onNavigate={remonte(href)}>
+            <Link key={href} className={styles.entree} href={href} aria-current={etat(href)} onNavigate={auClic(href)}>
               {texte}
             </Link>
           ))}
-          <BoutonLien className={styles.action} href={rendezVous.href} onNavigate={remonte(rendezVous.href)}>
+          <BoutonLien className={styles.action} href={rendezVous.href} onNavigate={auClic(rendezVous.href)}>
             {rendezVous.texte}
           </BoutonLien>
         </nav>

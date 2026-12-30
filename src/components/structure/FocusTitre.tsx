@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { vaAuTitre } from "./remonte";
 
 /**
  * Après un changement de page, place le focus sur le titre : la lecture au
@@ -14,11 +15,7 @@ export function FocusTitre() {
   useEffect(() => {
     if (avant.current === chemin) return;
     avant.current = chemin;
-    // Next garde les dernières pages visitées, cachées : on prend le titre affiché
-    const titre = [...document.querySelectorAll<HTMLElement>("main h1")].find((h1) => h1.offsetParent !== null);
-    if (!titre) return;
-    titre.tabIndex = -1;
-    titre.focus({ preventScroll: true });
+    vaAuTitre();
   }, [chemin]);
 
   return null;

@@ -34,3 +34,14 @@
   color: var(--bleu);
   box-shadow: inset 0 0 0 1px var(--bleu);
 }
+
+.bouton.contour {
+  background: none;
+  color: var(--blanc);
+  box-shadow: inset 0 0 0 2px var(--blanc);
+}
+
+.bouton.contour:hover {
+  background: var(--blanc);
+  color: var(--encre);
+}

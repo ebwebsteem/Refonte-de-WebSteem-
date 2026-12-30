@@ -8,71 +8,28 @@
   padding: clamp(56px, 6.2vw, 88px) var(--m) 40px;
 }
 
-.appel,
+.tete,
 .colonnes,
+.partenaires,
 .legal {
   max-width: 1280px;
   margin-inline: auto;
 }
 
-.appel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 40px;
-  padding-bottom: 64px;
-}
-
-.appel p {
-  font-size: clamp(34px, 4.5vw, 64px);
-  font-weight: 600;
-  letter-spacing: -0.032em;
-  line-height: 1.05;
-}
-
-.appel a {
-  text-decoration: none;
-}
-
-.appel .mail {
-  font-size: clamp(18px, 1.7vw, 24px);
-  font-weight: 500;
-  letter-spacing: 0;
-  margin-top: 14px;
-  display: inline-block;
-}
-
-.colonnes {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(4, 1fr);
-  gap: 36px 28px;
-  border-top: 1px solid var(--gris);
-  padding-top: 44px;
-  font-size: 16px;
-  color: var(--filet);
-}
-
-.colonnes h2 {
-  font-size: 16px;
-  letter-spacing: 0;
-  color: var(--blanc);
-  margin-bottom: 8px;
-}
-
-.colonnes a {
-  display: block;
-  text-decoration: none;
-  padding: 7px 0;
-}
-
-.colonnes a:hover {
-  color: var(--blanc);
-  text-decoration: underline;
+/* Logo et présentation, question et boutons */
+.tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--gris);
 }
 
 .logo {
   display: block;
-  width: 160px;
-  margin-bottom: 22px;
+  width: 180px;
+  margin-bottom: 16px;
 }
 
 .logo svg {
@@ -81,77 +38,284 @@
   height: auto;
 }
 
-/* Sur l'accueil, la dernière section est déjà un appel : le pied de page va à l'essentiel */
-.court .appel {
-  display: none;
+.tete p {
+  max-width: 25em;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--filet);
 }
 
-.court .colonnes {
-  border-top: 0;
-  padding-top: 0;
+.question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-/* Bande claire des partenaires : tous les logos à la même hauteur */
-.partenaires {
-  margin: 44px calc(-1 * var(--m)) 0;
-  padding: 26px var(--m);
+.question p {
+  margin-right: 10px;
+  text-align: right;
+  white-space: pre;
+}
+
+.question a {
+  white-space: nowrap;
+}
+
+/* Colonnes de liens */
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, auto);
+  justify-content: space-between;
+  gap: 40px 44px;
+  padding: 48px 0 52px;
+}
+
+.colonnes h2,
+.partenaires h2 {
+  margin-bottom: 14px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.colonnes a {
+  display: inline-block;
+  padding: 7px 0;
+  text-decoration: none;
+}
+
+.colonnes a:hover,
+.legal a:hover {
+  text-decoration: underline;
+}
+
+.colonnes p {
+  margin-top: 12px;
+  line-height: 1.6;
+  color: var(--filet);
+  white-space: pre-line;
+  /* Sans l'équilibrage des lignes : Safari couperait la deuxième */
+  text-wrap: wrap;
+}
+
+.colonnes > :first-child ul {
+  columns: 2;
+  column-gap: 28px;
+  max-width: 330px;
+}
+
+.colonnes > :first-child li {
+  break-inside: avoid;
+}
+
+.colonnes .telephone {
+  font-weight: 600;
+}
+
+.reseaux {
+  display: flex;
+  gap: 10px;
+}
+
+.colonnes .reseaux a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #7f88ad;
+  border-radius: 50%;
+}
+
+.colonnes .reseaux a:hover {
   background: var(--blanc);
+  border-color: var(--blanc);
+}
+
+.reseaux svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--blanc);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.reseaux a:hover svg {
+  stroke: var(--encre);
+}
+
+/* Carte claire : trois groupes de logos séparés par un filet */
+.partenaires {
+  --contour: var(--bleu);
+  display: flex;
+  justify-content: space-between;
+  padding: 34px 40px 36px;
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--encre);
+}
+
+.partenaires > div + div {
+  padding-left: 44px;
+  border-left: 1px solid var(--filet);
 }
 
 .partenaires ul {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 1280px;
-  margin-inline: auto;
+  gap: 18px 28px;
+  min-height: 76px;
 }
 
+.partenaires a {
+  display: block;
+}
+
+/* --h : la hauteur propre à chaque logo (voir content/partenaires.ts) */
 .partenaires img {
   width: auto;
-  height: 44px;
+  height: var(--h);
 }
 
+.note {
+  margin-left: -10px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.note b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* Dernière ligne */
 .legal {
-  margin-top: 44px;
-  font-size: 14px;
-  color: var(--filet);
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  align-items: center;
+  gap: 8px 32px;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--gris);
+  font-size: 15px;
 }
 
-.partenaires + .legal {
-  margin-top: 32px;
+.legal span {
+  color: var(--filet);
+}
+
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-left: auto;
+}
+
+.legal a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+@media (max-width: 1240px) {
+  .colonnes {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .partenaires {
+    padding: 28px 28px 30px;
+  }
+
+  .partenaires > div + div {
+    padding-left: 26px;
+  }
+
+  .partenaires ul {
+    gap: 14px 16px;
+    min-height: 60px;
+  }
+
+  .partenaires img {
+    height: calc(var(--h) * 0.76);
+  }
+
+  .partenaires h2 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .tete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .question p {
+    text-align: left;
+  }
 }
 
 @media (max-width: 900px) {
-  .appel {
-    grid-template-columns: 1fr;
+  .colonnes > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .partenaires {
+    flex-direction: column;
+    gap: 24px;
+    padding: 26px 20px;
+  }
+
+  .partenaires > div + div {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .partenaires ul {
+    min-height: 0;
+  }
+
+  .partenaires img {
+    height: calc(var(--h) * 0.72);
+  }
+
+  .note {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .question {
+    flex-wrap: wrap;
+  }
+
+  .question p {
+    width: 100%;
+  }
+
+  .question a {
+    flex: 1 1 100%;
   }
 
   .colonnes {
     grid-template-columns: 1fr 1fr;
+    gap: 34px 20px;
   }
 
-  .colonnes > :first-child {
-    grid-column: 1/-1;
-  }
-}
-
-@media (max-width: 800px) {
-  .partenaires {
-    padding-block: 20px;
+  .colonnes > :nth-child(n + 4) {
+    grid-column: 1 / -1;
   }
 
-  .partenaires ul {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-items: center;
-    gap: 20px 8px;
+  .colonnes > :first-child ul {
+    max-width: none;
+    column-gap: 20px;
   }
 
-  .partenaires img {
-    height: clamp(28px, 9.2vw, 36px);
+  .legal ul {
+    margin-left: 0;
   }
 }

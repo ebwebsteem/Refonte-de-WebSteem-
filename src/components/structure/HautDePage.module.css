@@ -1,0 +1,23 @@
+.haut {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  font: inherit;
+  cursor: pointer;
+}
+
+.haut:hover {
+  text-decoration: underline;
+}
+
+/* La flèche du logo, pointe en haut */
+.haut svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  transform: rotate(-45deg);
+}
