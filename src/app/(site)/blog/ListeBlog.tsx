@@ -2,19 +2,21 @@ import { notFound } from "next/navigation";
 import { ListeArticles } from "@/components/sections/ListeArticles";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { pageBlog } from "@/content/pages/blog";
 import { blog, filDAriane } from "@/lib/donnees-structurees";
 import { lisCategories, lisListeArticles } from "@/lib/strapi/articles";
+import { lisTextes } from "@/lib/strapi/pages";
 
 type Props = { page?: number; categorie?: string };
 
 /** Contenu commun aux quatre adresses de la liste : tout le blog ou une catégorie, première page ou suivantes. */
 export async function ListeBlog({ page = 1, categorie }: Props) {
+  const { nom, titre, intro } = (await lisTextes("/blog")) ?? notFound();
   const [{ articles, aLaSuite }, categories] = await Promise.all([
     lisListeArticles({ page, categorie }),
     lisCategories(),
   ]);
-  if (articles.length === 0) notFound();
+  // Une catégorie ou une page sans article n'existe pas ; le blog, lui, peut être vide
+  if (articles.length === 0 && (categorie || page > 1)) notFound();
 
   const base = categorie ? `/blog/categorie/${categorie}` : "/blog";
   const filtres = categories.map(({ slug, nom }) => ({
@@ -23,7 +25,6 @@ export async function ListeBlog({ page = 1, categorie }: Props) {
     actif: slug === categorie,
   }));
 
-  const { nom, titre, intro } = pageBlog;
   const chemin = [{ texte: nom, href: "/blog" }];
   if (categorie) chemin.push({ texte: categories.find((c) => c.slug === categorie)?.nom ?? categorie, href: base });
   if (page > 1) chemin.push({ texte: `Page ${page}`, href: `${base}/page/${page}` });

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { LienTexte } from "@/content/types";
+import type { LienTexte } from "@/types/contenus";
 import { position, suisDefilement } from "../animations/defilement";
 import { BoutonLien } from "../ui/Bouton";
 import styles from "./EnTete.module.css";
@@ -13,7 +13,7 @@ import { transitionCadre } from "./transition";
 
 type Props = {
   menu: LienTexte[];
-  rendezVous: LienTexte;
+  rendezVous: LienTexte | null;
   /** Pages rattachées à une rubrique du menu sans être dans son adresse */
   rubriques: { debut: string; rubrique: string }[];
 };
@@ -116,9 +116,11 @@ export function EnTete({ menu, rendezVous, rubriques }: Props) {
               {texte}
             </Link>
           ))}
-          <BoutonLien className={styles.action} href={rendezVous.href} onNavigate={auClic(rendezVous.href)}>
-            {rendezVous.texte}
-          </BoutonLien>
+          {rendezVous && (
+            <BoutonLien className={styles.action} href={rendezVous.href} onNavigate={auClic(rendezVous.href)}>
+              {rendezVous.texte}
+            </BoutonLien>
+          )}
         </nav>
       </div>
     </header>

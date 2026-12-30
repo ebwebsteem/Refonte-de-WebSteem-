@@ -82,7 +82,7 @@ export function filDAriane(...etapes: LienTexte[]): Donnee {
 function liste(nom: string, fiches: Donnee[]): Donnee {
   return {
     "@type": "ItemList",
-    name: nom,
+    name: nom || undefined,
     itemListElement: fiches.map((item, rang) => ({ "@type": "ListItem", position: rang + 1, item })),
   };
 }
@@ -224,7 +224,7 @@ export function blog(nom: string, description: string, articles: ResumeArticle[]
   return {
     "@type": "Blog",
     name: nom,
-    description,
+    description: description || undefined,
     url: adresseComplete("/blog"),
     inLanguage: "fr",
     publisher: agenceCitee,

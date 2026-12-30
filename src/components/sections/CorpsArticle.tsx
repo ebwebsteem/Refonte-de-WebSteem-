@@ -1,4 +1,5 @@
 import type { pageArticle } from "@/content/pages/blog";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
 import type { ArticleComplet } from "@/types/contenus";
 import { BoutonLien } from "../ui/Bouton";
 import { Lien } from "../ui/Lien";
@@ -12,7 +13,11 @@ import { TexteLong } from "./TexteLong";
 type Props = { article: ArticleComplet; textes: typeof pageArticle };
 
 /** Le texte de l'article, son sommaire et le bouton de rendez-vous. */
-export function CorpsArticle({ article: { sommaire, texte, site }, textes }: Props) {
+export async function CorpsArticle({ article: { sommaire, texte, site }, textes }: Props) {
+  const ouvert = await lisLiensOuverts();
+  const bouton = ouvert(textes.bouton);
+  const retour = ouvert(textes.retour);
+
   return (
     <TexteLong
       nomSommaire={textes.sommaire}
@@ -23,7 +28,7 @@ export function CorpsArticle({ article: { sommaire, texte, site }, textes }: Pro
             <Sommaire parties={sommaire} />
           </>
         ) : (
-          <Lien href={textes.retour.href}>{textes.retour.texte}</Lien>
+          retour && <Lien href={retour.href}>{retour.texte}</Lien>
         )
       }
     >
@@ -46,7 +51,7 @@ export function CorpsArticle({ article: { sommaire, texte, site }, textes }: Pro
         </>
       )}
       <p className={`${texteCommun.gestes} ${styles.gestes}`}>
-        <BoutonLien href={textes.bouton.href}>{textes.bouton.texte}</BoutonLien>
+        {bouton && <BoutonLien href={bouton.href}>{bouton.texte}</BoutonLien>}
         {site && <LienExterne {...site} />}
       </p>
     </TexteLong>

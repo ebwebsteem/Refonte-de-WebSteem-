@@ -6,10 +6,11 @@ import { Section } from "../ui/Section";
 import { TeteSection } from "../ui/TeteSection";
 import styles from "./DerniersArticles.module.css";
 
-type Props = { titre: string; articles: ResumeArticle[]; lien: LienTexte };
+type Props = { titre: string; articles: ResumeArticle[]; lien: LienTexte | null };
 
 /** Derniers articles du blog. La section s'efface quand le fond passe au bleu (voir Parcours). */
 export function DerniersArticles({ titre, articles, lien }: Props) {
+  if (articles.length === 0) return null;
   return (
     <Section data-avant-final="">
       <TeteSection titre={titre} angle={135}>
@@ -20,9 +21,11 @@ export function DerniersArticles({ titre, articles, lien }: Props) {
           <LigneArticle key={article.slug} article={article} />
         ))}
       </div>
-      <p className={styles.suite}>
-        <Lien href={lien.href}>{lien.texte}</Lien>
-      </p>
+      {lien && (
+        <p className={styles.suite}>
+          <Lien href={lien.href}>{lien.texte}</Lien>
+        </p>
+      )}
     </Section>
   );
 }

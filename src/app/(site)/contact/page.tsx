@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { FormulaireContact } from "@/components/formulaires/FormulaireContact";
 import { Coordonnees } from "@/components/sections/Coordonnees";
 import { TitrePage } from "@/components/sections/TitrePage";
@@ -7,28 +8,47 @@ import { Section } from "@/components/ui/Section";
 import { pageContact } from "@/content/pages/contact";
 import { agence, filDAriane } from "@/lib/donnees-structurees";
 import { joindre } from "@/lib/joindre";
-import { metadonnees } from "@/lib/seo";
+import { metadonneesPage } from "@/lib/page";
 import { lisEquipe } from "@/lib/strapi/equipe";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { lisTextes } from "@/lib/strapi/pages";
 import { lisPied } from "@/lib/strapi/pied";
 import { lisReglages } from "@/lib/strapi/reglages";
 
-const { nom, titre, description, coordonnees, formulaire } = pageContact;
+const adresse = "/contact";
 
-export const generateMetadata = () => metadonnees({ adresse: "/contact", titre: nom, description });
+export const generateMetadata = () => metadonneesPage(adresse);
 
 export default async function PageContact() {
-  const [reglages, pied, { gerant }] = await Promise.all([lisReglages(), lisPied(), lisEquipe()]);
-  const { questions, adresse, fin } = formulaire;
+  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? notFound();
+  const [reglages, pied, { gerant }, ouvert] = await Promise.all([
+    lisReglages(),
+    lisPied(),
+    lisEquipe(),
+    lisLiensOuverts(),
+  ]);
+  const { questions, adresse: intitule, fin } = pageContact.formulaire;
   const contact = joindre(reglages);
 
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: "/contact" }), agence(reglages, pied)]}>
-      <TitrePage titre={titre} variante="large" />
+    <Page donnees={[filDAriane({ texte: nom, href: adresse }), agence(reglages, pied)]}>
+      <TitrePage titre={titre} intro={intro} variante="large" />
       <Section colle>
-        <AvecAparte aparte={<Coordonnees {...coordonnees} personne={gerant} telephone={reglages.telephone} email={reglages.email} />}>
+        <AvecAparte
+          aparte={
+            <Coordonnees
+              personne={gerant}
+              titre={encadre.titre}
+              telephone={reglages.telephone}
+              email={reglages.email}
+              bureaux={encadre.texte}
+              lien={ouvert(encadre.lien)}
+            />
+          }
+        >
           <FormulaireContact
             questions={questions}
-            adresse={adresse}
+            adresse={intitule}
             fin={{ titre: fin.titre, texte: contact ? `${fin.texte} ${contact}.` : fin.texte }}
           />
         </AvecAparte>

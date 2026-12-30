@@ -11,7 +11,7 @@ type Props = {
   titre: string;
   /** Quatre projets : les deux premiers sont montrés en grand */
   choix: ResumeProjet[];
-  action: LienTexte;
+  action: LienTexte | null;
 };
 
 /** Proportions des photos, dans l'ordre : grande, large, puis deux petites. */
@@ -34,9 +34,11 @@ export function ChoixProjets({ titre, choix, action }: Props) {
         ))}
         <Decor place="oeuf" rang={1} />
       </div>
-      <p className={styles.suite}>
-        <BoutonLien href={action.href}>{action.texte}</BoutonLien>
-      </p>
+      {action && (
+        <p className={styles.suite}>
+          <BoutonLien href={action.href}>{action.texte}</BoutonLien>
+        </p>
+      )}
     </Section>
   );
 }

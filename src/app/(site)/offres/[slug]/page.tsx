@@ -10,6 +10,7 @@ import { adressesConnues } from "@/lib/adresses";
 import { filDAriane, offre as donneesOffre } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisOffres } from "@/lib/strapi/offres";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
 import { lisReglages } from "@/lib/strapi/reglages";
 import { lisPageServices } from "@/lib/strapi/services";
 import styles from "./page.module.css";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PageOffre({ params }: Props) {
   const offre = (await trouve(params)) ?? notFound();
-  const [page, { fin }] = await Promise.all([lisPageServices(), lisReglages()]);
+  const [page, { fin }, ouvert] = await Promise.all([lisPageServices(), lisReglages(), lisLiensOuverts()]);
   const { id, nom, titre, intro, points, site, lien } = offre;
 
   return (
@@ -47,7 +48,7 @@ export default async function PageOffre({ params }: Props) {
         donneesOffre(offre),
       ]}
     >
-      <OuvertureOffre titre={titre} intro={intro} bouton={boutonOffre} site={site} />
+      <OuvertureOffre titre={titre} intro={intro} bouton={ouvert(boutonOffre)} site={site} />
       <ListePoints titre={page?.titresOffre.points ?? ""} points={points}>
         {lien && (
           <p className={styles.enSavoirPlus}>
@@ -61,7 +62,7 @@ export default async function PageOffre({ params }: Props) {
       <AppelRendezVous
         titre={page?.titresOffre.fin ?? ""}
         texte={fin.texte}
-        lien={fin.lien ? { texte: fin.lien, href: prochain.lien.href } : null}
+        lien={{ texte: fin.lien, href: prochain.lien.href }}
       />
     </Page>
   );

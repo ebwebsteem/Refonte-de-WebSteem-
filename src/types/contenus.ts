@@ -251,3 +251,60 @@ export interface PageEngagements {
   liste: { titre: string; image: Visuel | null; points: Point[] };
   seo: ReglageSeo;
 }
+
+/** Textes d'une page dont la mise en page est dans le code : /contact, /faq… */
+export interface TextesPage {
+  adresse: string;
+  nom: string;
+  titre: string;
+  intro: string;
+  /** Titre au-dessus de la liste de la page */
+  titreSection: string;
+  encadre: { titre: string; texte: string; lien: LienTexte | null };
+  seo: ReglageSeo;
+}
+
+export interface PageLegale {
+  nom: string;
+  adresse: string;
+  /** AAAA-MM-JJ, ou vide */
+  misAJour: string;
+  /** L'écriture attendue est décrite dans src/content/types.ts */
+  texte: string;
+  seo: ReglageSeo;
+}
+
+/** Page /equipe, autour des personnes. */
+export interface PageEquipe {
+  nom: string;
+  titre: string;
+  intro: string;
+  gerant: { texte: string; note: string; bouton: string; video: string };
+  titreEquipe: string;
+  titrePartenaires: string;
+  seo: ReglageSeo;
+}
+
+/** Page d'accueil, dans l'ordre des sections. */
+export interface Accueil {
+  ouverture: {
+    titre: string;
+    intro: string;
+    /** Texte du lien vers les projets */
+    lien: string;
+    photo: Visuel | null;
+    /** Sites de clients qui défilent sur l'écran de la photo */
+    ecrans: Visuel[];
+    recit: { titre: string; texte: string; lien: string };
+  };
+  logos: LogoClient[];
+  services: { titre: string };
+  projets: { titre: string; choix: Projet[] };
+  equipe: { titre: string; agence: string; partenaires: string; lien: string };
+  avis: { titre: string; photo: Visuel | null };
+  /** L'offre mise en avant ; null si elle n'est pas en ligne */
+  capCroissance: { titre: string; texte: string; lien: string; offre: Offre } | null;
+  blog: { titre: string; lien: string };
+  fin: { titre: string; texte: string };
+  seo: ReglageSeo;
+}

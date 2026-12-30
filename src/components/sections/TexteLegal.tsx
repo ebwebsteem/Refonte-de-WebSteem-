@@ -1,8 +1,9 @@
 import Link from "next/link";
-import type { PageLegale } from "@/content/types";
+import { notFound } from "next/navigation";
 import { ancres } from "@/lib/ancres";
 import { dateEnFrancais } from "@/lib/dates";
 import { filDAriane, type Donnee } from "@/lib/donnees-structurees";
+import { lisPageLegale } from "@/lib/strapi/legales";
 import { partiesLegales, type Bloc, type Morceau } from "@/lib/texte-legal";
 import { insecables } from "@/lib/typographie";
 import { Page } from "../structure/Page";
@@ -12,19 +13,19 @@ import { TexteLong } from "./TexteLong";
 import { TitrePage } from "./TitrePage";
 
 type Props = {
-  page: PageLegale;
+  adresse: string;
   /** Pour les moteurs de recherche, en plus du chemin de la page */
   donnees?: Donnee[];
 };
 
 /** Page légale entière : son titre, sa date de mise à jour, son sommaire et ses parties. */
-export function TexteLegal({ page, donnees = [] }: Props) {
-  const { nom, adresse, misAJour, texte } = page;
+export async function TexteLegal({ adresse, donnees = [] }: Props) {
+  const { nom, misAJour, texte } = (await lisPageLegale(adresse)) ?? notFound();
   const parties = partiesLegales(texte);
   const sommaire = ancres(parties.map(({ titre }) => titre));
   return (
     <Page donnees={[filDAriane({ texte: nom, href: adresse }), ...donnees]}>
-      <TitrePage titre={nom} intro={`Mise à jour\u00a0: ${dateEnFrancais(misAJour)}`} />
+      <TitrePage titre={nom} intro={misAJour && `Mise à jour\u00a0: ${dateEnFrancais(misAJour)}`} />
       <TexteLong nomSommaire="Sommaire" sommaire={<Sommaire parties={sommaire} />}>
         {parties.map(({ titre, blocs }, rang) => [
           <h2 key={sommaire[rang].id} id={sommaire[rang].id} tabIndex={-1}>

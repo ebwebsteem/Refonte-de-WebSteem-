@@ -222,3 +222,58 @@ export interface PageEngagementsStrapi extends FicheStrapi {
   points: PointStrapi[];
   seo: SeoStrapi | null;
 }
+
+/* Accueil, textes des pages, pages légales */
+
+export interface PageStrapi extends FicheStrapi {
+  nom: string;
+  adresse: string;
+  titre: Texte;
+  intro: Texte;
+  titreSection: Texte;
+  encadre: { titre: Texte; texte: Texte; lien: LienStrapi | null } | null;
+  seo: SeoStrapi | null;
+}
+
+export interface PageLegaleStrapi extends FicheStrapi {
+  nom: string;
+  adresse: string;
+  misAJour: Texte;
+  texte: Texte;
+  seo: SeoStrapi | null;
+}
+
+export interface PageEquipeStrapi extends FicheStrapi {
+  nom: Texte;
+  titre: Texte;
+  intro: Texte;
+  gerantTexte: Texte;
+  gerantNote: Texte;
+  gerantBouton: Texte;
+  gerantVideo: Texte;
+  titreEquipe: Texte;
+  titrePartenaires: Texte;
+  seo: SeoStrapi | null;
+}
+
+export interface AccueilStrapi extends FicheStrapi {
+  ouverture: {
+    titre: Texte;
+    intro: Texte;
+    texteLien: Texte;
+    photo?: MediaStrapi | null;
+    ecrans?: MediaStrapi[] | null;
+    recitTitre: Texte;
+    recitTexte: Texte;
+    recitLien: Texte;
+  } | null;
+  logos: { logos: { documentId: string }[] } | null;
+  services: { titre: Texte } | null;
+  projets: { titre: Texte; projets: { slug: string }[] } | null;
+  equipe: { titre: Texte; titreAgence: Texte; titrePartenaires: Texte; texteLien: Texte } | null;
+  avis: { titre: Texte; photo?: MediaStrapi | null } | null;
+  capCroissance: { titre: Texte; texte: Texte; texteLien: Texte; offre: { slug: string } | null } | null;
+  blog: { titre: Texte; texteLien: Texte } | null;
+  fin: { titre: Texte; texte: Texte } | null;
+  seo: SeoStrapi | null;
+}

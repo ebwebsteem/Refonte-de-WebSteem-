@@ -9,7 +9,7 @@ import styles from "./OuvertureOffre.module.css";
 type Props = {
   titre: string;
   intro: string;
-  bouton: LienTexte;
+  bouton: LienTexte | null;
   /** Site de l'offre, à côté du bouton */
   site: LienTexte | null;
 };
@@ -23,7 +23,7 @@ export function OuvertureOffre({ titre, intro, bouton, site }: Props) {
         <div>
           {intro && <p className={`${texteCommun.intro} ${styles.intro}`}>{intro}</p>}
           <p className={`${texteCommun.gestes} ${styles.gestes}`}>
-            <BoutonLien href={bouton.href}>{bouton.texte}</BoutonLien>
+            {bouton && <BoutonLien href={bouton.href}>{bouton.texte}</BoutonLien>}
             {site && <LienExterne {...site} />}
           </p>
         </div>

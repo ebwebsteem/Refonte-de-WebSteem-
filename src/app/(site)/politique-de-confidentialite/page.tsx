@@ -1,12 +1,10 @@
 import { TexteLegal } from "@/components/sections/TexteLegal";
-import { confidentialite } from "@/content/legales/politique-de-confidentialite";
-import { metadonnees } from "@/lib/seo";
+import { metadonneesLegales } from "@/lib/page";
 
-const { nom, adresse } = confidentialite;
+const adresse = "/politique-de-confidentialite";
 
-export const generateMetadata = () =>
-  metadonnees({ adresse, titre: nom, description: `${nom} du site WebSteem.` });
+export const generateMetadata = () => metadonneesLegales(adresse);
 
 export default function PageConfidentialite() {
-  return <TexteLegal page={confidentialite} />;
+  return <TexteLegal adresse={adresse} />;
 }

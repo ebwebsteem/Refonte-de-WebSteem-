@@ -16,7 +16,7 @@ type Props = {
   /** Texte du bouton qui ouvre la vidéo ; sans lui ou sans vidéo, pas de bouton */
   action: string;
   film: Video | null;
-  lien: LienTexte;
+  lien: LienTexte | null;
 };
 
 /** Présentation d'une personne, avec sa photo en grand. */
@@ -24,19 +24,19 @@ export function Portrait({ personne, texte, note, action, film, lien }: Props) {
   return (
     <Section ton="brume">
       <Colonnes>
-        <Photo image={personne.photo} ratio={1} sizes={tailles(460, "(max-width: 900px) 90vw")} />
+        {personne.photo && <Photo image={personne.photo} ratio={1} sizes={tailles(460, "(max-width: 900px) 90vw")} />}
         <div>
           <h2>{personne.nom}</h2>
-          <p className={styles.role}>{personne.role}</p>
-          <p className={`${texteCommun.intro} ${styles.texte}`}>{texte}</p>
-          <p className={`${texteCommun.note} ${styles.note}`}>{note}</p>
+          {personne.role && <p className={styles.role}>{personne.role}</p>}
+          {texte && <p className={`${texteCommun.intro} ${styles.texte}`}>{texte}</p>}
+          {note && <p className={`${texteCommun.note} ${styles.note}`}>{note}</p>}
           <div className={styles.suite}>
             {film && action && (
               <BoutonFilm film={film} className={lienCommun.lien}>
                 {action}
               </BoutonFilm>
             )}
-            <Lien href={lien.href}>{lien.texte}</Lien>
+            {lien && <Lien href={lien.href}>{lien.texte}</Lien>}
           </div>
         </div>
       </Colonnes>

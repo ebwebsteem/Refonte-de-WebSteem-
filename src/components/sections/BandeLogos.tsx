@@ -6,6 +6,7 @@ import styles from "./BandeLogos.module.css";
 
 /** Logos de clients, sur une ligne. */
 export function BandeLogos({ logos }: { logos: LogoClient[] }) {
+  if (logos.length === 0) return null;
   return (
     <section className={styles.bande}>
       <div className={styles.logos}>

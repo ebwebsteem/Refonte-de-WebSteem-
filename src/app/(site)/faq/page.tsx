@@ -1,22 +1,25 @@
+import { notFound } from "next/navigation";
 import { QuestionsFrequentes } from "@/components/sections/QuestionsFrequentes";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { pageFaq } from "@/content/pages/faq";
 import { filDAriane, questionsReponses } from "@/lib/donnees-structurees";
-import { metadonnees } from "@/lib/seo";
+import { metadonneesPage } from "@/lib/page";
 import { lisQuestions } from "@/lib/strapi/faq";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { lisTextes } from "@/lib/strapi/pages";
 
-const { nom, titre, aide } = pageFaq;
+const adresse = "/faq";
 
-export const generateMetadata = () => metadonnees({ adresse: "/faq", titre: nom, description: titre });
+export const generateMetadata = () => metadonneesPage(adresse);
 
 export default async function PageFaq() {
-  const questions = await lisQuestions();
+  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? notFound();
+  const [questions, ouvert] = await Promise.all([lisQuestions(), lisLiensOuverts()]);
 
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: "/faq" }), questionsReponses(questions)]}>
-      <TitrePage titre={titre} />
-      <QuestionsFrequentes aide={aide} questions={questions} />
+    <Page donnees={[filDAriane({ texte: nom, href: adresse }), questionsReponses(questions)]}>
+      <TitrePage titre={titre} intro={intro} />
+      <QuestionsFrequentes aide={{ ...encadre, lien: ouvert(encadre.lien) }} questions={questions} />
     </Page>
   );
 }

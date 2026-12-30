@@ -4,11 +4,12 @@ import { CorpsArticle } from "@/components/sections/CorpsArticle";
 import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { pageArticle, pageBlog } from "@/content/pages/blog";
+import { pageArticle } from "@/content/pages/blog";
 import { adressesConnues } from "@/lib/adresses";
 import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisArticle, lisArticles } from "@/lib/strapi/articles";
+import { lisTextes } from "@/lib/strapi/pages";
 import { insecables } from "@/lib/typographie";
 
 type Props = PageProps<"/blog/[slug]">;
@@ -42,11 +43,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PageArticle({ params }: Props) {
   const article = (await trouve(params)) ?? notFound();
   const { slug, titre, date, auteur, image } = article;
+  const blog = await lisTextes("/blog");
 
   return (
     <Page
       donnees={[
-        filDAriane({ texte: pageBlog.nom, href: "/blog" }, { texte: titre, href: `/blog/${slug}` }),
+        filDAriane(...(blog ? [{ texte: blog.nom, href: "/blog" }] : []), { texte: titre, href: `/blog/${slug}` }),
         donneesArticle(article),
       ]}
     >

@@ -63,7 +63,7 @@ export default async function PageService({ params }: Props) {
       <AppelRendezVous
         titre={titres?.fin ?? ""}
         texte={fin.texte}
-        lien={page && tousLesServices}
+        lien={tousLesServices}
         filet={projets.length === 0}
       />
     </Page>

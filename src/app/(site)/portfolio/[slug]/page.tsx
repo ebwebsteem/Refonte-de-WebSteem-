@@ -8,11 +8,11 @@ import { ProjetSuivant } from "@/components/sections/ProjetSuivant";
 import { SuiviProjet } from "@/components/sections/SuiviProjet";
 import { Page } from "@/components/structure/Page";
 import { textesProjet } from "@/content/pages/projet";
-import { pageProjets } from "@/content/pages/projets";
 import { adressesConnues } from "@/lib/adresses";
 import { filDAriane, projet as donneesProjet } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisAvis } from "@/lib/strapi/clients";
+import { lisTextes } from "@/lib/strapi/pages";
 import { lisProjets } from "@/lib/strapi/projets";
 
 type Props = PageProps<"/portfolio/[slug]">;
@@ -39,7 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageProjet({ params }: Props) {
-  const [{ slug }, projets, tousLesAvis] = await Promise.all([params, lisProjets(), lisAvis()]);
+  const [{ slug }, projets, tousLesAvis, page] = await Promise.all([
+    params,
+    lisProjets(),
+    lisAvis(),
+    lisTextes("/portfolio"),
+  ]);
   const projet = projets.find(({ id }) => id === slug) ?? notFound();
   const { id, nom, titre, intro, manque, faits, captures, suivi } = projet;
   const avis = tousLesAvis.find((a) => a.projet === id);
@@ -48,7 +53,7 @@ export default async function PageProjet({ params }: Props) {
   return (
     <Page
       donnees={[
-        filDAriane({ texte: pageProjets.nom, href: "/portfolio" }, { texte: nom, href: `/portfolio/${id}` }),
+        filDAriane(...(page ? [{ texte: page.nom, href: "/portfolio" }] : []), { texte: nom, href: `/portfolio/${id}` }),
         donneesProjet(projet),
       ]}
     >

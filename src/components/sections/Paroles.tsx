@@ -11,13 +11,14 @@ import styles from "./Paroles.module.css";
 type Props = {
   titre: string;
   /** Photo posée au-dessus du premier avis */
-  photo: Visuel;
+  photo: Visuel | null;
   avis: Avis[];
-  lien: LienTexte;
+  lien: LienTexte | null;
 };
 
 /** Avis de clients : le premier avec sa photo, les suivants à côté. */
 export function Paroles({ titre, photo, avis: [premier, ...suivants], lien }: Props) {
+  if (!premier) return null;
   return (
     <Section ton="peche" className={styles.paroles}>
       <Decor place="paroles" />
@@ -26,16 +27,25 @@ export function Paroles({ titre, photo, avis: [premier, ...suivants], lien }: Pr
       </TeteSection>
       <div className={styles.colonnes}>
         <div className={styles.premier}>
-          <Photo className={styles.photo} image={photo} ratio={1.32} sizes={tailles(490, "(max-width: 900px) 90vw")} />
+          {photo && (
+            <Photo
+              className={styles.photo}
+              image={photo}
+              ratio={1.32}
+              sizes={tailles(490, "(max-width: 900px) 90vw")}
+            />
+          )}
           <Temoignage avis={premier} />
         </div>
         <div className={styles.suivants}>
           {suivants.map((avis) => (
             <Temoignage key={avis.id} avis={avis} />
           ))}
-          <p>
-            <Lien href={lien.href}>{lien.texte}</Lien>
-          </p>
+          {lien && (
+            <p>
+              <Lien href={lien.href}>{lien.texte}</Lien>
+            </p>
+          )}
         </div>
       </div>
     </Section>

@@ -7,7 +7,7 @@
  */
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { LienTexte } from "@/content/types";
+import type { LienTexte, Visuel } from "@/types/contenus";
 import { mouvementReduit, suisDefilement, suisTaille } from "../animations/defilement";
 import { doux, mix, serre } from "../animations/geometrie";
 import { Decor } from "../fetes/Decor";
@@ -21,12 +21,12 @@ import styles from "./Ouverture.module.css";
 type Props = {
   titre: string;
   intro: string;
-  action: LienTexte;
-  lien: LienTexte;
-  photo: string;
-  ecrans: string[];
+  action: LienTexte | null;
+  lien: LienTexte | null;
+  photo: Visuel | null;
+  ecrans: Visuel[];
   /** Carte qui apparaît une fois la photo ouverte */
-  recit: { titre: string; texte: string; action: LienTexte };
+  recit: { titre: string; texte: string; action: LienTexte | null };
 };
 
 /** Contour de la flèche du logo, dans un carré de 1, et point autour duquel elle grandit. */
@@ -182,13 +182,15 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
         <i ref={ombre} className={styles.ombre} />
         <div ref={vue} className={styles.vue}>
           <div ref={toile} className={styles.toile}>
-            <Image src={photo} alt="" fill sizes={TAILLES_PHOTO} loading="eager" fetchPriority="high" />
-            {ecrans.map((src, rang) => (
+            {photo && (
+              <Image src={photo.src} alt={photo.alt} fill sizes={TAILLES_PHOTO} loading="eager" fetchPriority="high" />
+            )}
+            {ecrans.map(({ src, alt }, rang) => (
               <Image
                 key={src}
                 className={`${styles.ecran} ${rang === ecran - 1 ? styles.visible : ""}`.trim()}
                 src={src}
-                alt=""
+                alt={alt}
                 width={840}
                 height={570}
                 sizes={TAILLES_ECRAN}
@@ -200,10 +202,10 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
         <div className={`${styles.accroche} ${tons.surBleu}`}>
           <div ref={mots}>
             <h1>{titre}</h1>
-            <p className={texteCommun.intro}>{intro}</p>
+            {intro && <p className={texteCommun.intro}>{intro}</p>}
             <div className={texteCommun.gestes}>
-              <BoutonLien href={action.href}>{action.texte}</BoutonLien>
-              <Lien href={lien.href}>{lien.texte}</Lien>
+              {action && <BoutonLien href={action.href}>{action.texte}</BoutonLien>}
+              {lien && <Lien href={lien.href}>{lien.texte}</Lien>}
             </div>
           </div>
           <div ref={place} className={styles.place} />
@@ -216,13 +218,15 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
         <Decor place="neige" />
       </div>
 
-      <div className={styles.cadreRecit}>
-        <div className={`${styles.recit} ${ouverte ? styles.visible : ""}`.trim()}>
-          <h2>{recit.titre}</h2>
-          <p>{recit.texte}</p>
-          <BoutonLien href={recit.action.href}>{recit.action.texte}</BoutonLien>
+      {(recit.titre || recit.texte) && (
+        <div className={styles.cadreRecit}>
+          <div className={`${styles.recit} ${ouverte ? styles.visible : ""}`.trim()}>
+            {recit.titre && <h2>{recit.titre}</h2>}
+            {recit.texte && <p>{recit.texte}</p>}
+            {recit.action && <BoutonLien href={recit.action.href}>{recit.action.texte}</BoutonLien>}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { liensLegaux, navigationPied } from "@/content/navigation";
 import { pied as textes } from "@/content/pied";
 import { site } from "@/content/site";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
 import { lisPied } from "@/lib/strapi/pied";
 import { lisReglages } from "@/lib/strapi/reglages";
 import type { GroupePartenaires, LienTexte } from "@/types/contenus";
@@ -27,7 +28,13 @@ async function anneeEnCours(): Promise<string> {
 
 /** Pied de page, le même partout : contact, liens, partenaires et ligne légale. */
 export async function PiedDePage() {
-  const [annee, pied, reglages] = await Promise.all([anneeEnCours(), lisPied(), lisReglages()]);
+  const [annee, pied, reglages, ouvert] = await Promise.all([
+    anneeEnCours(),
+    lisPied(),
+    lisReglages(),
+    lisLiensOuverts(),
+  ]);
+  const contact = ouvert({ texte: pied.contact, href: textes.contact.href });
   const { telephone, email, reseaux, depuis } = reglages;
   const { coordonnees } = pied;
   const groupes = pied.partenaires.filter(({ logos, note }) => logos.length > 0 || note);
@@ -45,7 +52,7 @@ export async function PiedDePage() {
         </div>
         <div className={styles.question}>
           {pied.question && <p>{pied.question}</p>}
-          {pied.contact && <LienPied bouton texte={pied.contact} href={textes.contact.href} />}
+          {contact && <LienPied bouton {...contact} />}
           {telephone && (
             <BoutonExterne contour href={telephone.href}>
               {telephone.texte}
@@ -57,7 +64,7 @@ export async function PiedDePage() {
       <div className={styles.colonnes}>
         <div className={styles.navigation}>
           <h2>{navigationPied.titre}</h2>
-          <Liens liens={navigationPied.liens} />
+          <Liens liens={navigationPied.liens.filter(ouvert)} />
         </div>
         {(telephone || email || coordonnees.bureaux) && (
           <div>
@@ -108,7 +115,7 @@ export async function PiedDePage() {
           © {depuis && `${depuis}-`}
           {annee} {site.nom}
         </span>
-        <Liens liens={liensLegaux} />
+        <Liens liens={liensLegaux.filter(ouvert)} />
         <HautDePage>{textes.haut}</HautDePage>
       </div>
     </CadrePied>

@@ -9,7 +9,7 @@ export function TousLesAvis({ titre, avis }: { titre: string; avis: Avis[] }) {
   if (avis.length === 0) return null;
   return (
     <Section>
-      <h2 className={texteCommun.titreListe}>{titre}</h2>
+      {titre && <h2 className={texteCommun.titreListe}>{titre}</h2>}
       <div className={styles.colonnes}>
         {avis.map((a) => (
           <Temoignage key={a.id} className={styles.avis} avis={a} />

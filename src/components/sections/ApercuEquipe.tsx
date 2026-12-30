@@ -9,26 +9,30 @@ import styles from "./ApercuEquipe.module.css";
 type Props = {
   titre: string;
   groupes: { nom: string; gens: Membre[]; colonnes: "trois" | "huit" }[];
-  lien: LienTexte;
+  lien: LienTexte | null;
 };
 
 /** L'équipe de l'agence, puis ses partenaires en plus petit. */
 export function ApercuEquipe({ titre, groupes, lien }: Props) {
+  const remplis = groupes.filter(({ gens }) => gens.length > 0);
+  if (remplis.length === 0) return null;
   return (
     <Section>
       <TeteSection titre={titre} largeur={13} angle={135} />
-      {groupes.map(({ nom, gens, colonnes }) => (
-        <div key={nom} className={styles.groupe}>
-          <h3>{nom}</h3>
+      {remplis.map(({ nom, gens, colonnes }) => (
+        <div key={colonnes} className={styles.groupe}>
+          {nom && <h3>{nom}</h3>}
           <div className={styles.liste}>
             <ListeGens gens={gens} colonnes={colonnes} />
             {colonnes === "huit" && <Decor place="oeuf" rang={2} />}
           </div>
         </div>
       ))}
-      <p className={styles.suite}>
-        <Lien href={lien.href}>{lien.texte}</Lien>
-      </p>
+      {lien && (
+        <p className={styles.suite}>
+          <Lien href={lien.href}>{lien.texte}</Lien>
+        </p>
+      )}
     </Section>
   );
 }

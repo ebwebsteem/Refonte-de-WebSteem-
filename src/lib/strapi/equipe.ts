@@ -1,11 +1,13 @@
-/** Les personnes de l'agence et ses partenaires. */
+/** Les personnes de l'agence, ses partenaires et la page /equipe. */
 import "server-only";
 import * as local from "@/content/equipe";
+import { pageEquipe } from "@/content/pages/equipe";
+import { reglagesSeo } from "@/content/seo";
 import { visuelLocal } from "@/lib/visuels";
-import type { Equipe, Membre } from "@/types/contenus";
-import type { MembreStrapi } from "@/types/strapi";
-import { rangees, VISUEL, visuel } from "./champs";
-import { lisFiches } from "./lecture";
+import type { Equipe, Membre, PageEquipe } from "@/types/contenus";
+import type { MembreStrapi, PageEquipeStrapi } from "@/types/strapi";
+import { rangees, SEO, seo, VISUEL, visuel } from "./champs";
+import { lisFiches, lisUnique } from "./lecture";
 
 /** La personne présentée en grand sur /equipe, et qui répond sur /contact. */
 const GERANT = "Emmanuel Bertrand";
@@ -38,4 +40,37 @@ function depuisLocal({ id, nom, role, photo }: local.Membre): Membre {
 export function membres({ agence, partenaires }: Equipe, ids: string[]): Membre[] {
   const tous = [...agence, ...partenaires];
   return ids.flatMap((id) => tous.find((membre) => membre.id === id) ?? []);
+}
+
+/** Les textes de la page /equipe, ou null si elle n'est pas publiée. */
+export async function lisPageEquipe(): Promise<PageEquipe | null> {
+  const fiche = await lisUnique<PageEquipeStrapi>("page-equipe", { populate: { seo: SEO } });
+  if (fiche === null) return null;
+  if (!fiche) {
+    const { nom, titre, intro, gerant, equipe, partenaires } = pageEquipe;
+    return {
+      nom,
+      titre,
+      intro,
+      gerant: { texte: gerant.texte, note: gerant.note, bouton: gerant.lien.texte, video: gerant.film },
+      titreEquipe: equipe.titre,
+      titrePartenaires: partenaires.titre,
+      seo: reglagesSeo["/equipe"] ?? {},
+    };
+  }
+  const nom = fiche.nom || pageEquipe.nom;
+  return {
+    nom,
+    titre: fiche.titre || nom,
+    intro: fiche.intro ?? "",
+    gerant: {
+      texte: fiche.gerantTexte ?? "",
+      note: fiche.gerantNote ?? "",
+      bouton: fiche.gerantBouton ?? "",
+      video: fiche.gerantVideo ?? "",
+    },
+    titreEquipe: fiche.titreEquipe ?? "",
+    titrePartenaires: fiche.titrePartenaires ?? "",
+    seo: seo(fiche.seo),
+  };
 }
