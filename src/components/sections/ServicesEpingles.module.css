@@ -117,7 +117,8 @@
   }
 }
 
-@media (min-width: 561px) and (max-width: 900px) and (min-height: 820px) {
+@media (min-width: 561px) and (max-width: 900px) and (min-height: 1100px),
+  (min-width: 761px) and (max-width: 900px) and (min-height: 920px) {
   .large h2 {
     font-size: 32px;
   }
@@ -137,6 +138,109 @@
 
   .plus {
     display: block;
+  }
+}
+
+/* Écrans peu hauts : tout se resserre pour que la fiche entière reste visible */
+@media (min-width: 901px) and (max-height: 760px) {
+  .epingle {
+    padding-block: 84px 12px;
+  }
+
+  .large {
+    row-gap: 14px;
+  }
+
+  .fiche {
+    padding-block: 20px;
+    gap: 10px;
+  }
+
+  .fiche h3 {
+    font-size: 24px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .fiche dl {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 640px) {
+  .plus {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 735px), (max-width: 380px) and (max-height: 790px) {
+  .epingle {
+    padding-block: 84px 12px;
+  }
+
+  .large {
+    gap: 8px;
+  }
+
+  .large h2 {
+    font-size: clamp(16px, 5vw, 20px);
+  }
+
+  .large .nom {
+    font-size: clamp(18px, 3svh, 22px);
+  }
+
+  .fiche {
+    padding: 12px 16px;
+    gap: 6px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 655px), (max-width: 340px) and (max-height: 700px) {
+  .fiche dl {
+    display: none;
+  }
+}
+
+/* Téléphone couché : la liste à gauche, la fiche à droite */
+@media (max-height: 500px) {
+  .large {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 6px 24px;
+  }
+
+  .large h2 {
+    font-size: 18px;
+  }
+
+  .large .nom {
+    font-size: clamp(15px, 5svh, 22px);
+    padding-block: 0.1em 0.14em;
+  }
+
+  .fiche {
+    min-height: 0;
+    padding: 12px 20px;
+    gap: 6px;
+  }
+
+  .fiche h3 {
+    font-size: 18px;
+  }
+
+  .fiche dl {
+    display: none;
   }
 }
 

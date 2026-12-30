@@ -9,7 +9,7 @@ import styles from "./ApercuEquipe.module.css";
 
 type Props = {
   titre: string;
-  groupes: { nom: string; gens: Membre[]; colonnes: "quatre" | "huit" }[];
+  groupes: { nom: string; gens: Membre[]; colonnes: "trois" | "huit" }[];
   lien: LienTexte;
 };
 

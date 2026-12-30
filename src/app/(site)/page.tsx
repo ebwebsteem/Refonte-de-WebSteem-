@@ -20,6 +20,13 @@ import { getDerniersArticles } from "@/lib/articles";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** Les noms à la suite. Au-delà de cinq personnes, les quatre premiers puis « et 3 autres ». */
+function noms(ids: string[]): string {
+  const tous = membres(ids).map(({ nom }) => nom);
+  if (tous.length <= 5) return tous.join(", ");
+  return `${tous.slice(0, 4).join(", ")} et ${tous.length - 4} autres`;
+}
+
 /** Seuls les champs affichés partent vers le navigateur. */
 const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
   id: s.id,
@@ -27,9 +34,7 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
   titre: s.titre,
   intro: s.intro,
   points: s.points,
-  avec: membres(s.equipe)
-    .map((membre) => membre.nom)
-    .join(", "),
+  avec: noms(s.equipe),
 }));
 
 export default async function PageAccueil() {
@@ -47,7 +52,7 @@ export default async function PageAccueil() {
         <ApercuEquipe
           {...apercu}
           groupes={[
-            { nom: agence, gens: equipe, colonnes: "quatre" },
+            { nom: agence, gens: equipe, colonnes: "trois" },
             { nom: autour, gens: partenaires, colonnes: "huit" },
           ]}
         />

@@ -5,7 +5,7 @@ import { rendezVous } from "../navigation";
 export const pageEquipe = {
   nom: "Équipe",
   titre: "Vous saurez toujours à qui parler.",
-  intro: "Quatre personnes à l’agence, et seize partenaires que nous connaissons bien.",
+  intro: "Trois personnes à l’agence, et seize partenaires que nous connaissons bien.",
   gerant: {
     personne: membres(["emmanuel"])[0],
     texte:

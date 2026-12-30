@@ -6,7 +6,7 @@ export interface Membre {
   photo: string;
 }
 
-/** Les quatre personnes de l'agence. */
+/** Les trois personnes de l'agence. */
 export const equipe: Membre[] = [
   {
     id: "emmanuel",
@@ -14,7 +14,6 @@ export const equipe: Membre[] = [
     role: "Gérant de WebSteem, webmaster",
     photo: "/images/e-emmanuel.webp",
   },
-  { id: "robin", nom: "Robin Hourtané", role: "Développeur web", photo: "/images/e-robin.webp" },
   { id: "gregory", nom: "Grégory Beylier", role: "Développeur web", photo: "/images/e-gregory.webp" },
   {
     id: "quentin",

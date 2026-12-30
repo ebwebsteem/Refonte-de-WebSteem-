@@ -41,7 +41,7 @@ export const accueil = {
     action: { texte: `Voir les ${projets.length} projets`, href: "/portfolio" },
   },
   equipe: {
-    titre: "Quatre à l’agence, seize partenaires autour.",
+    titre: "Trois à l’agence, seize partenaires autour.",
     agence: "L’équipe WebSteem",
     partenaires: "Nos partenaires",
     lien: { texte: "Rencontrer l’équipe", href: "/equipe" },
