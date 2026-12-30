@@ -1,0 +1,5 @@
+section > .photo {
+  height: min(68vh, 680px);
+  aspect-ratio: auto;
+  border-radius: 0;
+}
