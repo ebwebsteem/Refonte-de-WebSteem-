@@ -1,17 +1,8 @@
-.colonnes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px clamp(32px, 6vw, 96px);
-  align-items: start;
+.filet {
+  border-top: 1px solid var(--filet);
 }
 
 .suite > p,
 .suite > a {
   margin-top: 20px;
-}
-
-@media (max-width: 900px) {
-  .colonnes {
-    grid-template-columns: 1fr;
-  }
 }
