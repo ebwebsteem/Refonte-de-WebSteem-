@@ -60,15 +60,27 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
   const [ecran, setEcran] = useState(0);
 
   useEffect(() => {
+    // Relevés une seule fois : quand on quitte la page, React vide les refs avant d'arrêter les abonnements
+    const noeud = {
+      fenetre: fenetre.current!,
+      scene: scene.current!,
+      place: place.current!,
+      mots: mots.current!,
+      vue: vue.current!,
+      toile: toile.current!,
+      ombre: ombre.current!,
+      plan: plan.current!,
+      coupe: coupe.current!,
+    };
     const calme = mouvementReduit();
     let dessine = () => {};
 
     /** Relève la place de la flèche et de la photo. À refaire quand la page change de taille. */
     function mesure() {
-      const r = place.current!.getBoundingClientRect();
-      const o = scene.current!.getBoundingClientRect();
-      const W = scene.current!.clientWidth;
-      const H = scene.current!.clientHeight;
+      const r = noeud.place.getBoundingClientRect();
+      const o = noeud.scene.getBoundingClientRect();
+      const W = noeud.scene.clientWidth;
+      const H = noeud.scene.clientHeight;
       if (!W) return;
       const petit = W < 800;
 
@@ -87,10 +99,10 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
         y: serre(H * (petit ? 0.3 : 0.42) - h1 * VISAGE[1], H - h1, 0),
         w: w1,
       };
-      toile.current!.style.width = `${W}px`;
+      noeud.toile.style.width = `${W}px`;
 
       dessine = () => {
-        const p = calme.matches ? 0 : serre(-fenetre.current!.getBoundingClientRect().top / (H * 1.35));
+        const p = calme.matches ? 0 : serre(-noeud.fenetre.getBoundingClientRect().top / (H * 1.35));
         const e = doux(p);
         const t = S * (S1 / S) ** e;
         const k = Math.min(1, e / 0.6);
@@ -102,12 +114,12 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
               `${(cx + dx * S + (a - CENTRE[0]) * t * z).toFixed(1)}px ${(cy + dy * S + (b - CENTRE[1]) * t * z).toFixed(1)}px`,
           ).join(",")})`;
 
-        vue.current!.style.clipPath = p >= 1 ? "none" : fleche(0, 0);
+        noeud.vue.style.clipPath = p >= 1 ? "none" : fleche(0, 0);
         // Derrière la photo : la flèche rouge, puis une plus grande, ton sur ton
-        ombre.current!.style.clipPath = fleche(-0.045, 0.05);
-        plan.current!.style.clipPath = fleche(-0.08, 0.13, 1.06);
+        noeud.ombre.style.clipPath = fleche(-0.045, 0.05);
+        noeud.plan.style.clipPath = fleche(-0.08, 0.13, 1.06);
         // Le bord taillé s'efface quand la flèche s'ouvre
-        coupe.current!.style.setProperty("--k", k.toFixed(3));
+        noeud.coupe.style.setProperty("--k", k.toFixed(3));
 
         // La photo est en place avant que le bas de l'écran se découvre. Elle couvre la
         // flèche à droite et en bas ; à gauche et en haut, son ciel se prolonge dans le fond.
@@ -124,9 +136,9 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
           (droite - fx) / ((1 - a) * w),
           ((bas - fy) / ((1 - b) * h)) * (k > 0.2 ? 1 : 0.97),
         );
-        toile.current!.style.transform = `translate(${fx - a * w * z}px,${fy - b * h * z}px) scale(${(w * z) / W})`;
+        noeud.toile.style.transform = `translate(${fx - a * w * z}px,${fy - b * h * z}px) scale(${(w * z) / W})`;
 
-        const texte = mots.current!.style;
+        const texte = noeud.mots.style;
         texte.opacity = String(Math.max(0, 1 - p * 4));
         texte.transform = `translateY(${-p * 90}px)`;
         texte.visibility = p > 0.26 ? "hidden" : "";
