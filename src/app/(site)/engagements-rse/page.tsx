@@ -1,18 +1,25 @@
+import { notFound } from "next/navigation";
 import { ListePoints } from "@/components/sections/ListePoints";
 import { RaisonDetre } from "@/components/sections/RaisonDetre";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
-import { pageEngagements } from "@/content/pages/engagements";
 import { filDAriane } from "@/lib/donnees-structurees";
-import { metadonnees } from "@/lib/seo";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisPageEngagements } from "@/lib/strapi/engagements";
 
-const { nom, titre, intro, raison, liste } = pageEngagements;
+const adresse = "/engagements-rse";
 
-export const generateMetadata = () => metadonnees({ adresse: "/engagements-rse", titre: nom, description: intro });
+export async function generateMetadata() {
+  const page = await lisPageEngagements();
+  if (!page) return metadonneesIntrouvable;
+  return metadonnees({ adresse, titre: page.nom, description: page.intro, seo: page.seo });
+}
 
-export default function PageEngagements() {
+export default async function PageEngagements() {
+  const { nom, titre, intro, raison, liste } = (await lisPageEngagements()) ?? notFound();
+
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: "/engagements-rse" })]}>
+    <Page donnees={[filDAriane({ texte: nom, href: adresse })]}>
       <TitrePage titre={titre} intro={intro} />
       <RaisonDetre {...raison} />
       <ListePoints {...liste} />

@@ -1,6 +1,5 @@
-import type { Point } from "@/content/types";
 import { tailles } from "@/lib/tailles";
-import { visuelLocal } from "@/lib/visuels";
+import type { Point, Visuel } from "@/types/contenus";
 import { Colonnes } from "../ui/Colonnes";
 import { Lignes } from "../ui/Lignes";
 import { Photo } from "../ui/Photo";
@@ -11,7 +10,7 @@ type Props = {
   titre: string;
   points: Point[];
   /** Photo sous le titre */
-  image?: string;
+  image?: Visuel | null;
   colle?: boolean;
   /** Ce qui suit la liste */
   children?: React.ReactNode;
@@ -19,17 +18,18 @@ type Props = {
 
 /** Un titre à gauche et la liste détaillée à droite. */
 export function ListePoints({ titre, points, image, colle, children }: Props) {
+  if (points.length === 0 && !image && !children) return null;
   return (
     <Section colle={colle}>
       <Colonnes>
         <div>
-          <h2>{titre}</h2>
+          {titre && <h2>{titre}</h2>}
           {image && (
-            <Photo className={styles.photo} image={visuelLocal(image)} ratio={0.85} sizes={tailles(460, "(max-width: 900px) 90vw")} />
+            <Photo className={styles.photo} image={image} ratio={0.85} sizes={tailles(460, "(max-width: 900px) 90vw")} />
           )}
         </div>
         <div>
-          <Lignes points={points} />
+          {points.length > 0 && <Lignes points={points} />}
           {children}
         </div>
       </Colonnes>

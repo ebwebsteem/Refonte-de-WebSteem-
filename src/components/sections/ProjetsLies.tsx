@@ -7,11 +7,11 @@ import styles from "./ProjetsLies.module.css";
 
 type Props = { titre: string; projets: ResumeProjet[] };
 
-/** Trois projets en rapport avec la page. */
+/** Des projets en rapport avec la page, trois par ligne. */
 export function ProjetsLies({ titre, projets }: Props) {
   return (
     <Section>
-      <h2 className={texteCommun.titreListe}>{titre}</h2>
+      {titre && <h2 className={texteCommun.titreListe}>{titre}</h2>}
       <div className={styles.projets}>
         {projets.map((projet) => (
           <CarteProjet key={projet.id} projet={projet} ratio={1} sizes={tailles(410, "(max-width: 800px) 45vw")} />

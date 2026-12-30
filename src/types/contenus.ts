@@ -187,3 +187,67 @@ export interface Projet extends ResumeProjet {
   suivi: { titre: string; texte: string; points: string[] } | null;
   seo: ReglageSeo;
 }
+
+/** Un métier de l'agence : /services/[id]. */
+export interface Service {
+  id: string;
+  /** Nom complet, ex. « Référencement naturel (SEO) » */
+  nom: string;
+  /** Nom des grandes listes, ex. « Référencement » */
+  nomCourt: string;
+  /** Précision affichée sous le nom */
+  resume: string;
+  titre: string;
+  intro: string;
+  points: Point[];
+  /** Identifiants des personnes, dans l'ordre d'affichage */
+  equipe: string[];
+  /** Identifiants des projets, dans l'ordre d'affichage */
+  projets: string[];
+  image: Visuel | null;
+  seo: ReglageSeo;
+}
+
+/** Une offre prête à démarrer : /offres/[id]. */
+export interface Offre {
+  id: string;
+  nom: string;
+  titre: string;
+  intro: string;
+  points: Point[];
+  /** Site de l'offre : lien à côté du premier bouton, vers un nouvel onglet */
+  site: LienTexte | null;
+  /** Lien sous la liste, avec le texte qui l'annonce */
+  lien: (LienTexte & { intro: string }) | null;
+  seo: ReglageSeo;
+}
+
+export interface Question {
+  id: string;
+  question: string;
+  reponse: string;
+}
+
+/** Page /services, et les titres communs aux pages de service et d'offre. */
+export interface PageServices {
+  nom: string;
+  titre: string;
+  intro: string;
+  familles: { titre: string; texte: string; image: Visuel | null; services: Service[] }[];
+  /** Titre au-dessus des offres */
+  offres: string;
+  titresService: { points: string; equipe: string; projets: string; fin: string };
+  titresOffre: { points: string; fin: string };
+  seo: ReglageSeo;
+}
+
+/** Page /engagements-rse. */
+export interface PageEngagements {
+  nom: string;
+  titre: string;
+  intro: string;
+  /** Une phrase en grand, sous un petit titre */
+  raison: { surtitre: string; texte: string };
+  liste: { titre: string; image: Visuel | null; points: Point[] };
+  seo: ReglageSeo;
+}

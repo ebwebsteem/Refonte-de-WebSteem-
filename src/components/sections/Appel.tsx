@@ -18,9 +18,9 @@ export function Appel({ ton, titre, texte, filet, children }: Props) {
   return (
     <Section ton={ton} className={filet ? styles.filet : undefined}>
       <Colonnes parts="moitie">
-        <h2>{titre}</h2>
+        {titre && <h2>{titre}</h2>}
         <div className={styles.suite}>
-          <p className={texteCommun.intro}>{texte}</p>
+          {texte && <p className={texteCommun.intro}>{texte}</p>}
           <div className={`${texteCommun.gestes} ${styles.gestes}`}>{children}</div>
         </div>
       </Colonnes>

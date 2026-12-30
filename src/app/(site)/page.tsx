@@ -13,17 +13,17 @@ import { Lien } from "@/components/ui/Lien";
 import { LienExterne } from "@/components/ui/LienExterne";
 import { Vignette } from "@/components/video/Vignette";
 import { accueil, paroles } from "@/content/accueil";
-import { membres } from "@/content/equipe";
-import { services } from "@/content/services";
 import { agence as donneesAgence, filmEmmanuel, siteWeb } from "@/lib/donnees-structurees";
 import { metadonnees } from "@/lib/seo";
 import { lisDerniersArticles } from "@/lib/strapi/articles";
 import { lisAvis, lisLogos } from "@/lib/strapi/clients";
-import { lisEquipe } from "@/lib/strapi/equipe";
+import { lisEquipe, membres } from "@/lib/strapi/equipe";
 import { lisPied } from "@/lib/strapi/pied";
 import { projetsParId } from "@/lib/strapi/projets";
 import { lisReglages } from "@/lib/strapi/reglages";
+import { lisServices } from "@/lib/strapi/services";
 import { visuelLocal } from "@/lib/visuels";
+import type { Equipe, Membre, Service } from "@/types/contenus";
 
 export async function generateMetadata() {
   const { titre, description } = await lisReglages();
@@ -31,27 +31,23 @@ export async function generateMetadata() {
 }
 
 /** Les noms à la suite. Au-delà de cinq personnes, les quatre premiers puis « et 3 autres ». */
-function noms(ids: string[]): string {
-  const tous = membres(ids).map(({ nom }) => nom);
+function noms(gens: Membre[]): string {
+  const tous = gens.map(({ nom }) => nom);
   if (tous.length <= 5) return tous.join(", ");
   return `${tous.slice(0, 4).join(", ")} et ${tous.length - 4} autres`;
 }
 
 /** Seuls les champs affichés partent vers le navigateur. */
-const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
-  id: s.id,
-  nomCourt: s.nomCourt,
-  titre: s.titre,
-  intro: s.intro,
-  points: s.points,
-  avec: noms(s.equipe),
-}));
+function epingle({ id, nomCourt, titre, intro, points, equipe }: Service, tous: Equipe): ServiceEpingle {
+  return { id, nomCourt, titre, intro, points, avec: noms(membres(tous, equipe)) };
+}
 
 export default async function PageAccueil() {
-  const [reglages, pied, gens, logos, avis, choix, articles] = await Promise.all([
+  const [reglages, pied, gens, services, logos, avis, choix, articles] = await Promise.all([
     lisReglages(),
     lisPied(),
     lisEquipe(),
+    lisServices(),
     lisLogos(),
     lisAvis(),
     projetsParId(accueil.projets.choix.map(({ projet }) => projet.id)),
@@ -66,7 +62,7 @@ export default async function PageAccueil() {
       <Parcours>
         <Ouverture {...accueil.ouverture} />
         <BandeLogos logos={logos.filter(({ nom }) => accueil.logos.some((logo) => logo.nom === nom))} />
-        <ServicesEpingles {...accueil.services} services={servicesEpingles} />
+        <ServicesEpingles {...accueil.services} services={services.map((service) => epingle(service, gens))} />
         <ChoixProjets {...accueil.projets} choix={choix} />
         <ApercuEquipe
           {...apercu}

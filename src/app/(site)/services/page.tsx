@@ -1,24 +1,46 @@
+import { notFound } from "next/navigation";
 import { FamilleServices } from "@/components/sections/FamilleServices";
 import { OffresADemarrer } from "@/components/sections/OffresADemarrer";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageServices } from "@/content/pages/services";
-import { services } from "@/content/services";
 import { filDAriane, listeServices } from "@/lib/donnees-structurees";
-import { metadonnees } from "@/lib/seo";
+import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisOffres } from "@/lib/strapi/offres";
+import { lisPageServices, lisServices } from "@/lib/strapi/services";
 
-const { nom, titre, intro, familles, offres } = pageServices;
+export async function generateMetadata() {
+  const page = await lisPageServices();
+  if (!page) return metadonneesIntrouvable;
+  return metadonnees({ adresse: "/services", titre: page.nom, description: page.intro, seo: page.seo });
+}
 
-export const generateMetadata = () => metadonnees({ adresse: "/services", titre: nom, description: intro });
+export default async function PageServices() {
+  const [page, services, offres] = await Promise.all([lisPageServices(), lisServices(), lisOffres()]);
+  if (!page) notFound();
 
-export default function PageServices() {
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: "/services" }), listeServices(nom, services)]}>
-      <TitrePage titre={titre} intro={intro} />
-      {familles.map((famille, rang) => (
-        <FamilleServices key={famille.titre} {...famille} photoAGauche={rang % 2 === 0} />
+    <Page donnees={[filDAriane({ texte: page.nom, href: "/services" }), listeServices(page.nom, services)]}>
+      <TitrePage titre={page.titre} intro={page.intro} />
+      {page.familles.map(({ titre, texte, image, services }, rang) => (
+        <FamilleServices
+          key={titre}
+          titre={titre}
+          texte={texte}
+          image={image}
+          services={services.map(({ id, nomCourt, resume }) => ({
+            nom: nomCourt,
+            precision: resume,
+            href: `/services/${id}`,
+          }))}
+          photoAGauche={rang % 2 === 0}
+        />
       ))}
-      <OffresADemarrer {...offres} />
+      <OffresADemarrer
+        titre={page.offres}
+        action={pageServices.offres.action}
+        offres={offres.map(({ id, nom, intro }) => ({ titre: nom, texte: intro, href: `/offres/${id}` }))}
+      />
     </Page>
   );
 }

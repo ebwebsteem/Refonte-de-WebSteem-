@@ -15,7 +15,7 @@ export function GrandeListe({ lignes }: Props) {
             <Fleche />
             <strong>{nom}</strong>
           </Link>
-          <span>{precision}</span>
+          {precision && <span>{precision}</span>}
         </li>
       ))}
     </ul>

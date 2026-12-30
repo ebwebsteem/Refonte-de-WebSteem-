@@ -166,3 +166,59 @@ export interface ProjetStrapi extends FicheRangee {
   captures?: MediaStrapi[] | null;
   seo: SeoStrapi | null;
 }
+
+/* Services, offres, questions, engagements */
+
+export interface ServiceStrapi extends FicheRangee {
+  nom: string;
+  nomCourt: Texte;
+  slug: string;
+  titre: string;
+  descriptionCourte: Texte;
+  intro: Texte;
+  points: PointStrapi[];
+  equipe: { documentId: string }[];
+  projets: { slug: string }[];
+  image?: MediaStrapi | null;
+  seo: SeoStrapi | null;
+}
+
+export interface OffreStrapi extends FicheRangee {
+  nom: string;
+  slug: string;
+  titre: Texte;
+  intro: Texte;
+  points: PointStrapi[];
+  site: LienStrapi | null;
+  annonceLien: Texte;
+  lien: LienStrapi | null;
+  seo: SeoStrapi | null;
+}
+
+export interface QuestionStrapi extends FicheRangee {
+  question: string;
+  reponse: string;
+}
+
+export interface PageServicesStrapi extends FicheStrapi {
+  nom: Texte;
+  titre: Texte;
+  intro: Texte;
+  familles: { titre: string; texte: Texte; image?: MediaStrapi | null; services: { slug: string }[] }[];
+  titreOffres: Texte;
+  titresService: { titrePoints: Texte; titreEquipe: Texte; titreProjets: Texte; titreFin: Texte } | null;
+  titresOffre: { titrePoints: Texte; titreFin: Texte } | null;
+  seo: SeoStrapi | null;
+}
+
+export interface PageEngagementsStrapi extends FicheStrapi {
+  nom: Texte;
+  titre: Texte;
+  intro: Texte;
+  raisonTitre: Texte;
+  raisonTexte: Texte;
+  listeTitre: Texte;
+  listeImage?: MediaStrapi | null;
+  points: PointStrapi[];
+  seo: SeoStrapi | null;
+}

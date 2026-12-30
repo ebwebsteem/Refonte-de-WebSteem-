@@ -6,6 +6,7 @@ type Props = { image: Visuel | null; ratio: number };
 
 /** Photo sur toute la largeur du contenu, juste sous le titre de la page. */
 export function PhotoLarge({ image, ratio }: Props) {
+  if (!image) return null;
   return (
     <Section colle>
       <Photo image={image} ratio={ratio} sizes="90vw" prioritaire />

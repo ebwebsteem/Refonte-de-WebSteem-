@@ -3,12 +3,22 @@
  * lisent les moteurs de recherche et les IA. Rien n'est ajouté qui ne soit pas
  * affiché dans la page.
  */
-import type { Question } from "@/content/faq";
-import type { Offre } from "@/content/offres";
-import type { Service } from "@/content/services";
 import { site } from "@/content/site";
-import type { LienTexte, Point } from "@/content/types";
-import type { ArticleComplet, Membre, Pied, Projet, Reglages, ResumeArticle, ResumeProjet, Video } from "@/types/contenus";
+import type {
+  ArticleComplet,
+  LienTexte,
+  Membre,
+  Offre,
+  Pied,
+  Point,
+  Projet,
+  Question,
+  Reglages,
+  ResumeArticle,
+  ResumeProjet,
+  Service,
+  Video,
+} from "@/types/contenus";
 import { adresseComplete, adresseImage } from "./seo";
 
 export type Donnee = { "@type": string } & Record<string, unknown>;
@@ -105,7 +115,7 @@ function prestation(nom: string, description: string, adresse: string, points: P
   return {
     "@type": "Service",
     name: nom,
-    description,
+    description: description || undefined,
     url: adresseComplete(adresse),
     provider: agenceCitee,
     hasOfferCatalog: points.length
@@ -114,7 +124,7 @@ function prestation(nom: string, description: string, adresse: string, points: P
           name: nom,
           itemListElement: points.map(({ titre, texte }) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: titre, description: texte },
+            itemOffered: { "@type": "Service", name: titre, description: texte || undefined },
           })),
         }
       : undefined,

@@ -16,7 +16,7 @@ export function Gens({ titre, gens, colonnes, ton, colle }: Props) {
   if (gens.length === 0) return null;
   return (
     <Section ton={ton} colle={colle}>
-      <h2 className={texteCommun.titreListe}>{titre}</h2>
+      {titre && <h2 className={texteCommun.titreListe}>{titre}</h2>}
       <ListeGens gens={gens} colonnes={colonnes} />
     </Section>
   );
