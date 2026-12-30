@@ -69,5 +69,12 @@
       "repeatable": false,
       "required": false
     }
+  },
+  "config": {
+    "attributes": {
+      "contenu": {
+        "hidden": true
+      }
+    }
   }
 }

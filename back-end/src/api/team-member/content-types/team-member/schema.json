@@ -46,5 +46,12 @@
     "ordre": {
       "type": "integer"
     }
+  },
+  "config": {
+    "attributes": {
+      "bio": {
+        "hidden": true
+      }
+    }
   }
 }
