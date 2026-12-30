@@ -94,8 +94,9 @@ function feu(x: CanvasRenderingContext2D, L: number, H: number, fleche: Path2D, 
   let prochain = 0;
   const couche = H <= 500;
   const petit = L < 700 && !couche;
-  /** Petit téléphone : hauteur, sur 1, où le texte de l'ouverture s'arrête */
-  const sousLeTexte = L < 390 && H <= 700 ? 0.66 : 0.53;
+  /** Téléphone avec les barres du navigateur : la seule place libre est à droite du bouton, ou sous le lien */
+  const serre = petit && !devant && H < 800;
+  const libre = (L <= 413 ? 400 : 480) / H;
 
   function bouquet(cx: number, cy: number, age = 0.1) {
     const nombre = 3 * Math.floor(13 + hasard() * 6);
@@ -115,7 +116,8 @@ function feu(x: CanvasRenderingContext2D, L: number, H: number, fleche: Path2D, 
 
   /** Les bouquets éclatent là où il n'y a pas de texte. */
   function place(): [number, number] {
-    if (petit) return [L * (0.55 + hasard() * 0.42), H * (devant ? 0.05 + hasard() * 0.2 : sousLeTexte + hasard() * 0.12)];
+    if (serre) return [L * (0.84 + hasard() * 0.12), H * libre + hasard() * 30];
+    if (petit) return [L * (0.55 + hasard() * 0.42), H * (devant ? 0.05 + hasard() * 0.2 : 0.53 + hasard() * 0.12)];
     if (devant) return [L * (0.62 + hasard() * 0.34), H * (0.12 + hasard() * 0.22 + (hasard() > 0.5 ? 0.5 : 0))];
     if (couche) return [L * (0.74 + hasard() * 0.22), H * (0.14 + hasard() * 0.4)];
     return [L * (0.5 + hasard() * 0.47), H * (0.1 + hasard() * 0.34)];
@@ -123,7 +125,7 @@ function feu(x: CanvasRenderingContext2D, L: number, H: number, fleche: Path2D, 
 
   // Bouquets déjà ouverts à l'arrivée : ce sont les seuls en mouvement réduit
   const depart = petit
-    ? [[0.84, devant ? 0.14 : sousLeTexte + 0.04, 0.6]]
+    ? [[0.84, devant ? 0.14 : serre ? libre : 0.57, 0.6]]
     : devant
       ? [
           [0.9, 0.22, 0.62],

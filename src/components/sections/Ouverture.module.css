@@ -184,7 +184,20 @@
   }
 }
 
+/*
+ * Téléphone. --manque : la hauteur qui manque quand les barres du navigateur sont
+ * affichées. Elle vaut 0 à partir de 800 px de haut. Calculée en svh, elle ne bouge
+ * pas quand ces barres se replient : la flèche ne saute pas pendant le défilement.
+ */
 @media (max-width: 800px) {
+  .scene {
+    --manque: clamp(0px, 800px - 100svh, 120px);
+  }
+
+  .coupe {
+    height: clamp(6rem, 25svh - var(--manque) * 0.5, 15rem);
+  }
+
   .accroche {
     grid-template-columns: 1fr;
     align-content: start;
@@ -208,17 +221,25 @@
   }
 }
 
-/* Petit téléphone peu haut : la bande du bas s'abaisse et la flèche se glisse à droite, à côté du lien */
-@media (max-width: 389px) and (max-height: 700px) {
-  .coupe {
-    height: 17svh;
+/*
+ * Le lien passe sous le bouton : il reste de la place à leur droite. Quand la hauteur
+ * manque, la flèche y remonte et se cale à droite. Son bord suit une pente de 0,4865 :
+ * au-delà de 48 % de la largeur moins 54 px, elle toucherait le lien.
+ */
+@media (max-width: 413px) {
+  .accroche p + div {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .place {
-    width: min(46vw, calc(100svh - 440px));
+    --monte: min(var(--manque) * 1.1, 48% - 54px);
+    --cote: min(80vw, 100svh - 500px + var(--monte));
+    width: var(--cote);
     min-width: 0;
     justify-self: end;
-    margin-top: -64px;
+    margin-top: calc(-1 * var(--monte));
+    margin-right: clamp(0px, (100svh - 700px) * 3, (100% - var(--cote)) / 2);
   }
 }
 
