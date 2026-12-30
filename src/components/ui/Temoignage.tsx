@@ -1,12 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Avis } from "@/content/avis";
+import { insecables } from "@/lib/typographie";
 import styles from "./Temoignage.module.css";
-
-/** En français, une espace insécable précède « : ; ! ? » : le signe ne passe jamais seul à la ligne. */
-function insecables(texte: string): string {
-  return texte.replace(/ ([:;!?»])/g, "\u00a0$1");
-}
 
 type Props = {
   avis: Avis;

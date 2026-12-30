@@ -145,10 +145,13 @@
   }
 
   .partenaires ul {
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: center;
+    gap: 20px 8px;
   }
 
   .partenaires img {
-    height: clamp(18px, 6vw, 40px);
+    height: clamp(28px, 9.2vw, 36px);
   }
 }

@@ -7,5 +7,6 @@ export const site = {
     "WebSteem accompagne les PME, les commerçants et les associations, à Grenoble et à Saint-Cyr-sur-Mer.",
   email: "contact@websteem.com",
   telephone: { texte: "06 78 28 19 27", href: "tel:+33678281927" },
-  copyright: "© 2020-2026 WebSteem",
+  /** Première année du copyright ; la dernière se calcule (voir structure/PiedDePage.tsx) */
+  depuis: 2020,
 };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { colonnesPied, liensLegaux } from "@/content/navigation";
 import { logosPartenaires } from "@/content/partenaires";
@@ -7,7 +8,16 @@ import { CadrePied } from "./CadrePied";
 import { Logo } from "./Logo";
 import styles from "./PiedDePage.module.css";
 
-export function PiedDePage() {
+/** Année en cours, revue chaque jour : le copyright change tout seul le 1er janvier. */
+async function anneeEnCours(): Promise<string> {
+  "use cache";
+  cacheLife("days");
+  return new Intl.DateTimeFormat("fr-FR", { year: "numeric", timeZone: "Europe/Paris" }).format(new Date());
+}
+
+export async function PiedDePage() {
+  const annee = await anneeEnCours();
+
   return (
     <CadrePied className={styles.pied} classeAccueil={styles.court}>
       <div className={styles.appel}>
@@ -57,7 +67,9 @@ export function PiedDePage() {
       </div>
 
       <div className={styles.legal}>
-        <span>{site.copyright}</span>
+        <span>
+          © {site.depuis}-{annee} {site.nom}
+        </span>
         {liensLegaux.map(({ texte, href }) => (
           <Link key={href} href={href}>
             {texte}
