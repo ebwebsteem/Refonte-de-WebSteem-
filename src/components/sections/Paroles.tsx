@@ -1,7 +1,5 @@
-import type { Avis } from "@/content/avis";
-import type { LienTexte } from "@/content/types";
 import { tailles } from "@/lib/tailles";
-import type { Visuel } from "@/types/contenus";
+import type { Avis, LienTexte, Visuel } from "@/types/contenus";
 import { Decor } from "../fetes/Decor";
 import { Lien } from "../ui/Lien";
 import { Photo } from "../ui/Photo";
@@ -33,7 +31,7 @@ export function Paroles({ titre, photo, avis: [premier, ...suivants], lien }: Pr
         </div>
         <div className={styles.suivants}>
           {suivants.map((avis) => (
-            <Temoignage key={avis.nom} avis={avis} />
+            <Temoignage key={avis.id} avis={avis} />
           ))}
           <p>
             <Lien href={lien.href}>{lien.texte}</Lien>

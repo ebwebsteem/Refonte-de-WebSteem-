@@ -13,16 +13,21 @@ import { Lien } from "@/components/ui/Lien";
 import { LienExterne } from "@/components/ui/LienExterne";
 import { Vignette } from "@/components/video/Vignette";
 import { accueil, paroles } from "@/content/accueil";
-import { equipe, membres, partenaires } from "@/content/equipe";
+import { membres } from "@/content/equipe";
 import { services } from "@/content/services";
-import { site } from "@/content/site";
-import { video } from "@/content/video";
 import { agence as donneesAgence, filmEmmanuel, siteWeb } from "@/lib/donnees-structurees";
 import { metadonnees } from "@/lib/seo";
 import { lisDerniersArticles } from "@/lib/strapi/articles";
+import { lisAvis, lisLogos } from "@/lib/strapi/clients";
+import { lisEquipe } from "@/lib/strapi/equipe";
+import { lisPied } from "@/lib/strapi/pied";
+import { lisReglages } from "@/lib/strapi/reglages";
+import { visuelLocal } from "@/lib/visuels";
 
-export const generateMetadata = () =>
-  metadonnees({ adresse: "/", titre: site.titre, description: site.description });
+export async function generateMetadata() {
+  const { titre, description } = await lisReglages();
+  return metadonnees({ adresse: "/", titre, description });
+}
 
 /** Les noms à la suite. Au-delà de cinq personnes, les quatre premiers puis « et 3 autres ». */
 function noms(ids: string[]): string {
@@ -42,33 +47,41 @@ const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
 }));
 
 export default async function PageAccueil() {
-  const articles = await lisDerniersArticles(3);
+  const [reglages, pied, gens, logos, avis, articles] = await Promise.all([
+    lisReglages(),
+    lisPied(),
+    lisEquipe(),
+    lisLogos(),
+    lisAvis(),
+    lisDerniersArticles(3),
+  ]);
+  const { video } = reglages;
   const { agence, partenaires: autour, ...apercu } = accueil.equipe;
   const { site: siteOffre, lien, ...capCroissance } = accueil.capCroissance;
 
   return (
-    <Page donnees={[siteWeb, donneesAgence(), filmEmmanuel()]}>
+    <Page donnees={[siteWeb, donneesAgence(reglages, pied), ...filmEmmanuel(video)]}>
       <Parcours>
         <Ouverture {...accueil.ouverture} />
-        <BandeLogos logos={accueil.logos} />
+        <BandeLogos logos={logos.filter(({ nom }) => accueil.logos.some((logo) => logo.nom === nom))} />
         <ServicesEpingles {...accueil.services} services={servicesEpingles} />
         <ChoixProjets {...accueil.projets} />
         <ApercuEquipe
           {...apercu}
           groupes={[
-            { nom: agence, gens: equipe, colonnes: "trois" },
-            { nom: autour, gens: partenaires, colonnes: "huit" },
+            { nom: agence, gens: gens.agence, colonnes: "trois" },
+            { nom: autour, gens: gens.partenaires, colonnes: "huit" },
           ]}
         />
-        <Paroles {...paroles} />
+        <Paroles {...paroles} photo={visuelLocal(paroles.photo.src, paroles.photo.alt)} avis={avis.slice(0, 4)} />
         <Appel ton="bleu" {...capCroissance}>
           <LienExterne bouton {...siteOffre} />
           <Lien href={lien.href}>{lien.texte}</Lien>
         </Appel>
         <DerniersArticles {...accueil.blog} articles={articles} />
-        <OnEnParle {...accueil.final} />
+        <OnEnParle {...accueil.final} telephone={reglages.telephone} />
       </Parcours>
-      <Vignette titre={video.titre} {...video.vignette} />
+      {video && <Vignette film={video} />}
     </Page>
   );
 }

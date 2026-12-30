@@ -1,4 +1,4 @@
-import type { ReseauSocial } from "@/content/site";
+import type { ReseauSocial } from "@/types/contenus";
 
 /** Tracés dans un carré de 24. */
 const traces: Record<ReseauSocial["id"], React.ReactNode> = {

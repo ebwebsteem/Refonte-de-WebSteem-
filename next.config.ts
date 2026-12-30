@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 import { redirections } from "./src/content/redirections";
 
 // Même valeur par défaut que dans src/lib/strapi/client.ts
-const strapiUrl = process.env.STRAPI_URL ?? "http://localhost:1337";
+const strapi = new URL(process.env.STRAPI_URL ?? "http://localhost:1337");
+
+/** Strapi tourne sur la même machine ou le même réseau que le site. */
+const strapiLocal = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(strapi.hostname);
 
 const nextConfig: NextConfig = {
   // Build autonome pour le déploiement Passenger (repris de develop)
@@ -18,6 +21,9 @@ const nextConfig: NextConfig = {
   // Adresses de l'ancien site
   redirects: async () =>
     Object.entries(redirections).map(([source, destination]) => ({ source, destination, permanent: true })),
+
+  // Une vidéo déposée dans Strapi : le navigateur la lit à travers le site
+  rewrites: async () => [{ source: "/uploads/:chemin*", destination: new URL("/uploads/:chemin*", strapi).href }],
 
   // Nécessaire pour 'use cache' / cacheLife / cacheTag (appels Strapi)
   cacheComponents: true,
@@ -36,11 +42,17 @@ const nextConfig: NextConfig = {
     qualities: [80],
     // <Image> de Next.js refuse les images externes non déclarées ici :
     // on autorise uniquement le dossier des médias uploadés dans Strapi.
-    remotePatterns: [new URL(`${strapiUrl}/uploads/**`)],
-    // En local, Strapi tourne sur localhost. Depuis Next 16, l'optimisation
-    // d'images venant d'une IP locale est bloquée par défaut (protection SSRF).
-    // On ne l'autorise qu'en développement.
-    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
+    remotePatterns: [
+      {
+        protocol: strapi.protocol === "https:" ? "https" : "http",
+        hostname: strapi.hostname,
+        port: strapi.port,
+        pathname: "/uploads/**",
+      },
+    ],
+    // Next bloque les images d'une adresse locale (protection SSRF). On ne les
+    // autorise que si Strapi est lui-même à une adresse locale.
+    dangerouslyAllowLocalIP: strapiLocal,
   },
 };
 

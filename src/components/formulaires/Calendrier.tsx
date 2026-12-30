@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import type { pageRendezVous } from "@/content/pages/rendez-vous";
 import { AvecAparte } from "../ui/AvecAparte";
 import { Bouton } from "../ui/Bouton";
 import styles from "./Calendrier.module.css";
@@ -24,7 +23,18 @@ const suisLaDate = (previent: () => void) => {
 const aujourdhui = () => new Date().setHours(0, 0, 0, 0);
 const inconnu = () => null;
 
-type Props = (typeof pageRendezVous)["calendrier"];
+type Texte = { titre: string; texte: string };
+
+type Props = {
+  /** Heures proposées chaque jour */
+  creneaux: string[];
+  /** Nombre de mois que l'on peut parcourir */
+  mois: number;
+  /** À côté du calendrier, avant le choix d'un jour */
+  invite: Texte;
+  /** Après la demande : le créneau choisi s'ajoute au bout du texte */
+  fin: Texte;
+};
 
 /** Choix d'un jour ouvré, puis d'une heure. */
 export function Calendrier({ creneaux, mois: nombreDeMois, invite, fin }: Props) {
@@ -56,7 +66,7 @@ export function Calendrier({ creneaux, mois: nombreDeMois, invite, fin }: Props)
   let suite = (
     <>
       <h2>{invite.titre}</h2>
-      <p>{invite.texte}</p>
+      {invite.texte && <p>{invite.texte}</p>}
     </>
   );
   if (demande) {

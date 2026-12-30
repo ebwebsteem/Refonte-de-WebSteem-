@@ -1,5 +1,4 @@
 import { membres } from "../equipe";
-import { site } from "../site";
 
 /** Les trois questions à choix du formulaire, dans l'ordre des étapes. */
 export const questionsContact = [
@@ -44,7 +43,8 @@ export const pageContact = {
     /** L'envoi par e-mail n'est pas branché : on ne laisse jamais croire que la demande est partie */
     fin: {
       titre: "Votre demande n’est pas partie.",
-      texte: `L’envoi en ligne n’est pas encore ouvert. Appelez le ${site.telephone.texte} ou écrivez à ${site.email}.`,
+      /** Suivi de « Appelez le… ou écrivez à… », d'après les réglages du site */
+      texte: "L’envoi en ligne n’est pas encore ouvert.",
     },
   },
 };

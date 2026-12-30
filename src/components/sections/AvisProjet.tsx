@@ -1,4 +1,4 @@
-import type { Avis } from "@/content/avis";
+import type { Avis } from "@/types/contenus";
 import { Section } from "../ui/Section";
 import { Temoignage } from "../ui/Temoignage";
 

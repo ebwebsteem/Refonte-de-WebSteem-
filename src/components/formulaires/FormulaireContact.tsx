@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { recoitDemande } from "@/app/(site)/contact/actions";
-import type { pageContact } from "@/content/pages/contact";
+import type { questionsContact } from "@/content/pages/contact";
 import { Bouton } from "../ui/Bouton";
 import texteCommun from "../ui/texte.module.css";
 import { demandeVide, PIEGE, verifieAdresse, verifieChoix, type Champ, type Erreur } from "./demande";
@@ -19,7 +19,12 @@ const CHAMPS: { nom: Champ; intitule: string; remplissage: string }[] = [
   { nom: "email", intitule: "E-mail *", remplissage: "email" },
 ];
 
-type Props = (typeof pageContact)["formulaire"];
+type Props = {
+  questions: typeof questionsContact;
+  /** Titre de la dernière étape, celle des coordonnées */
+  adresse: string;
+  fin: { titre: string; texte: string };
+};
 
 /** Formulaire en quatre étapes : trois questions à choix, puis les coordonnées. */
 export function FormulaireContact({ questions, adresse, fin }: Props) {

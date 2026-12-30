@@ -56,32 +56,6 @@
   border: 0;
 }
 
-.ecran > .attente {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  padding: clamp(1rem, 6%, 4.5rem);
-}
-
-.attente img {
-  width: min(26vw, 17.5rem);
-  border-radius: 0.5rem;
-}
-
-.attente p {
-  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
-}
-
-.attente b {
-  display: block;
-  font-weight: 600;
-  font-size: clamp(1.1875rem, 3vw, 2.375rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: 0.5em;
-}
-
 /* L'écran s'ouvre en biais, dans l'angle de la flèche du logo */
 @media (prefers-reduced-motion: no-preference) {
   .film[open] {

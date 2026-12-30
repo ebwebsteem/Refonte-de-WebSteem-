@@ -43,11 +43,17 @@ export async function interroge<T>(adresse: string): Promise<T> {
   return (await reponse.json()) as T;
 }
 
+/** Chemin d'un fichier que le navigateur lit lui-même, comme une vidéo. next.config.ts le relie à Strapi. */
+export function cheminMedia(url: string): string {
+  const { pathname } = new URL(url, STRAPI_URL);
+  return pathname.startsWith("/uploads/") ? pathname : url;
+}
+
 /**
  * Adresse complète d'un média. Selon l'endroit, Strapi donne « /uploads/photo.jpg »
  * ou l'adresse complète vue depuis l'administration : seule la fin compte.
  */
 export function adresseMedia(url: string): string {
-  const { pathname } = new URL(url, STRAPI_URL);
-  return pathname.startsWith("/uploads/") ? `${STRAPI_URL}${pathname}` : url;
+  const chemin = cheminMedia(url);
+  return chemin.startsWith("/") ? `${STRAPI_URL}${chemin}` : chemin;
 }

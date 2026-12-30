@@ -17,10 +17,4 @@ export const video = {
     /** Sur les petits téléphones, pour tenir sur une ligne */
     actionCourte: "Vidéo YouTube, 3 min",
   },
-  /** Affiché à la place de la vidéo si les deux champs sont vides */
-  attente: {
-    image: "/images/e-emmanuel.webp",
-    titre: "La vidéo d’Emmanuel s’affichera ici.",
-    manque: "[À FOURNIR : le lien ou le fichier de la vidéo]",
-  },
 };

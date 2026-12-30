@@ -12,6 +12,7 @@ import { pageProjets } from "@/content/pages/projets";
 import { projets } from "@/content/projets";
 import { filDAriane, projet as donneesProjet } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisAvis } from "@/lib/strapi/clients";
 import { visuelLocal } from "@/lib/visuels";
 
 type Props = PageProps<"/portfolio/[slug]">;
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PageProjet({ params }: Props) {
   const projet = (await trouve(params)) ?? notFound();
   const contenu = pageProjet(projet);
-  const { presentation, captures, suivi, avis, suivant } = contenu;
+  const { presentation, captures, suivi, suivant } = contenu;
+  const avis = (await lisAvis()).find((a) => a.projet === projet.id);
 
   return (
     <Page

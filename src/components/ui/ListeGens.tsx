@@ -1,6 +1,5 @@
-import type { Membre } from "@/content/equipe";
 import { tailles } from "@/lib/tailles";
-import { visuelLocal } from "@/lib/visuels";
+import type { Membre } from "@/types/contenus";
 import styles from "./ListeGens.module.css";
 import { Photo } from "./Photo";
 
@@ -23,7 +22,7 @@ export function ListeGens({ gens, colonnes = "quatre" }: Props) {
     <ul className={`${styles.gens} ${variante}`.trim()}>
       {gens.map((personne) => (
         <li key={personne.id}>
-          <Photo image={visuelLocal(personne.photo)} ratio={1} sizes={TAILLES[colonnes]} />
+          <Photo image={personne.photo} voisin={personne.nom} ratio={1} sizes={TAILLES[colonnes]} />
           <b>{personne.nom}</b>
           <span>{personne.role}</span>
         </li>

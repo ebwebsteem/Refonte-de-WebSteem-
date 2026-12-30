@@ -99,6 +99,13 @@ export interface Membre {
   photo: Visuel | null;
 }
 
+export interface Equipe {
+  agence: Membre[];
+  partenaires: Membre[];
+  /** La personne qui répond aux clients. Elle fait aussi partie de l'agence */
+  gerant: Membre | null;
+}
+
 export interface LogoClient {
   id: string;
   nom: string;
@@ -111,7 +118,7 @@ export interface Avis {
   role: string;
   texte: string;
   logo: Visuel | null;
-  /** Fin de l'adresse du projet lié */
+  /** Fin de l'adresse du projet lié ; vide s'il n'y en a pas */
   projet: string;
 }
 

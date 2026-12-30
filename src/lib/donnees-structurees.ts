@@ -1,19 +1,16 @@
 /**
  * Données structurées (schema.org) : le contenu des pages, dans la forme que
- * lisent les moteurs de recherche et les IA. Tout vient de src/content : rien
- * n'est ajouté qui ne soit pas affiché dans la page.
+ * lisent les moteurs de recherche et les IA. Rien n'est ajouté qui ne soit pas
+ * affiché dans la page.
  */
-import type { Membre } from "@/content/equipe";
 import type { Question } from "@/content/faq";
 import type { Offre } from "@/content/offres";
 import type { pageProjet } from "@/content/pages/projet";
-import { pied } from "@/content/pied";
 import type { Projet } from "@/content/projets";
 import type { Service } from "@/content/services";
-import { reseauxSociaux, site } from "@/content/site";
+import { site } from "@/content/site";
 import type { LienTexte, Point } from "@/content/types";
-import { video } from "@/content/video";
-import type { ArticleComplet, ResumeArticle } from "@/types/contenus";
+import type { ArticleComplet, Membre, Pied, Reglages, ResumeArticle, Video } from "@/types/contenus";
 import { adresseComplete, adresseImage } from "./seo";
 
 export type Donnee = { "@type": string } & Record<string, unknown>;
@@ -27,26 +24,27 @@ const agenceCitee: Donnee = {
 };
 
 /** L'agence. Les rues et le numéro de TVA ne sont donnés que là où ils sont affichés : les mentions légales. */
-export function agence({ complete = false } = {}): Donnee {
+export function agence(reglages: Reglages, pied: Pied, { complete = false } = {}): Donnee {
+  const { telephone, email, depuis, tva, bureaux, reseaux, partage } = reglages;
   return {
     ...agenceCitee,
     "@type": "LocalBusiness",
-    description: pied.presentation,
+    description: pied.presentation || undefined,
     logo: adresseComplete("/brand/logo-websteem-bleu.png"),
-    image: adresseComplete("/images/partage.png"),
-    telephone: site.telephone.href.replace("tel:", ""),
-    email: site.email,
-    foundingDate: String(site.depuis),
-    vatID: complete ? site.tva.replaceAll(" ", "") : undefined,
-    address: site.bureaux.map(({ ville, departement, rue, codePostal }) => ({
+    image: partage ? adresseImage(partage.src) : undefined,
+    telephone: telephone?.href.replace("tel:", ""),
+    email: email || undefined,
+    foundingDate: depuis ? String(depuis) : undefined,
+    vatID: (complete && tva.replaceAll(" ", "")) || undefined,
+    address: bureaux.map(({ ville, departement, rue, codePostal }) => ({
       "@type": "PostalAddress",
-      ...(complete && { streetAddress: rue, postalCode: codePostal }),
+      ...(complete && { streetAddress: rue || undefined, postalCode: codePostal || undefined }),
       addressLocality: ville,
-      addressRegion: departement,
+      addressRegion: departement || undefined,
       addressCountry: "FR",
     })),
     areaServed: { "@type": "Country", name: "France" },
-    sameAs: reseauxSociaux.map(({ href }) => href),
+    sameAs: reseaux.map(({ href }) => href),
   };
 }
 
@@ -81,16 +79,17 @@ function liste(nom: string, fiches: Donnee[]): Donnee {
   };
 }
 
-/** La vidéo d'Emmanuel. */
-export function filmEmmanuel(): Donnee {
-  const { titre, youtube, fichier, miseEnLigne, minutes, vignette } = video;
-  return {
+/** La vidéo d'Emmanuel, quand il y en a une. */
+export function filmEmmanuel(video: Video | null): Donnee[] {
+  if (!video) return [];
+  const { titre, youtube, fichier, miseEnLigne, minutes, image } = video;
+  const film = {
     "@type": "VideoObject",
     name: titre,
     description: titre,
-    thumbnailUrl: adresseComplete(vignette.image),
+    thumbnailUrl: image ? adresseImage(image.src) : undefined,
     uploadDate: miseEnLigne || undefined,
-    duration: `PT${minutes}M`,
+    duration: minutes ? `PT${minutes}M` : undefined,
     ...(fichier
       ? { contentUrl: adresseComplete(fichier) }
       : {
@@ -100,6 +99,7 @@ export function filmEmmanuel(): Donnee {
     inLanguage: "fr",
     publisher: agenceCitee,
   };
+  return [film];
 }
 
 /** Une prestation : service ou offre. */
@@ -174,8 +174,8 @@ export function personnes(nom: string, gens: Membre[], lien: "worksFor" | "affil
     gens.map((m) => ({
       "@type": "Person",
       name: m.nom,
-      jobTitle: m.role,
-      image: adresseComplete(m.photo),
+      jobTitle: m.role || undefined,
+      image: m.photo ? adresseImage(m.photo.src) : undefined,
       [lien]: agenceCitee,
     })),
   );

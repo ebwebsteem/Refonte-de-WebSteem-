@@ -1,4 +1,4 @@
-import type { Avis } from "@/content/avis";
+import type { Avis } from "@/types/contenus";
 import { insecables } from "@/lib/typographie";
 import { Colonnes } from "../ui/Colonnes";
 import { Section } from "../ui/Section";

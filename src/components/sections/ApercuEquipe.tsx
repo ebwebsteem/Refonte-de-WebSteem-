@@ -1,5 +1,4 @@
-import type { Membre } from "@/content/equipe";
-import type { LienTexte } from "@/content/types";
+import type { LienTexte, Membre } from "@/types/contenus";
 import { Decor } from "../fetes/Decor";
 import { Lien } from "../ui/Lien";
 import { ListeGens } from "../ui/ListeGens";

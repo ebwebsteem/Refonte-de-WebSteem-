@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { cacheLife } from "next/cache";
 import { liensLegaux, navigationPied } from "@/content/navigation";
-import { groupesPartenaires } from "@/content/partenaires";
-import { pied } from "@/content/pied";
-import { reseauxSociaux, site } from "@/content/site";
-import type { LienTexte } from "@/content/types";
+import { pied as textes } from "@/content/pied";
+import { site } from "@/content/site";
+import { lisPied } from "@/lib/strapi/pied";
+import { lisReglages } from "@/lib/strapi/reglages";
+import type { GroupePartenaires, LienTexte } from "@/types/contenus";
 import { Decor } from "../fetes/Decor";
 import { BoutonExterne } from "../ui/Bouton";
 import { CadrePied } from "./CadrePied";
@@ -14,16 +15,22 @@ import { LienPied } from "./LienPied";
 import { Logo } from "./Logo";
 import styles from "./PiedDePage.module.css";
 
-/** Année en cours, revue chaque jour : le copyright change tout seul le 1er janvier. */
+/**
+ * Année en cours, revue chaque jour : le copyright change tout seul le 1er janvier.
+ * Sans « expire » : sinon, toutes les pages expireraient avec elle.
+ */
 async function anneeEnCours(): Promise<string> {
   "use cache";
-  cacheLife("days");
+  cacheLife({ stale: 30, revalidate: 86400 });
   return new Intl.DateTimeFormat("fr-FR", { year: "numeric", timeZone: "Europe/Paris" }).format(new Date());
 }
 
 /** Pied de page, le même partout : contact, liens, partenaires et ligne légale. */
 export async function PiedDePage() {
-  const annee = await anneeEnCours();
+  const [annee, pied, reglages] = await Promise.all([anneeEnCours(), lisPied(), lisReglages()]);
+  const { telephone, email, reseaux, depuis } = reglages;
+  const { coordonnees } = pied;
+  const groupes = pied.partenaires.filter(({ logos, note }) => logos.length > 0 || note);
 
   return (
     <CadrePied className={styles.pied}>
@@ -34,14 +41,16 @@ export async function PiedDePage() {
           <span className={styles.logo}>
             <Logo />
           </span>
-          <p>{pied.presentation}</p>
+          {pied.presentation && <p>{pied.presentation}</p>}
         </div>
         <div className={styles.question}>
-          <p>{pied.question}</p>
-          <LienPied bouton {...pied.contact} />
-          <BoutonExterne contour href={site.telephone.href}>
-            {site.telephone.texte}
-          </BoutonExterne>
+          {pied.question && <p>{pied.question}</p>}
+          {pied.contact && <LienPied bouton texte={pied.contact} href={textes.contact.href} />}
+          {telephone && (
+            <BoutonExterne contour href={telephone.href}>
+              {telephone.texte}
+            </BoutonExterne>
+          )}
         </div>
       </div>
 
@@ -50,72 +59,98 @@ export async function PiedDePage() {
           <h2>{navigationPied.titre}</h2>
           <Liens liens={navigationPied.liens} />
         </div>
-        <div>
-          <h2>{pied.coordonnees.titre}</h2>
-          <ul>
-            <li>
-              <a className={styles.telephone} href={site.telephone.href}>
-                {site.telephone.international}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </li>
-          </ul>
-          <p>{pied.coordonnees.bureaux}</p>
-        </div>
-        <div>
-          <h2>{pied.reseaux}</h2>
-          <ul className={styles.reseaux}>
-            {reseauxSociaux.map(({ id, nom, href }) => (
-              <li key={id}>
-                <a href={href} target="_blank" rel="noopener" aria-label={`${nom} (nouvel onglet)`}>
-                  <IconeReseau id={id} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className={styles.partenaires}>
-        {groupesPartenaires.map(({ titre, logos, note }) => (
-          <div key={titre}>
-            <h2>{titre}</h2>
+        {(telephone || email || coordonnees.bureaux) && (
+          <div>
+            {coordonnees.titre && <h2>{coordonnees.titre}</h2>}
             <ul>
-              {logos.map(({ nom, href, image, largeur, hauteur, affichage }) => (
-                <li key={href}>
-                  <a href={href} target="_blank" rel="noopener">
-                    <Image
-                      src={image}
-                      alt={`${nom} (nouvel onglet)`}
-                      width={largeur}
-                      height={hauteur}
-                      style={{ "--h": `${affichage / 16}rem` } as React.CSSProperties}
-                      unoptimized
-                    />
+              {telephone && (
+                <li>
+                  <a className={styles.telephone} href={telephone.href}>
+                    {telephone.international}
                   </a>
                 </li>
-              ))}
-              {note && (
-                <li className={styles.note}>
-                  <b>{note.titre}</b>
-                  {note.texte}
+              )}
+              {email && (
+                <li>
+                  <a href={`mailto:${email}`}>{email}</a>
                 </li>
               )}
             </ul>
+            {coordonnees.bureaux && <p>{coordonnees.bureaux}</p>}
           </div>
-        ))}
+        )}
+        {reseaux.length > 0 && (
+          <div>
+            {pied.reseaux && <h2>{pied.reseaux}</h2>}
+            <ul className={styles.reseaux}>
+              {reseaux.map(({ id, nom, href }) => (
+                <li key={id}>
+                  <a href={href} target="_blank" rel="noopener" aria-label={`${nom} (nouvel onglet)`}>
+                    <IconeReseau id={id} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
+
+      {groupes.length > 0 && (
+        <div className={styles.partenaires}>
+          {groupes.map((groupe) => (
+            <Groupe key={groupe.titre} {...groupe} />
+          ))}
+        </div>
+      )}
 
       <div className={styles.legal}>
         <span>
-          © {site.depuis}-{annee} {site.nom}
+          © {depuis && `${depuis}-`}
+          {annee} {site.nom}
         </span>
         <Liens liens={liensLegaux} />
-        <HautDePage>{pied.haut}</HautDePage>
+        <HautDePage>{textes.haut}</HautDePage>
       </div>
     </CadrePied>
+  );
+}
+
+/** Des logos de partenaires sous un titre, avec une note à droite pour certains. */
+function Groupe({ titre, logos, note }: GroupePartenaires) {
+  return (
+    <div>
+      <h2>{titre}</h2>
+      <ul>
+        {logos.map(({ nom, href, image, affichage }) => {
+          const logo = (
+            <Image
+              src={image.src}
+              alt={href ? `${nom} (nouvel onglet)` : nom}
+              width={image.largeur}
+              height={image.hauteur}
+              style={{ "--h": `${affichage / 16}rem` } as React.CSSProperties}
+            />
+          );
+          return (
+            <li key={image.src}>
+              {href ? (
+                <a href={href} target="_blank" rel="noopener">
+                  {logo}
+                </a>
+              ) : (
+                logo
+              )}
+            </li>
+          );
+        })}
+        {note && (
+          <li className={styles.note}>
+            {note.titre && <b>{note.titre}</b>}
+            {note.texte}
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }
 

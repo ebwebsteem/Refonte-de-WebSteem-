@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Avis } from "@/content/avis";
 import { tailles } from "@/lib/tailles";
 import { insecables } from "@/lib/typographie";
+import { texteAlternatif } from "@/lib/visuels";
+import type { Avis } from "@/types/contenus";
 import styles from "./Temoignage.module.css";
 
 type Props = {
@@ -18,9 +19,17 @@ export function Temoignage({ avis, sansLien, className }: Props) {
     <figure className={`${styles.avis} ${className ?? ""}`.trim()}>
       <blockquote>{`«\u00a0${insecables(avis.texte)}\u00a0»`}</blockquote>
       <figcaption>
-        <span className={styles.logo}>
-          <Image src={avis.logo} alt="" width={92} height={64} sizes={tailles(92)} />
-        </span>
+        {avis.logo && (
+          <span className={styles.logo}>
+            <Image
+              src={avis.logo.src}
+              alt={texteAlternatif(avis.logo, avis.nom)}
+              width={92}
+              height={64}
+              sizes={tailles(92)}
+            />
+          </span>
+        )}
         <span>
           <b>{avis.nom}</b>
           {avis.role}

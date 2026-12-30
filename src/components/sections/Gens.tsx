@@ -1,4 +1,4 @@
-import type { Membre } from "@/content/equipe";
+import type { Membre } from "@/types/contenus";
 import { ListeGens } from "../ui/ListeGens";
 import { Section } from "../ui/Section";
 import texteCommun from "../ui/texte.module.css";
@@ -13,6 +13,7 @@ type Props = {
 
 /** Un titre et des portraits. */
 export function Gens({ titre, gens, colonnes, ton, colle }: Props) {
+  if (gens.length === 0) return null;
   return (
     <Section ton={ton} colle={colle}>
       <h2 className={texteCommun.titreListe}>{titre}</h2>

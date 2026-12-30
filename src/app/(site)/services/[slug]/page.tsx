@@ -12,6 +12,7 @@ import { pageServices } from "@/content/pages/services";
 import { services } from "@/content/services";
 import { filDAriane, service as donneesService } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisEquipe } from "@/lib/strapi/equipe";
 import { visuelLocal } from "@/lib/visuels";
 
 type Props = PageProps<"/services/[slug]">;
@@ -38,6 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PageService({ params }: Props) {
   const service = (await trouve(params)) ?? notFound();
   const { points, equipe, projets, fin } = pageService(service);
+  const gens = await lisEquipe();
+  const noms = equipe.gens.map(({ nom }) => nom);
   const avecProjets = projets.projets.length > 0;
 
   return (
@@ -53,7 +56,7 @@ export default async function PageService({ params }: Props) {
       <TitrePage titre={service.titre} intro={service.intro} />
       <PhotoLarge image={visuelLocal(service.image)} ratio={2.2} />
       <ListePoints {...points} colle />
-      <Gens {...equipe} ton="brume" />
+      <Gens titre={equipe.titre} gens={[...gens.agence, ...gens.partenaires].filter(({ nom }) => noms.includes(nom)).sort((a, b) => noms.indexOf(a.nom) - noms.indexOf(b.nom))} ton="brume" />
       {avecProjets && <ProjetsLies {...projets} />}
       <AppelRendezVous {...fin} filet={!avecProjets} />
     </Page>
