@@ -53,6 +53,7 @@ export function Parcours({ children }: { children: React.ReactNode }) {
     if (!zone || !ouverture || !final || !logo || !liens.length) return;
 
     let arrets: Arret[] = [];
+    /** Position de défilement où la liste commence, puis longueur de son parcours */
     let services = { haut: 0, long: 1 };
     let fin = { de: 0, a: 1 };
 
@@ -77,19 +78,26 @@ export function Parcours({ children }: { children: React.ReactNode }) {
       const h0 = haut(zone!);
       const L = zone!.offsetHeight - H;
       const lg = logo!.getBoundingClientRect();
+      const tete = logo!.closest("header")!.offsetHeight;
       services = { haut: h0, long: L };
+      // Téléphone couché : la liste défile avec la page, le service en cours est celui du milieu de l'écran
+      const libre = getComputedStyle(zone!.firstElementChild!).position !== "sticky";
+      if (libre) {
+        const debut = haut(liens[0]);
+        services = { haut: debut - H / 2, long: haut(liens[dernier]) + liens[dernier].offsetHeight - debut };
+      }
 
       // Départ : la flèche du logo
       arrets.push({
         de: 0,
         a: sortie + H * 0.15,
-        lieu: () => ({ x: lg.left + lg.width * 0.905, y: 40, t: lg.width * 0.205, r: 0 }),
+        lieu: () => ({ x: lg.left + lg.width * 0.905, y: tete / 2, t: lg.width * 0.205, r: 0 }),
       });
 
       // La liste des services, ligne après ligne
       arrets.push({
-        de: h0 - H * 0.04,
-        a: h0 + L,
+        de: services.haut - (libre ? 0 : H * 0.04),
+        a: services.haut + services.long,
         lieu: (S) => {
           const k = avancee(S) - 0.5;
           const i = serre(Math.floor(k), 0, dernier);

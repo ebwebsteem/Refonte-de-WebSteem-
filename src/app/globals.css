@@ -27,6 +27,9 @@
    */
   --t: min(1px, calc((100vw - 40px) / 350));
 
+  /* Hauteur de l'en-tête */
+  --tete: 80px;
+
   --vif: 180ms cubic-bezier(0.2, 0, 0, 1);
 
   /*
@@ -39,13 +42,20 @@
   --fond-photo: var(--brume);
 }
 
+/* Téléphone couché : l'en-tête laisse plus de place à la page */
+@media (max-height: 500px) {
+  :root {
+    --tete: 60px;
+  }
+}
+
 * {
   box-sizing: border-box;
   min-width: 0;
 }
 
 html {
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--tete) + 10px);
 }
 
 body {

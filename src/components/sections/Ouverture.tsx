@@ -83,7 +83,8 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
       const W = noeud.scene.clientWidth;
       const H = noeud.scene.clientHeight;
       if (!W) return;
-      const petit = W < 800;
+      // Sur un téléphone couché, la photo se cadre comme sur un ordinateur
+      const petit = W < 800 && H > 500;
 
       // La flèche : du carré réservé à côté du texte jusqu'à couvrir tout l'écran
       const S = r.width;

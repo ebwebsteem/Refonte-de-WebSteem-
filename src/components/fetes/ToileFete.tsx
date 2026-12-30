@@ -92,11 +92,14 @@ function feu(x: CanvasRenderingContext2D, L: number, H: number, fleche: Path2D, 
   type Branche = { x: number; y: number; angle: number; vitesse: number; age: number; couleur: string };
   let branches: Branche[] = [];
   let prochain = 0;
-  const petit = L < 700;
+  const couche = H <= 500;
+  const petit = L < 700 && !couche;
+  /** Petit téléphone : hauteur, sur 1, où le texte de l'ouverture s'arrête */
+  const sousLeTexte = L < 390 && H <= 700 ? 0.66 : 0.53;
 
   function bouquet(cx: number, cy: number, age = 0.1) {
     const nombre = 3 * Math.floor(13 + hasard() * 6);
-    const force = Math.min(L, 900) * (0.11 + hasard() * 0.07);
+    const force = (couche ? H * 1.3 : Math.min(L, 900)) * (0.11 + hasard() * 0.07);
     const [pointe, reste] = parmi(COULEURS_FEU);
     for (let i = 0; i < nombre; i++) {
       branches.push({
@@ -112,24 +115,27 @@ function feu(x: CanvasRenderingContext2D, L: number, H: number, fleche: Path2D, 
 
   /** Les bouquets éclatent là où il n'y a pas de texte. */
   function place(): [number, number] {
-    if (petit) return [L * (0.55 + hasard() * 0.42), H * (devant ? 0.05 + hasard() * 0.2 : 0.53 + hasard() * 0.12)];
+    if (petit) return [L * (0.55 + hasard() * 0.42), H * (devant ? 0.05 + hasard() * 0.2 : sousLeTexte + hasard() * 0.12)];
     if (devant) return [L * (0.62 + hasard() * 0.34), H * (0.12 + hasard() * 0.22 + (hasard() > 0.5 ? 0.5 : 0))];
+    if (couche) return [L * (0.74 + hasard() * 0.22), H * (0.14 + hasard() * 0.4)];
     return [L * (0.5 + hasard() * 0.47), H * (0.1 + hasard() * 0.34)];
   }
 
   // Bouquets déjà ouverts à l'arrivée : ce sont les seuls en mouvement réduit
   const depart = petit
-    ? [[0.84, devant ? 0.14 : 0.57, 0.6]]
+    ? [[0.84, devant ? 0.14 : sousLeTexte + 0.04, 0.6]]
     : devant
       ? [
           [0.9, 0.22, 0.62],
           [0.7, 0.84, 0.5],
         ]
-      : [
-          [0.94, 0.36, 0.62],
-          [0.6, 0.19, 0.5],
-          [0.78, 0.1, 0.8],
-        ];
+      : couche
+        ? [[0.86, 0.36, 0.6]]
+        : [
+            [0.94, 0.36, 0.62],
+            [0.6, 0.19, 0.5],
+            [0.78, 0.1, 0.8],
+          ];
   for (const [a, b, age] of depart) bouquet(L * a, H * b, age);
 
   return {

@@ -2,7 +2,7 @@
 .fenetre {
   position: relative;
   height: 290vh;
-  margin-top: -80px;
+  margin-top: calc(-1 * var(--tete));
 }
 
 .scene {
@@ -75,7 +75,7 @@
 
 .accroche {
   position: absolute;
-  inset: 80px 0 0;
+  inset: var(--tete) 0 0;
   max-width: 1280px;
   margin: auto;
   width: calc(100% - 2 * var(--m));
@@ -219,6 +219,69 @@
     min-width: 0;
     justify-self: end;
     margin-top: -64px;
+  }
+}
+
+/* Téléphone couché : le texte à gauche, la flèche à droite, le tout au-dessus de la bande */
+@media (max-height: 500px) {
+  .coupe {
+    height: 18svh;
+  }
+
+  .accroche {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 24px;
+    padding-top: 1svh;
+  }
+
+  .accroche h1 {
+    max-width: none;
+    font-size: min(9.2svh, 4.4vw);
+  }
+
+  .accroche p {
+    max-width: 32em;
+    margin: 2.4svh 0 3.2svh;
+    font-size: clamp(15px, 4.4svh, 17px);
+    line-height: 1.4;
+  }
+
+  /* Le bouton et le lien restent côte à côte */
+  .accroche p + div {
+    column-gap: 18px;
+  }
+
+  .accroche a {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .accroche a:first-child {
+    padding: 8px 16px;
+  }
+
+  .place {
+    width: min(100%, 56svh);
+    min-width: 0;
+    margin: 0;
+    justify-self: end;
+  }
+
+  .recit {
+    bottom: 16px;
+    padding: 20px 24px;
+  }
+
+  .recit h2 {
+    font-size: 30px;
+  }
+
+  .recit p {
+    margin: 8px 0 14px;
+    font-size: 16px;
+    line-height: 1.4;
   }
 }
 

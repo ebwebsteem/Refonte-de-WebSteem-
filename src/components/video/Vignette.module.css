@@ -104,7 +104,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (max-height: 500px) {
   .vignette {
     right: 12px;
     bottom: 12px;

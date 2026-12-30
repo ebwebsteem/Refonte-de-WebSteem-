@@ -3,3 +3,10 @@ section > .photo {
   aspect-ratio: auto;
   border-radius: 0;
 }
+
+/* Téléphone couché : la photo laisse voir la suite de la page */
+@media (max-height: 500px) {
+  section > .photo {
+    height: 60svh;
+  }
+}

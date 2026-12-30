@@ -67,7 +67,8 @@
   border-radius: 8px;
 }
 
-@media (max-width: 900px) {
+/* Sur un téléphone couché, un long sommaire fixe serait coupé */
+@media (max-width: 900px), (max-height: 500px) {
   .sommaire {
     position: static;
   }

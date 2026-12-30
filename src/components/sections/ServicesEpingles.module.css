@@ -212,31 +212,53 @@
   }
 }
 
-/* Téléphone couché : la liste à gauche, la fiche à droite */
+/*
+ * Téléphone couché : rien n'est épinglé, la liste défile avec la page. La fiche
+ * du service en cours l'accompagne à droite (voir animations/Parcours.tsx).
+ */
 @media (max-height: 500px) {
+  .services {
+    height: auto;
+  }
+
+  .epingle {
+    position: static;
+    height: auto;
+    padding-block: 56px;
+  }
+
   .large {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 6px 24px;
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-rows: auto;
+    gap: 16px 32px;
+    align-items: start;
   }
 
   .large h2 {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .large .nom {
-    font-size: clamp(15px, 5svh, 22px);
-    padding-block: 0.1em 0.14em;
+    font-size: 22px;
+    margin-block: 7px;
   }
 
   .fiche {
+    position: sticky;
+    top: calc(var(--tete) + 4px);
+    align-self: start;
     min-height: 0;
-    padding: 12px 20px;
+    padding: 16px 20px 10px;
     gap: 6px;
   }
 
   .fiche h3 {
-    font-size: 18px;
+    font-size: 21px;
+  }
+
+  .fiche p {
+    font-size: 16px;
+    line-height: 1.4;
   }
 
   .fiche dl {

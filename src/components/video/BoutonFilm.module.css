@@ -11,6 +11,13 @@
   visibility: visible;
 }
 
+/* Téléphone couché : la vidéo prend toute la hauteur, le bouton pour fermer reste visible */
+@media (max-height: 500px) {
+  .film {
+    width: min(calc(100vw - 32px), calc((100svh - 64px) * 16 / 9));
+  }
+}
+
 .film::backdrop {
   background: rgb(20 28 63 / 0.9);
 }
