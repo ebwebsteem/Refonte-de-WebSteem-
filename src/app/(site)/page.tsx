@@ -1,46 +1,61 @@
 import type { Metadata } from "next";
-import { ClientsStrip } from "@/components/home/ClientsStrip";
-import { Hero } from "@/components/home/Hero";
-import { NeedsSection } from "@/components/home/NeedsSection";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { ReferencesSection } from "@/components/home/ReferencesSection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { VisibilitySection } from "@/components/home/VisibilitySection";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-import { OfficesSection } from "@/components/sections/OfficesSection";
-import { siteConfig } from "@/config/site";
+import { Parcours } from "@/components/animations/Parcours";
+import { ApercuEquipe } from "@/components/sections/ApercuEquipe";
+import { Appel } from "@/components/sections/Appel";
+import { BandeLogos } from "@/components/sections/BandeLogos";
+import { ChoixProjets } from "@/components/sections/ChoixProjets";
+import { DerniersArticles } from "@/components/sections/DerniersArticles";
+import { OnEnParle } from "@/components/sections/OnEnParle";
+import { Ouverture } from "@/components/sections/Ouverture";
+import { Paroles } from "@/components/sections/Paroles";
+import { ServicesEpingles, type ServiceEpingle } from "@/components/sections/ServicesEpingles";
+import { Page } from "@/components/structure/Page";
+import { Lien } from "@/components/ui/Lien";
+import { accueil, paroles } from "@/content/accueil";
+import { equipe, membres, partenaires } from "@/content/equipe";
+import { services } from "@/content/services";
+import { getDerniersArticles } from "@/lib/articles";
 
-// title.absolute : ignore le modèle "%s | WebSteem" du layout racine pour l'accueil
-export const metadata: Metadata = {
-  title: { absolute: "WebSteem — Agence web à Grenoble et Saint-Cyr-sur-Mer" },
-  description:
-    "Un site qui vous amène des clients, et une équipe qui reste à vos côtés. Agence web pour artisans, commerçants, professions libérales et associations.",
-};
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/**
- * Page d'accueil (maquette « 02-accueil-desktop » / « 03-accueil-mobile »).
- *
- * La page ne fait qu'assembler les sections, dans l'ordre de la maquette.
- * Tout le contenu est statique (dossier src/content) : la page est générée
- * en HTML au build. Les données Strapi (articles, équipe) sont utilisées sur
- * les pages Blog et Équipe.
- */
-export default function HomePage() {
+/** Seuls les champs affichés partent vers le navigateur. */
+const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
+  id: s.id,
+  nomCourt: s.nomCourt,
+  titre: s.titre,
+  intro: s.intro,
+  points: s.points,
+  avec: membres(s.equipe)
+    .map((membre) => membre.nom)
+    .join(", "),
+}));
+
+export default async function PageAccueil() {
+  const articles = await getDerniersArticles(3);
+  const { agence, partenaires: autour, ...apercu } = accueil.equipe;
+  const { lien, ...capCroissance } = accueil.capCroissance;
+
   return (
-    <>
-      <Hero />
-      <ClientsStrip />
-      <NeedsSection />
-      <ProcessSection />
-      <VisibilitySection />
-      <OfficesSection />
-      <ReferencesSection />
-      <TestimonialsSection />
-      <CtaBanner
-        withPortrait
-        title="Parlons de votre projet, simplement."
-        text={`Un premier échange de 30 minutes, gratuit et sans engagement. ${siteConfig.contact.firstName} vous écoute et vous dit honnêtement si on peut vous aider. À Grenoble, à Saint-Cyr-sur-Mer ou en visio.`}
-      />
-    </>
+    <Page>
+      <Parcours>
+        <Ouverture {...accueil.ouverture} />
+        <BandeLogos logos={accueil.logos} />
+        <ServicesEpingles {...accueil.services} services={servicesEpingles} />
+        <ChoixProjets {...accueil.projets} />
+        <ApercuEquipe
+          {...apercu}
+          groupes={[
+            { nom: agence, gens: equipe, colonnes: "quatre" },
+            { nom: autour, gens: partenaires, colonnes: "huit" },
+          ]}
+        />
+        <Paroles {...paroles} />
+        <Appel ton="bleu" {...capCroissance}>
+          <Lien href={lien.href}>{lien.texte}</Lien>
+        </Appel>
+        <DerniersArticles {...accueil.blog} articles={articles} />
+        <OnEnParle {...accueil.final} />
+      </Parcours>
+    </Page>
   );
 }

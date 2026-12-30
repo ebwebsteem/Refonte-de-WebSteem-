@@ -1,26 +1,18 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import { EnTete } from "@/components/structure/EnTete";
+import { LienEvitement } from "@/components/structure/LienEvitement";
+import { PiedDePage } from "@/components/structure/PiedDePage";
+import { menu, rendezVous, rubriques } from "@/content/navigation";
 
-/**
- * Layout commun à toutes les pages publiques du site.
- *
- * Un layout n'est PAS re-rendu quand on navigue d'une page à l'autre :
- * le header et le footer restent en place, seul {children} change.
- */
+/** Cadre commun aux pages du site : il reste en place quand on change de page. */
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <a href="#contenu" className="lien-evitement">
-        Aller au contenu
-      </a>
-
-      <Header />
-
-      <main id="contenu" className="flex-1">
+    <>
+      <LienEvitement />
+      <EnTete menu={menu} rendezVous={rendezVous} rubriques={rubriques} />
+      <main id="contenu" tabIndex={-1}>
         {children}
       </main>
-
-      <Footer />
-    </div>
+      <PiedDePage />
+    </>
   );
 }

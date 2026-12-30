@@ -1,0 +1,29 @@
+.bande {
+  padding-inline: var(--m);
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 28px;
+  align-items: center;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-block: 36px;
+}
+
+.logo {
+  position: relative;
+  height: 72px;
+}
+
+.logo img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 800px) {
+  .logos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,26 @@
+/* Styles de texte réutilisés dans tout le site */
+.intro {
+  font-size: clamp(18px, 1.5vw, 21px);
+  color: var(--texte-second);
+  max-width: 27em;
+}
+
+.note {
+  font-size: 15px;
+  color: var(--texte-second);
+}
+
+/* Contenu encore à fournir : signalé par un filet à gauche */
+.aFournir {
+  color: var(--gris);
+  border-left: 1px solid var(--gris);
+  padding-left: 16px;
+}
+
+/* Bouton et liens côte à côte */
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}

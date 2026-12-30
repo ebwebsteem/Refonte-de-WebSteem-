@@ -1,0 +1,15 @@
+/* Lien souligné : le trait s'efface vers la droite au survol */
+.lien {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--couleur-lien);
+  padding: 10px 0;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
+  transition: background-size var(--vif);
+}
+
+.lien:hover {
+  background-size: 0 1px;
+  background-position: 100% calc(100% - 10px);
+}

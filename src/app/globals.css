@@ -1,75 +1,172 @@
-@import "tailwindcss";
-
 /*
- * Charte graphique WebSteem V3 (source : maquette « WebSteem-V3-Maquette »,
- * fichier LISEZ-MOI + écran « 01-direction-artistique »).
- *
- * Avec Tailwind v4, chaque variable déclarée dans @theme génère les classes
- * utilitaires correspondantes :
- *   --color-navy   →  bg-navy, text-navy, border-navy…
- *   --font-sans    →  font-sans
+ * Base du site : variables et réglages communs à toutes les pages.
+ * Le style de chaque composant est à côté de lui, dans son fichier .module.css.
  */
-@theme {
-  /* Bleu WebSteem : titres, footer, cartes foncées */
-  --color-navy: #2e5366;
-  --color-navy-light: #3b6478; /* fond d'une photo posée sur du bleu */
-  --color-navy-line: #4f6e80; /* séparateurs dans le footer */
-  /* Texte principal (bleu nuit) */
-  --color-ink: #20304a;
-  --color-muted: #4a5568;
-  /* Orange : UNIQUEMENT pour les boutons d'action (CTA).
-   * Accessibilité (WCAG AA) : le texte blanc des boutons doit avoir un
-   * contraste d'au moins 4,5:1. L'orange de la maquette (#fe471f) n'atteint
-   * que 3,4:1 ; #d1360e garde la même teinte en un peu plus foncé (4,95:1). */
-  --color-orange: #d1360e;
-  --color-orange-dark: #b02e0a; /* survol : 6,5:1 */
-  /* Orange foncé : liens et sur-titres (contraste suffisant sur fond clair) */
-  --color-rust: #b8360e;
-  --color-rust-dark: #8e2a0a;
-  /* Fonds */
-  --color-cream: #faf8f4;
-  --color-line: #e6e4ec; /* bordures fines */
-  --color-placeholder: #e9e8ec; /* fond d'une photo en cours de chargement */
+:root {
+  color-scheme: light;
 
-  /* Polices chargées avec next/font dans app/layout.tsx */
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Couleurs */
+  --orange: #ff8442;
+  --peche: #ffeee3;
+  --blanc: #fffff8;
+  --brume: #eceef4;
+  --encre: #141c3f;
+  --gris: #4c5475;
+  --bleu: #25358a;
+  --fleche: #fe471f;
+  --filet: #cfd3e2;
+  --degrade: linear-gradient(100deg, #25358a 8%, #405395 58%, #5866a7);
+
+  /* Espacements : marge des côtés, puis haut et bas des sections */
+  --m: clamp(20px, 5.6vw, 80px);
+  --v: clamp(72px, 8.4vw, 120px);
+
+  --vif: 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  /*
+   * Couleurs qui dépendent du fond. Un bloc sur fond bleu les redéfinit
+   * (voir tons.module.css) et les textes, liens et contours suivent tout seuls.
+   */
+  --texte-second: var(--gris);
+  --couleur-lien: var(--bleu);
+  --contour: var(--bleu);
+  --fond-photo: var(--brume);
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
 
-  body {
-    @apply bg-cream font-sans text-ink antialiased;
-  }
+html {
+  scroll-padding-top: 90px;
+}
 
-  /* Liens de texte : orange foncé, comme sur la maquette */
-  a {
-    @apply text-rust transition-colors hover:text-rust-dark;
-  }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--encre);
+  font:
+    400 17px/1.55 var(--police),
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
 
-  /* Contour orange bien visible au clavier (accessibilité) */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  summary:focus-visible {
-    @apply outline-3 outline-offset-3 outline-orange;
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(42px, 5.6vw, 80px);
+  max-width: 12.5em;
+}
+
+h2 {
+  font-size: clamp(34px, 3.9vw, 56px);
+}
+
+h3 {
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+dt {
+  color: var(--gris);
+  font-size: 16px;
+}
+
+dd {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* Le titre et le contenu reçoivent le focus par le code : pas de contour dans ce cas */
+h1:focus,
+main:focus {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--contour);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Passage d'une page à l'autre (voir structure/Page.tsx) */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page) {
+  animation: 140ms linear both sortie;
+}
+
+::view-transition-new(.page) {
+  animation: 220ms 60ms linear both entree;
+}
+
+@keyframes sortie {
+  to {
+    opacity: 0;
   }
 }
 
-/* Respecte le réglage "réduire les animations" du système */
+@keyframes entree {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Lien d'évitement : invisible, apparaît quand on navigue au clavier (Tab) */
-.lien-evitement {
-  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg;
 }

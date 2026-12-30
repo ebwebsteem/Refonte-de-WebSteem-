@@ -1,46 +1,30 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
+import { site } from "@/content/site";
 import "./globals.css";
 
 /**
- * next/font télécharge les polices au build et les héberge avec le site :
- * aucune requête vers Google côté visiteur (meilleur pour le RGPD et la perf).
- * `variable` expose la police sous forme de variable CSS, réutilisée
- * dans le @theme de globals.css.
- *
- * Poppins : police unique de la charte (400 à 700).
- * Sobriété : pas de version italique ni de 2e police (Fraunces) : elles
- * n'étaient presque pas utilisées et ajoutaient des fichiers à télécharger.
- * Les rares textes en italique (citations du blog) utilisent l'italique
- * calculé par le navigateur.
+ * Instrument Sans, la seule police du site. Le fichier est dans le projet :
+ * aucune requête vers Google. `variable` la rend disponible dans le CSS sous
+ * le nom --police (voir globals.css).
  */
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+const instrumentSans = localFont({
+  src: "./polices/instrument-sans.woff2",
+  weight: "400 700",
   display: "swap",
+  variable: "--police",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://websteem.com"),
-  title: {
-    default: "WebSteem — Agence de communication digitale à Grenoble",
-    template: "%s | WebSteem",
-  },
-  description:
-    "Agence de communication digitale à Grenoble et Saint-Cyr-sur-Mer : sites web, applications mobiles, SEO, SEA.",
+  metadataBase: new URL(site.url),
+  title: { default: site.titre, template: `%s – ${site.nom}` },
+  description: site.description,
 };
 
-/**
- * Layout racine : uniquement <html>, <body>, la police et le CSS global.
- * Le header et le footer sont dans app/(site)/layout.tsx. Le dossier "(site)"
- * est un "route group" : les parenthèses l'excluent de l'URL, mais il permet
- * de donner un layout commun aux pages publiques (et un autre, plus tard,
- * à d'éventuelles pages sans header comme une landing page).
- */
+/** Layout racine : <html>, <body>, la police et le CSS commun. */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={poppins.variable}>
+    <html lang="fr" className={instrumentSans.variable}>
       <body>{children}</body>
     </html>
   );

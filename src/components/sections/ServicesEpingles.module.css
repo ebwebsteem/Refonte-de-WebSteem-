@@ -1,0 +1,217 @@
+/* La hauteur règle la durée du défilement pendant que la liste reste épinglée */
+.services {
+  height: 560vh;
+}
+
+.epingle {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 92px var(--m) 28px;
+}
+
+.large {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px clamp(32px, 6vw, 104px);
+  align-items: center;
+}
+
+.large h2 {
+  grid-column: 1/-1;
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+
+.large li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nom {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  padding: 0.13em 0.78em 0.17em 0.24em;
+  margin-left: -0.24em;
+  text-decoration: none;
+  font-size: clamp(25px, min(3.5vw, 6.6svh), 50px);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  color: var(--encre);
+  transition: color 160ms 50ms;
+}
+
+.nom strong {
+  font-weight: 600;
+}
+
+/* L'aplat du service en cours : son bord droit est taillé dans l'angle de la flèche du logo */
+.nom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bleu);
+  clip-path: polygon(-1em 0, -1em 0, -1.5em 100%, -1em 100%);
+  transition: clip-path 320ms cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+.nom svg {
+  flex: none;
+  width: 0.56em;
+  height: 0.56em;
+  transform: rotate(90deg);
+  transition:
+    transform 320ms cubic-bezier(0.3, 0.7, 0.1, 1),
+    opacity 120ms;
+}
+
+.nom path {
+  fill: #a9b1cd;
+  transition: fill 160ms;
+}
+
+.nom[aria-current] {
+  color: var(--blanc);
+}
+
+.nom[aria-current]::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+}
+
+/* La flèche guide prend la place de la petite flèche */
+.nom[aria-current] svg {
+  opacity: 0;
+}
+
+.fiche {
+  background: var(--peche);
+  border-radius: 8px;
+  padding: clamp(24px, 3vw, 44px);
+  min-height: min(70svh, 610px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fiche h3 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  letter-spacing: -0.025em;
+}
+
+.fiche p {
+  color: var(--gris);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.fiche dl {
+  margin: auto 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.fiche dd {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .epingle {
+    align-content: stretch;
+    padding-block: 88px 20px;
+  }
+
+  .large {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 12px;
+  }
+
+  .large h2 {
+    font-size: 23px;
+  }
+
+  .nom {
+    font-size: clamp(20px, min(3.3svh, 6.6vw), 44px);
+    padding-block: 0.1em 0.14em;
+  }
+
+  .fiche {
+    min-height: 0;
+    align-self: stretch;
+    padding: 18px 20px;
+    gap: 8px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .fiche dl {
+    gap: 4px;
+  }
+
+  .fiche dt {
+    font-size: 15px;
+  }
+
+  .plus {
+    display: none;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 900px) and (min-height: 820px) {
+  .large h2 {
+    font-size: 32px;
+  }
+
+  .fiche {
+    padding: 28px;
+    gap: 12px;
+  }
+
+  .fiche h3 {
+    font-size: 28px;
+  }
+
+  .fiche dl {
+    gap: 10px;
+  }
+
+  .plus {
+    display: block;
+  }
+}
+
+/* Sans animation ou sans JavaScript : la section défile comme les autres */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .services {
+    height: auto;
+  }
+
+  .epingle {
+    position: relative;
+    height: auto;
+  }
+
+  .nom[aria-current] svg {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  .nom[aria-current] path {
+    fill: var(--fleche);
+  }
+}

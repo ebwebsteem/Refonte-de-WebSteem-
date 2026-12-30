@@ -1,0 +1,12 @@
+.groupe h3 {
+  font-size: clamp(24px, 2.1vw, 30px);
+  margin-bottom: 24px;
+}
+
+.groupe + .groupe {
+  margin-top: 64px;
+}
+
+.suite {
+  margin-top: 44px;
+}

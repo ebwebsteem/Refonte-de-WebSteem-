@@ -1,0 +1,31 @@
+.colonnes {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+
+.photo {
+  margin-bottom: 28px;
+}
+
+.premier figure blockquote {
+  font-size: clamp(19px, 1.5vw, 21px);
+  line-height: 1.5;
+}
+
+.suivants figure + figure {
+  border-top: 1px solid #ecc9b4;
+  margin-top: 36px;
+  padding-top: 36px;
+}
+
+.suivants p {
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .colonnes {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,238 @@
+/* La hauteur règle la durée de l'ouverture ; la section passe sous l'en-tête */
+.fenetre {
+  position: relative;
+  height: 290vh;
+  margin-top: -80px;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--degrade);
+}
+
+.relief {
+  --force: 0.15;
+  --taille: max(1700px, 115vw);
+  position: absolute;
+  inset: 0;
+}
+
+.relief::before {
+  mask-position: 100% 20%;
+}
+
+.plan,
+.ombre {
+  position: absolute;
+  inset: 0;
+  background: var(--fleche);
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+
+.plan {
+  background: var(--blanc);
+  opacity: 0.1;
+}
+
+/* Bord du bas taillé en biais, comme la flèche */
+.coupe {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(96px, 25svh, 240px);
+  z-index: 1;
+  transform: translateY(calc(var(--k, 0) * 101%));
+}
+
+/* Trois pans superposés : orange, pêche, papier. Ils ne descendent pas à la même vitesse. */
+.coupe::before,
+.coupe::after,
+.coupe b {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.coupe::before {
+  background: var(--orange);
+  clip-path: polygon(0 100%, 0 76%, 100% 0, 100% 100%);
+  transform: translateY(calc(var(--k, 0) * 70%));
+}
+
+.coupe b {
+  background: #ffd2b5;
+  clip-path: polygon(0 100%, 0 80%, 100% 26%, 100% 100%);
+  transform: translateY(calc(var(--k, 0) * 35%));
+}
+
+.coupe::after {
+  background: var(--blanc);
+  clip-path: polygon(0 100%, 0 86%, 100% 54%, 100% 100%);
+}
+
+.accroche {
+  position: absolute;
+  inset: 80px 0 0;
+  max-width: 1280px;
+  margin: auto;
+  width: calc(100% - 2 * var(--m));
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  z-index: 2;
+}
+
+.accroche h1 {
+  font-size: clamp(42px, min(6.1vw, 11vh), 88px);
+}
+
+.accroche p {
+  margin: 28px 0 32px;
+}
+
+/* Carré où la flèche se tient avant de s'ouvrir */
+.place {
+  aspect-ratio: 1;
+  width: min(100%, 72vh);
+  justify-self: end;
+}
+
+.vue {
+  position: absolute;
+  inset: 0;
+  background: #9bd0f8;
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  will-change: clip-path;
+}
+
+.toile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1908/1141;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.toile .ecran {
+  position: absolute;
+  left: 4.717%;
+  top: 21.034%;
+  width: 44.025%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 480ms;
+}
+
+.toile .visible {
+  opacity: 1;
+}
+
+/* Deuxième cadre épinglé, posé exactement sur la scène */
+.cadreRecit {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.recit {
+  position: absolute;
+  left: var(--m);
+  bottom: var(--m);
+  width: min(520px, calc(100% - 2 * var(--m)));
+  background: var(--blanc);
+  padding: clamp(24px, 2.6vw, 36px);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(24px);
+  visibility: hidden;
+  transition:
+    opacity 260ms,
+    transform 380ms cubic-bezier(0.2, 0, 0, 1),
+    visibility 260ms;
+}
+
+.recit.visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.recit h2 {
+  font-size: clamp(40px, 5vw, 72px);
+}
+
+.recit p {
+  margin: 16px 0 26px;
+  color: var(--gris);
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+
+@media (min-width: 801px) {
+  .recit {
+    left: auto;
+    right: var(--m);
+  }
+}
+
+@media (max-width: 800px) {
+  .accroche {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding-top: 20px;
+    gap: 20px;
+  }
+
+  .accroche h1 {
+    font-size: clamp(38px, 11.4vw, 54px);
+  }
+
+  .accroche p {
+    margin: 16px 0 20px;
+    font-size: 17px;
+  }
+
+  .place {
+    width: min(80vw, calc(100svh - 500px));
+    min-width: 190px;
+    justify-self: center;
+  }
+}
+
+/* Sans animation ou sans JavaScript : la flèche ne s'ouvre pas et le récit suit, en texte simple */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .fenetre {
+    height: auto;
+  }
+
+  .scene {
+    position: relative;
+  }
+
+  .cadreRecit {
+    position: static;
+    height: auto;
+    margin-top: 0;
+    padding-inline: var(--m);
+  }
+
+  .recit {
+    position: static;
+    max-width: 1280px;
+    width: auto;
+    margin-inline: auto;
+    padding: 0;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}

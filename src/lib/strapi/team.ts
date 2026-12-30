@@ -17,9 +17,14 @@
  */
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { siteConfig } from "@/config/site";
-import { exampleImages, pick } from "@/content/exemples";
-import { fallbackPartners, fallbackTeam, type TeamCardMember } from "@/content/equipe";
+import {
+  exampleImages,
+  fallbackPartners,
+  fallbackTeam,
+  pick,
+  siteConfig,
+  type TeamCardMember,
+} from "@/content/equipe-strapi";
 import type { StrapiCollectionResponse, TeamMember } from "@/types/strapi";
 import { fetchStrapi, withFallback } from "./client";
 

@@ -1,56 +1,32 @@
 import Image from "next/image";
+import styles from "./Photo.module.css";
 
-/**
- * Photo qui remplit son parent, avec le badge « Photo provisoire » de la maquette.
- *
- * Le PARENT fixe la taille et doit être en `position: relative` (classe
- * "relative") ; ex. <div className="relative h-60 overflow-hidden rounded-xl">.
- * <Image fill> s'étire alors pour le couvrir, `object-cover` recadre sans
- * déformer.
- *
- * `sizes` est important : il dit au navigateur quelle largeur la photo
- * occupera à l'écran, pour qu'il ne télécharge pas une image trop grande.
- */
-type PhotoProps = {
-  src: string;
+type Props = {
+  /** Sans image (article sans illustration), un aplat bleu garde la place */
+  src: string | null;
+  /** Vide quand la photo répète le texte voisin */
   alt: string;
+  /** Proportions du cadre : largeur / hauteur */
+  ratio?: number;
+  /** Largeur d'affichage, pour que le navigateur choisisse le bon fichier */
   sizes: string;
-  /** Affiche le badge « Photo provisoire » (vrai par défaut) */
-  provisional?: boolean;
-  /** Position du badge */
-  badge?: "top-left" | "top-right";
-  /** À activer pour la photo principale visible sans scroller */
-  preload?: boolean;
-  /** Classes ajoutées à l'image (ex. "object-[50%_30%]" pour recadrer) */
+  fondu?: boolean;
+  /** Photo visible dès l'arrivée sur la page */
+  prioritaire?: boolean;
   className?: string;
+  /** Ce qui se pose sur la photo (voile d'un projet) */
+  children?: React.ReactNode;
 };
 
-export function Photo({
-  src,
-  alt,
-  sizes,
-  provisional = true,
-  badge = "top-left",
-  preload = false,
-  className = "",
-}: PhotoProps) {
+/** Photo cadrée aux coins légèrement arrondis. */
+export function Photo({ src, alt, ratio, sizes, fondu, prioritaire, className, children }: Props) {
   return (
-    <>
-      <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className={`object-cover ${className}`} />
-      {provisional && <ProvisionalBadge position={badge} />}
-    </>
-  );
-}
-
-/** Étiquette « Photo provisoire » (rappel : photo à remplacer avant la mise en ligne). */
-export function ProvisionalBadge({ position = "top-left" }: { position?: "top-left" | "top-right" }) {
-  return (
-    <span
-      className={`absolute top-3 rounded-lg bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white ${
-        position === "top-left" ? "left-3" : "right-3"
-      }`}
+    <div
+      className={[styles.photo, fondu && styles.fondu, !src && styles.vide, className].filter(Boolean).join(" ")}
+      style={ratio ? ({ "--ar": ratio } as React.CSSProperties) : undefined}
     >
-      Photo provisoire
-    </span>
+      {src && <Image src={src} alt={alt} fill sizes={sizes} loading={prioritaire ? "eager" : "lazy"} />}
+      {children}
+    </div>
   );
 }

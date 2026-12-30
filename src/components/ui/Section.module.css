@@ -1,0 +1,9 @@
+.section {
+  padding: var(--v) var(--m);
+}
+
+/* :where() ne pèse rien : un bloc peut toujours choisir sa propre largeur */
+:where(.section) > * {
+  max-width: 1280px;
+  margin-inline: auto;
+}

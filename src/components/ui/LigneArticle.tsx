@@ -1,0 +1,15 @@
+import Link from "next/link";
+import type { ResumeArticle } from "@/lib/articles";
+import styles from "./LigneArticle.module.css";
+import { Photo } from "./Photo";
+
+/** Un article dans une liste : photo, titre et date. */
+export function LigneArticle({ article }: { article: ResumeArticle }) {
+  return (
+    <Link className={styles.article} href={`/blog/${article.slug}`}>
+      <Photo src={article.image} alt="" ratio={1.5} sizes="(max-width: 800px) 110px, 260px" />
+      <h3>{article.titre}</h3>
+      {article.date && <span className={styles.date}>{article.date}</span>}
+    </Link>
+  );
+}

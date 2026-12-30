@@ -18,17 +18,12 @@ const nextConfig: NextConfig = {
     // Sobriété : AVIF (le plus léger) puis WebP selon ce que le navigateur
     // accepte. Next convertit les photos à la volée et garde le résultat en cache.
     formats: ["image/avif", "image/webp"],
-    // Qualité 60 au lieu de 75 : 20 à 30 % de poids en moins, différence
-    // invisible à l'œil sur des photos. Toute <Image> est ramenée à cette valeur.
-    qualities: [60],
+    // Qualité unique pour toutes les <Image> : assez haute pour les captures de
+    // sites et les visages, dont les fichiers d'origine sont déjà légers.
+    qualities: [80],
     // <Image> de Next.js refuse les images externes non déclarées ici :
     // on autorise uniquement le dossier des médias uploadés dans Strapi.
-    remotePatterns: [
-      new URL(`${strapiUrl}/uploads/**`),
-      // Photos d'exemple provisoires (Unsplash, licence gratuite) : voir src/content/exemples.ts.
-      // Pas de propriété `search` : on autorise les paramètres ?w=…&q=… d'Unsplash.
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    remotePatterns: [new URL(`${strapiUrl}/uploads/**`)],
     // En local, Strapi tourne sur localhost. Depuis Next 16, l'optimisation
     // d'images venant d'une IP locale est bloquée par défaut (protection SSRF).
     // On ne l'autorise qu'en développement.

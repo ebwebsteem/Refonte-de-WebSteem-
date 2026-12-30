@@ -1,0 +1,36 @@
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--orange);
+  color: var(--encre);
+  font-weight: 600;
+  font-size: 17px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--vif),
+    box-shadow var(--vif);
+}
+
+.bouton:hover {
+  background: #ff7329;
+  box-shadow: inset 0 -3px var(--encre);
+}
+
+.bouton[disabled] {
+  background: var(--filet);
+  color: var(--gris);
+  cursor: not-allowed;
+}
+
+.bouton.clair {
+  background: none;
+  color: var(--bleu);
+  box-shadow: inset 0 0 0 1px var(--bleu);
+}

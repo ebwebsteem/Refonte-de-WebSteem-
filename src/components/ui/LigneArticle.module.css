@@ -1,0 +1,38 @@
+.article {
+  display: grid;
+  grid-template-columns: 260px 1fr 220px;
+  gap: 12px 48px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid var(--filet);
+  text-decoration: none;
+}
+
+.article h3 {
+  font-size: clamp(20px, 2vw, 28px);
+  padding-top: 8px;
+}
+
+.date {
+  font-size: 15px;
+  color: var(--gris);
+  padding-top: 14px;
+}
+
+@media (max-width: 800px) {
+  .article {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .date {
+    grid-column: 2;
+    padding: 0;
+  }
+}
+
+/* Très petits écrans : un mot long du titre ne doit pas déborder */
+@media (max-width: 350px) {
+  .article {
+    column-gap: 24px;
+  }
+}

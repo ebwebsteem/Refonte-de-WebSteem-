@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Maquette de référence, hors du site :
+    "maquette/**",
   ]),
 ]);
 

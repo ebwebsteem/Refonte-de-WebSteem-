@@ -1,0 +1,43 @@
+/*
+ * Courbes de niveau : seulement sur les fonds bleus et les titres de page,
+ * jamais derrière un long texte. Le motif sert de masque à un aplat de couleur.
+ */
+.relief {
+  position: relative;
+  isolation: isolate;
+}
+
+.relief::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--trait, #fff);
+  opacity: var(--force, 0.13);
+  mask: url("/images/relief.svg") 50% 40% / var(--taille, 1500px) auto;
+}
+
+/* Sur un aplat bleu, le motif glisse un peu moins vite que la page */
+.glisse {
+  overflow: clip;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .glisse::before {
+      inset: -90px 0;
+      animation: relief linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes relief {
+      from {
+        transform: translateY(-70px);
+      }
+      to {
+        transform: translateY(70px);
+      }
+    }
+  }
+}

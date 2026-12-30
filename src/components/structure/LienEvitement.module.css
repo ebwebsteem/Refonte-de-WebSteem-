@@ -1,0 +1,20 @@
+/* Invisible jusqu'à ce qu'on y arrive au clavier */
+.saut {
+  position: absolute;
+  left: -999px;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--encre);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saut:focus {
+  left: 12px;
+  top: 12px;
+}

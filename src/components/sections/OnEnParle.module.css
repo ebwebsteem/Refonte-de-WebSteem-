@@ -1,0 +1,62 @@
+/* --p va de 0 à 1 pendant que le fond passe au bleu */
+.final {
+  --force: calc(var(--p, 1) * 0.14);
+  --taille: max(1700px, 115vw);
+}
+
+.contenu {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  padding: 100px var(--m) 60px max(var(--m), calc((100vw - 1280px) / 2));
+}
+
+.contenu h2 {
+  font-size: clamp(54px, min(10vw, 22vh), 156px);
+  letter-spacing: -0.045em;
+}
+
+.contenu p {
+  font-size: clamp(19px, 1.8vw, 26px);
+  font-weight: 500;
+  margin: 22px 0 32px;
+}
+
+.telephone {
+  font-weight: 600;
+  font-size: clamp(26px, 2.8vw, 42px);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* Place où la flèche guide termine son parcours */
+.halte {
+  display: block;
+  aspect-ratio: 1;
+  width: clamp(110px, 17vw, 250px);
+  margin-right: max(0px, calc((100vw - 1440px) / 2));
+  visibility: hidden;
+}
+
+@media (max-width: 800px) {
+  .contenu {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .halte {
+    width: 130px;
+    order: -1;
+    margin-left: 28px;
+  }
+}
+
+/* Sans animation ou sans JavaScript, le fond est bleu dès le départ */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .final {
+    background: var(--bleu);
+  }
+}

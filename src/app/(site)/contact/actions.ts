@@ -11,7 +11,7 @@
  * n'importe qui peut l'appeler avec n'importe quelles données. On ne fait
  * donc JAMAIS confiance aux contrôles du navigateur : tout est revérifié ici.
  */
-import type { ContactField, ContactFormState } from "@/components/contact/formState";
+import type { ContactField, ContactFormState } from "@/components/formulaires/etatContact";
 
 /** Longueurs maximales : évitent qu'on nous envoie des textes de 10 Mo. */
 const MAX_LENGTH: Record<ContactField, number> = {

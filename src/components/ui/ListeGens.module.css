@@ -1,0 +1,60 @@
+.gens {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 24px;
+}
+
+.trois {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gens b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.gens span {
+  color: var(--gris);
+  font-size: 16px;
+}
+
+.gens li:hover img {
+  transform: scale(1.06);
+}
+
+.huit {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 28px 16px;
+}
+
+.huit b {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.huit span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+@media (max-width: 1080px) {
+  .huit {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .gens:not(.huit) {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .huit {
+    grid-template-columns: 1fr 1fr;
+  }
+}
