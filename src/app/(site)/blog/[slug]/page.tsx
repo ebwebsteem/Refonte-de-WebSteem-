@@ -14,6 +14,8 @@ type Props = PageProps<"/blog/[slug]">;
 
 /** Une adresse inconnue répond une vraie 404 ; un article ajouté après le build est construit à sa première visite. */
 export const ensureStatic = "navigation";
+/** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
+export const instant = false;
 
 export const generateStaticParams = async () => (await getSlugs()).map((slug) => ({ slug }));
 

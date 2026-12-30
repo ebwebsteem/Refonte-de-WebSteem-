@@ -13,6 +13,8 @@ type Props = PageProps<"/offres/[slug]">;
 
 /** Pages entièrement construites à l'avance : une adresse inconnue répond une vraie 404. */
 export const ensureStatic = "navigation";
+/** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
+export const instant = false;
 
 export const generateStaticParams = () => offres.map(({ id }) => ({ slug: id }));
 

@@ -6,6 +6,8 @@ import { ListeBlog } from "../../ListeBlog";
 type Props = PageProps<"/blog/categorie/[slug]">;
 
 export const ensureStatic = "navigation";
+/** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
+export const instant = false;
 
 export async function generateStaticParams() {
   const slugs = (await getCategories()).map(({ slug }) => ({ slug }));
