@@ -41,7 +41,7 @@ export default async function PageProjet({ params }: Props) {
       <PhotoPleine projet={projet} />
       <PresentationProjet {...presentation} />
       {captures && <Captures captures={captures} />}
-      {suivi ? <SuiviProjet {...suivi} avis={avis} /> : avis && <AvisProjet avis={avis} />}
+      {suivi ? <SuiviProjet {...suivi} avis={avis} colle={!captures} /> : avis && <AvisProjet avis={avis} />}
       <ProjetSuivant {...suivant} />
     </Page>
   );

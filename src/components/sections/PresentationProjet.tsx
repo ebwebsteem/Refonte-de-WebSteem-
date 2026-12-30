@@ -1,4 +1,5 @@
 import type { Fait } from "@/content/pages/projet";
+import { insecables } from "@/lib/typographie";
 import { Colonnes } from "../ui/Colonnes";
 import { Faits } from "../ui/Faits";
 import { Section } from "../ui/Section";
@@ -20,7 +21,7 @@ export function PresentationProjet({ titre, intro, manque, faits }: Props) {
       <Colonnes parts="faits">
         <div>
           <h1>{titre}</h1>
-          <p className={`${texteCommun.intro} ${styles.intro}`}>{intro}</p>
+          <p className={`${texteCommun.intro} ${styles.intro}`}>{insecables(intro)}</p>
           {manque && <p className={`${texteCommun.aFournir} ${styles.manque}`}>{manque}</p>}
         </div>
         <Faits faits={faits} />
