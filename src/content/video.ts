@@ -7,8 +7,8 @@ export const video = {
   youtube: "DbzH0vHz8ec",
   fichier: "",
   titre: "Emmanuel vous parle de WebSteem",
-  /** AAAA-MM-JJ, sur YouTube. Tant qu'elle manque, Google ne montre pas la vidéo dans ses résultats */
-  miseEnLigne: "",
+  /** AAAA-MM-JJ, sur YouTube. Google en a besoin pour montrer la vidéo dans ses résultats */
+  miseEnLigne: "2024-09-29",
   minutes: 3,
   /** Vignette de l'accueil */
   vignette: { image: "/images/e-emmanuel.webp", action: "Voir la vidéo sur YouTube, 3 min" },
