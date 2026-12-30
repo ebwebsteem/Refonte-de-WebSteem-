@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { Gens } from "@/components/sections/Gens";
 import { Portrait } from "@/components/sections/Portrait";
 import { TitrePage } from "@/components/sections/TitrePage";
@@ -8,6 +7,7 @@ import { filDAriane, filmEmmanuel, personnes } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisEquipe, lisPageEquipe } from "@/lib/strapi/equipe";
 import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { introuvable } from "@/lib/strapi/redirections";
 import { lisReglages } from "@/lib/strapi/reglages";
 
 export async function generateMetadata() {
@@ -23,7 +23,7 @@ export default async function PageEquipe() {
     lisReglages(),
     lisLiensOuverts(),
   ]);
-  if (!page) notFound();
+  if (!page) return introuvable("/equipe");
 
   return (
     <Page

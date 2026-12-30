@@ -277,3 +277,8 @@ export interface AccueilStrapi extends FicheStrapi {
   fin: { titre: Texte; texte: Texte } | null;
   seo: SeoStrapi | null;
 }
+
+export interface RedirectionStrapi extends FicheStrapi {
+  ancienneAdresse: string;
+  nouvelleAdresse: string;
+}

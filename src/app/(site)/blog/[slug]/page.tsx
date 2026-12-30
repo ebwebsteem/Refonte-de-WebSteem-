@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { CorpsArticle } from "@/components/sections/CorpsArticle";
 import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { TitrePage } from "@/components/sections/TitrePage";
@@ -10,6 +9,7 @@ import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisArticle, lisArticles } from "@/lib/strapi/articles";
 import { lisTextes } from "@/lib/strapi/pages";
+import { introuvable } from "@/lib/strapi/redirections";
 import { insecables } from "@/lib/typographie";
 
 type Props = PageProps<"/blog/[slug]">;
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageArticle({ params }: Props) {
-  const article = (await trouve(params)) ?? notFound();
+  const article = (await trouve(params)) ?? (await introuvable(`/blog/${(await params).slug}`));
   const { slug, titre, date, auteur, image } = article;
   const blog = await lisTextes("/blog");
 

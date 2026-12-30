@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { FamilleServices } from "@/components/sections/FamilleServices";
 import { OffresADemarrer } from "@/components/sections/OffresADemarrer";
 import { TitrePage } from "@/components/sections/TitrePage";
@@ -7,6 +6,7 @@ import { pageServices } from "@/content/pages/services";
 import { filDAriane, listeServices } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisOffres } from "@/lib/strapi/offres";
+import { introuvable } from "@/lib/strapi/redirections";
 import { lisPageServices, lisServices } from "@/lib/strapi/services";
 
 export async function generateMetadata() {
@@ -17,7 +17,7 @@ export async function generateMetadata() {
 
 export default async function PageServices() {
   const [page, services, offres] = await Promise.all([lisPageServices(), lisServices(), lisOffres()]);
-  if (!page) notFound();
+  if (!page) return introuvable("/services");
 
   return (
     <Page donnees={[filDAriane({ texte: page.nom, href: "/services" }), listeServices(page.nom, services)]}>

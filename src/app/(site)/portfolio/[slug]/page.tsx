@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AvisProjet } from "@/components/sections/AvisProjet";
 import { Captures } from "@/components/sections/Captures";
 import { PhotoPleine } from "@/components/sections/PhotoPleine";
@@ -14,6 +13,7 @@ import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisAvis } from "@/lib/strapi/clients";
 import { lisTextes } from "@/lib/strapi/pages";
 import { lisProjets } from "@/lib/strapi/projets";
+import { introuvable } from "@/lib/strapi/redirections";
 
 type Props = PageProps<"/portfolio/[slug]">;
 
@@ -45,7 +45,7 @@ export default async function PageProjet({ params }: Props) {
     lisAvis(),
     lisTextes("/portfolio"),
   ]);
-  const projet = projets.find(({ id }) => id === slug) ?? notFound();
+  const projet = projets.find(({ id }) => id === slug) ?? (await introuvable(`/portfolio/${slug}`));
   const { id, nom, titre, intro, manque, faits, captures, suivi } = projet;
   const avis = tousLesAvis.find((a) => a.projet === id);
   const suivant = projets[(projets.indexOf(projet) + 1) % projets.length];

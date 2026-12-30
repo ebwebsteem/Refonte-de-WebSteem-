@@ -5,20 +5,22 @@ import { Page } from "@/components/structure/Page";
 import { blog, filDAriane } from "@/lib/donnees-structurees";
 import { lisCategories, lisListeArticles } from "@/lib/strapi/articles";
 import { lisTextes } from "@/lib/strapi/pages";
+import { introuvable } from "@/lib/strapi/redirections";
 
 type Props = { page?: number; categorie?: string };
 
 /** Contenu commun aux quatre adresses de la liste : tout le blog ou une catégorie, première page ou suivantes. */
 export async function ListeBlog({ page = 1, categorie }: Props) {
-  const { nom, titre, intro } = (await lisTextes("/blog")) ?? notFound();
+  const base = categorie ? `/blog/categorie/${categorie}` : "/blog";
+  const adresse = page > 1 ? `${base}/page/${page}` : base;
+  const { nom, titre, intro } = (await lisTextes("/blog")) ?? (await introuvable(adresse));
   const [{ articles, aLaSuite }, categories] = await Promise.all([
     lisListeArticles({ page, categorie }),
     lisCategories(),
   ]);
   // Une catégorie ou une page sans article n'existe pas ; le blog, lui, peut être vide
-  if (articles.length === 0 && (categorie || page > 1)) notFound();
+  if (articles.length === 0 && (categorie || page > 1)) await introuvable(adresse);
 
-  const base = categorie ? `/blog/categorie/${categorie}` : "/blog";
   const filtres = categories.map(({ slug, nom }) => ({
     texte: nom,
     href: `/blog/categorie/${slug}`,
@@ -27,7 +29,7 @@ export async function ListeBlog({ page = 1, categorie }: Props) {
 
   const chemin = [{ texte: nom, href: "/blog" }];
   if (categorie) chemin.push({ texte: categories.find((c) => c.slug === categorie)?.nom ?? categorie, href: base });
-  if (page > 1) chemin.push({ texte: `Page ${page}`, href: `${base}/page/${page}` });
+  if (page > 1) chemin.push({ texte: `Page ${page}`, href: adresse });
 
   return (
     <Page donnees={[filDAriane(...chemin), blog(nom, intro, articles)]}>

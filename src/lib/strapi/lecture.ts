@@ -24,7 +24,7 @@ function parametres(valeur: Valeur, nom = ""): [string, string][] {
 }
 
 /** Pendant un build, et sur l'ordinateur d'un développeur, src/content remplace un Strapi éteint. */
-const secoursPermis =
+export const secoursPermis =
   process.env.NODE_ENV !== "production" || process.env.NEXT_PHASE === "phase-production-build";
 
 /** Dernière bonne réponse à chaque question, tant que le site tourne. */
@@ -69,18 +69,26 @@ function adresseApi(type: string, question: Question): string {
   return `/api/${type}?${new URLSearchParams(parametres(question))}`;
 }
 
-/** Une page de fiches, avec le nombre total de pages. */
-export async function lisPage<T>(type: string, question: Question): Promise<ReponseFiches<T> | undefined> {
-  return (await reponse(adresseApi(type, question))) as ReponseFiches<T> | undefined;
+/** Une page de fiches, avec le nombre total de pages. `lit` remplace la lecture en cache là où Next n'en a pas. */
+export async function lisPage<T>(
+  type: string,
+  question: Question,
+  lit: (adresse: string) => Promise<unknown> = reponse,
+): Promise<ReponseFiches<T> | undefined> {
+  return (await lit(adresseApi(type, question))) as ReponseFiches<T> | undefined;
 }
 
 /** Toutes les fiches d'un type. Strapi en donne 100 au plus par réponse. */
-export async function lisFiches<T>(type: string, question: Question = {}): Promise<T[] | undefined> {
-  const lit = (page: number) => lisPage<T>(type, { ...question, pagination: { page, pageSize: 100 } });
-  const premiere = await lit(1);
+export async function lisFiches<T>(
+  type: string,
+  question: Question = {},
+  lit?: (adresse: string) => Promise<unknown>,
+): Promise<T[] | undefined> {
+  const lisLaPage = (page: number) => lisPage<T>(type, { ...question, pagination: { page, pageSize: 100 } }, lit);
+  const premiere = await lisLaPage(1);
   if (!premiere) return undefined;
   const nombre = premiere.meta.pagination?.pageCount ?? 1;
-  const suite = await Promise.all(Array.from({ length: nombre - 1 }, (_, i) => lit(i + 2)));
+  const suite = await Promise.all(Array.from({ length: nombre - 1 }, (_, i) => lisLaPage(i + 2)));
   return [premiere, ...suite].flatMap((page) => page?.data ?? []);
 }
 

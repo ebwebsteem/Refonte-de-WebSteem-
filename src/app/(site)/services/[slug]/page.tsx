@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AppelRendezVous } from "@/components/sections/AppelRendezVous";
 import { Gens } from "@/components/sections/Gens";
 import { ListePoints } from "@/components/sections/ListePoints";
@@ -13,6 +12,7 @@ import { filDAriane, service as donneesService } from "@/lib/donnees-structurees
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisEquipe, membres } from "@/lib/strapi/equipe";
 import { projetsParId } from "@/lib/strapi/projets";
+import { introuvable } from "@/lib/strapi/redirections";
 import { lisReglages } from "@/lib/strapi/reglages";
 import { lisPageServices, lisServices } from "@/lib/strapi/services";
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageService({ params }: Props) {
-  const service = (await trouve(params)) ?? notFound();
+  const service = (await trouve(params)) ?? (await introuvable(`/services/${(await params).slug}`));
   const [page, equipe, projets, { fin }] = await Promise.all([
     lisPageServices(),
     lisEquipe(),

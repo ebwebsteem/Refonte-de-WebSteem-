@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AppelRendezVous } from "@/components/sections/AppelRendezVous";
 import { ListePoints } from "@/components/sections/ListePoints";
 import { OuvertureOffre } from "@/components/sections/OuvertureOffre";
@@ -11,6 +10,7 @@ import { filDAriane, offre as donneesOffre } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisOffres } from "@/lib/strapi/offres";
 import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { introuvable } from "@/lib/strapi/redirections";
 import { lisReglages } from "@/lib/strapi/reglages";
 import { lisPageServices } from "@/lib/strapi/services";
 import styles from "./page.module.css";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PageOffre({ params }: Props) {
-  const offre = (await trouve(params)) ?? notFound();
+  const offre = (await trouve(params)) ?? (await introuvable(`/offres/${(await params).slug}`));
   const [page, { fin }, ouvert] = await Promise.all([lisPageServices(), lisReglages(), lisLiensOuverts()]);
   const { id, nom, titre, intro, points, site, lien } = offre;
 

@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { QuestionsFrequentes } from "@/components/sections/QuestionsFrequentes";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
@@ -7,13 +6,14 @@ import { metadonneesPage } from "@/lib/page";
 import { lisQuestions } from "@/lib/strapi/faq";
 import { lisLiensOuverts } from "@/lib/strapi/ouverture";
 import { lisTextes } from "@/lib/strapi/pages";
+import { introuvable } from "@/lib/strapi/redirections";
 
 const adresse = "/faq";
 
 export const generateMetadata = () => metadonneesPage(adresse);
 
 export default async function PageFaq() {
-  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? notFound();
+  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? (await introuvable(adresse));
   const [questions, ouvert] = await Promise.all([lisQuestions(), lisLiensOuverts()]);
 
   return (

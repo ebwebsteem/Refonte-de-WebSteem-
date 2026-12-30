@@ -1,5 +1,6 @@
 /**
  * Référencement : ce que Google, les réseaux sociaux et les IA lisent de chaque page.
+ * Ces réglages remplissent Strapi, et servent si Strapi est éteint pendant un build.
  *
  * Tous les champs sont facultatifs. Un champ absent est calculé depuis le
  * contenu de la page (voir src/lib/seo.ts) : on ne remplit que ce que l'on veut

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ancres } from "@/lib/ancres";
 import { dateEnFrancais } from "@/lib/dates";
 import { filDAriane, type Donnee } from "@/lib/donnees-structurees";
 import { lisPageLegale } from "@/lib/strapi/legales";
+import { introuvable } from "@/lib/strapi/redirections";
 import { partiesLegales, type Bloc, type Morceau } from "@/lib/texte-legal";
 import { insecables } from "@/lib/typographie";
 import { Page } from "../structure/Page";
@@ -20,7 +20,7 @@ type Props = {
 
 /** Page légale entière : son titre, sa date de mise à jour, son sommaire et ses parties. */
 export async function TexteLegal({ adresse, donnees = [] }: Props) {
-  const { nom, misAJour, texte } = (await lisPageLegale(adresse)) ?? notFound();
+  const { nom, misAJour, texte } = (await lisPageLegale(adresse)) ?? (await introuvable(adresse));
   const parties = partiesLegales(texte);
   const sommaire = ancres(parties.map(({ titre }) => titre));
   return (

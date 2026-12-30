@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import { FormulaireContact } from "@/components/formulaires/FormulaireContact";
 import { Coordonnees } from "@/components/sections/Coordonnees";
 import { TitrePage } from "@/components/sections/TitrePage";
@@ -13,6 +12,7 @@ import { lisEquipe } from "@/lib/strapi/equipe";
 import { lisLiensOuverts } from "@/lib/strapi/ouverture";
 import { lisTextes } from "@/lib/strapi/pages";
 import { lisPied } from "@/lib/strapi/pied";
+import { introuvable } from "@/lib/strapi/redirections";
 import { lisReglages } from "@/lib/strapi/reglages";
 
 const adresse = "/contact";
@@ -20,7 +20,7 @@ const adresse = "/contact";
 export const generateMetadata = () => metadonneesPage(adresse);
 
 export default async function PageContact() {
-  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? notFound();
+  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? (await introuvable(adresse));
   const [reglages, pied, { gerant }, ouvert] = await Promise.all([
     lisReglages(),
     lisPied(),

@@ -51,9 +51,12 @@ export async function lisArticles(): Promise<ResumeArticle[]> {
   return fiches ? fiches.map(depuisStrapi) : articlesLocaux.map(depuisLocal);
 }
 
-/** Les articles montrés sur l'accueil. */
+/** Les articles montrés sur l'accueil : les plus récents. */
 export async function lisDerniersArticles(nombre: number): Promise<ResumeArticle[]> {
-  return (await lisArticles()).slice(0, nombre);
+  const fiches = await lisFiches<ArticleStrapi>("articles", RESUME);
+  if (fiches) return fiches.map(depuisStrapi).slice(0, nombre);
+  // Dans src/content, le premier article présente Cap Croissance, déjà montrée juste au-dessus
+  return articlesLocaux.slice(1, 1 + nombre).map(depuisLocal);
 }
 
 /** Une page de la liste du blog, avec ou sans filtre de catégorie. */

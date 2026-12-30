@@ -1,10 +1,10 @@
 /**
- * Adresses de l'ancien site et leur nouvelle page. Les redirections sont
- * permanentes : Google reporte sur la nouvelle page ce que l'ancienne avait
- * gagné. Lu par next.config.ts : reconstruire le site après un changement.
+ * Adresses de l'ancien site et leur nouvelle page. Elles servent à remplir
+ * Strapi, et à construire le site quand Strapi est éteint : ensuite, les
+ * redirections s'ajoutent dans Strapi. Elles sont permanentes : Google reporte
+ * sur la nouvelle page ce que l'ancienne avait gagné.
  *
- * « /:suite* » reprend tout ce qui suit. Les anciens articles seront ajoutés
- * quand ils seront dans Strapi.
+ * « /:suite* » reprend tout ce qui suit.
  */
 export const redirections: Record<string, string> = {
   "/equipe-agence-web-marketing-digital": "/equipe",
@@ -30,4 +30,22 @@ export const redirections: Record<string, string> = {
   "/project/site-e-commerce-fulkit-rider-shop": "/portfolio/fulkit",
   "/project/site-web-resulgence": "/portfolio/resulgence",
   "/project/site-web-alpes-recrutement": "/portfolio/alpes",
+
+  "/micro-entrepreneurs-baisse-plafond-budget-formations": "/blog/micro-entrepreneurs-baisse-plafond-budget-formations",
+  "/eco-conception-sites-web-demarche-avenir-durable": "/blog/eco-conception-sites-web-demarche-avenir-durable",
+  "/comment-transformer-boutique-en-ligne-machine-a-vendre":
+    "/blog/comment-transformer-boutique-en-ligne-machine-a-vendre",
+  "/importance-fiche-etablissement-google-optimisee": "/blog/importance-fiche-etablissement-google-optimisee",
+  "/flexclip-alternative-capcut-creer-videos-professionnelles":
+    "/blog/flexclip-alternative-capcut-creer-videos-professionnelles",
+  "/comment-mettre-en-place-des-redirections-301-pour-un-dispositif-web-sous-symfony":
+    "/blog/comment-mettre-en-place-des-redirections-301-pour-un-dispositif-web-sous-symfony",
+  "/ekolia-visibilite-entreprises-rse-isere-plateforme-web-agile":
+    "/blog/ekolia-visibilite-entreprises-rse-isere-plateforme-web-agile",
+  "/lancement-boutique-en-ligne-pure-option-cbd-etude-de-cas":
+    "/blog/lancement-boutique-en-ligne-pure-option-cbd-etude-de-cas",
+  "/amortissement-dun-site-internet-ce-que-dit-la-comptabilite-francaise-et-ce-que-beaucoup-de-dirigeants-font-mal":
+    "/blog/amortissement-dun-site-internet-ce-que-dit-la-comptabilite-francaise-et-ce-que-beaucoup-de-dirigeants-font-mal",
+  "/offre-cap-croissance-accompagnement-booster-chiffre-affaires-tpe-pme-professions-liberales":
+    "/blog/offre-cap-croissance-accompagnement-booster-chiffre-affaires-tpe-pme-professions-liberales",
 };
