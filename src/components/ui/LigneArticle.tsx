@@ -4,12 +4,18 @@ import { insecables } from "@/lib/typographie";
 import styles from "./LigneArticle.module.css";
 import { Photo } from "./Photo";
 
+type Props = {
+  article: ResumeArticle;
+  /** Niveau du titre : h2 quand la liste suit directement le titre de la page */
+  titre?: "h2" | "h3";
+};
+
 /** Un article dans une liste : photo, titre et date. */
-export function LigneArticle({ article }: { article: ResumeArticle }) {
+export function LigneArticle({ article, titre: Titre = "h3" }: Props) {
   return (
     <Link className={styles.article} href={`/blog/${article.slug}`}>
       <Photo src={article.image} alt="" ratio={1.5} sizes="(max-width: 800px) 110px, 260px" />
-      <h3>{insecables(article.titre)}</h3>
+      <Titre className={styles.titre}>{insecables(article.titre)}</Titre>
       {article.date && <span className={styles.date}>{article.date}</span>}
     </Link>
   );

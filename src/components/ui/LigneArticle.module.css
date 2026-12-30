@@ -8,7 +8,9 @@
   text-decoration: none;
 }
 
-.article h3 {
+.titre {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   font-size: clamp(20px, 2vw, 28px);
   padding-top: 8px;
 }
