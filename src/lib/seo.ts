@@ -8,6 +8,12 @@ import { pageIntrouvable } from "@/content/pages/introuvable";
 import { reglagesSeo, type ReglageSeo } from "@/content/seo";
 import { site } from "@/content/site";
 
+/**
+ * Le site ne s'ouvre aux moteurs de recherche que si SITE_INDEXABLE vaut
+ * « oui » pendant le build (voir README.md). Sinon, tout est en noindex.
+ */
+export const siteIndexable = process.env.SITE_INDEXABLE === "oui";
+
 /** Jamais dans les moteurs de recherche, même si un réglage dit le contraire. */
 const toujoursMasquees = ["/espace-client"];
 
@@ -61,19 +67,21 @@ interface ContenuPage {
   adresse: string;
   titre: string;
   description: string;
-  /** Réglages apportés par le contenu lui-même (article de Strapi). Ils passent devant ceux de la page. */
-  seo?: ReglageSeo;
+  /** Champs apportés par le contenu lui-même (article de Strapi). Ils passent devant ceux de la page. */
+  seo?: Omit<ReglageSeo, "masquer">;
 }
 
-/** Titre, description et adresse de référence d'une page. */
+/** Titre, description, adresse de référence et accès des moteurs de recherche pour une page. */
 export async function metadonnees({ adresse, titre, description, seo }: ContenuPage): Promise<Metadata> {
   const page = await reglagesDe(adresse);
+  const ouverte = siteIndexable && !(await estMasquee(adresse));
   const choix = (champ: "metaTitle" | "metaDescription" | "canonicalUrl") => seo?.[champ] || page[champ];
 
   return {
     title: { absolute: choix("metaTitle") || (adresse === "/" ? titre : `${titre} – ${site.nom}`) },
     description: choix("metaDescription") || description,
     alternates: { canonical: choix("canonicalUrl") || adresse },
+    robots: ouverte ? { index: true, follow: true, "max-image-preview": "large" } : { index: false },
   };
 }
 

@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   // compile ce fichier en module ES (cas du compilateur WebAssembly de secours).
   outputFileTracingRoot: process.cwd(),
 
+  // Lue ici, au moment du build : la même réponse vaut pour toutes les pages,
+  // y compris celles que Next reconstruit plus tard. Voir README.md.
+  env: { SITE_INDEXABLE: process.env.SITE_INDEXABLE ?? "" },
+
   // Nécessaire pour 'use cache' / cacheLife / cacheTag (appels Strapi)
   cacheComponents: true,
   partialPrefetching: true,

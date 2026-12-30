@@ -37,7 +37,7 @@ export interface ArticleComplet extends ResumeArticle {
   /** Premières lignes : la description, quand aucune n'est saisie */
   resume: string;
   /** Réglages de référencement saisis dans Strapi, avec l'article */
-  seo?: ReglageSeo;
+  seo?: Omit<ReglageSeo, "masquer">;
 }
 
 function depuisStrapi({ slug, titre, datePublication, image }: Article): ResumeArticle {
@@ -110,6 +110,16 @@ export async function getCategories(): Promise<{ slug: string; nom: string }[]> 
 
 export async function getSlugs(): Promise<string[]> {
   return (await strapiFournit("/api/articles")) ? getArticleSlugs() : articlesLocaux.map(({ slug }) => slug);
+}
+
+/** Tous les articles en ligne, pour le plan du site. */
+export async function getTousLesArticles(): Promise<ResumeArticle[]> {
+  if (!(await strapiFournit("/api/articles"))) return articlesLocaux.map(depuisLocal);
+  // Strapi donne 100 articles au plus par réponse
+  const lit = (page: number) => getArticles({ page, pageSize: 100 });
+  const { articles, pagination } = await lit(1);
+  const suite = await Promise.all(Array.from({ length: pagination.pageCount - 1 }, (_, i) => lit(i + 2)));
+  return [articles, ...suite.map((page) => page.articles)].flat().map(depuisStrapi);
 }
 
 /** Un article entier, ou null si l'adresse ne correspond à rien. */

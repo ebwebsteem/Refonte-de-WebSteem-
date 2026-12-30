@@ -23,8 +23,8 @@ export interface ReglageSeo {
 }
 
 /**
- * Une ligne par page. Les articles écrits dans Strapi n'ont pas besoin d'une
- * ligne ici : ils apportent leurs propres champs.
+ * Une ligne par page. Les articles écrits dans Strapi apportent leurs propres
+ * champs : une ligne ne leur sert qu'à être masqués.
  */
 export const reglagesSeo: Record<string, ReglageSeo> = {
   "/": {},
@@ -87,4 +87,15 @@ export const reglagesSeo: Record<string, ReglageSeo> = {
   "/cgv": {},
   "/politique-de-confidentialite": {},
   "/plan-du-site": {},
+};
+
+/**
+ * Ce que les IA ont le droit de faire du site. `false` ferme tout le site aux
+ * robots concernés, dont la liste est dans src/app/robots.ts.
+ */
+export const accesIa = {
+  /** Recherche par IA : lire le site pour répondre à une question et le citer */
+  recherche: true,
+  /** Entraînement des IA : apprendre du site pour créer les prochains modèles */
+  entrainement: true,
 };
