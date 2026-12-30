@@ -11,7 +11,6 @@ export const pageEspaceClient = {
       { nom: "Dernière sauvegarde", valeur: "Cette nuit, 3 h 10" },
       { nom: "Contrat", valeur: "Maintenance, renouvelé chaque année" },
     ],
-    lien: { texte: "Voir l’abonnement", href: "/paiement" },
   },
   demandes: {
     titre: "Vos demandes",

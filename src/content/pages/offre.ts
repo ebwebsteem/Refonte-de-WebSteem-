@@ -9,9 +9,7 @@ export function pageOffre({ titre, intro, prix, points, site, lien }: Offre) {
       titre,
       intro,
       prix,
-      bouton: prix
-        ? { texte: "Choisir cette offre", href: "/paiement" }
-        : { texte: "En parler avec Emmanuel", href: rendezVous.href },
+      bouton: { texte: "En parler avec Emmanuel", href: rendezVous.href },
       site,
     },
     points: { titre: "Ce que ça comprend.", points },

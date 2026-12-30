@@ -66,7 +66,6 @@ export const reglagesSeo: Record<string, ReglageSeo> = {
   "/faq": {},
   "/contact": {},
   "/rendez-vous": {},
-  "/paiement": {},
   // Toujours masquée, quel que soit ce réglage (voir src/lib/seo.ts)
   "/espace-client": {},
 

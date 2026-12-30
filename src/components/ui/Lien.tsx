@@ -7,6 +7,6 @@ export function TexteLien({ children }: { children: React.ReactNode }) {
 }
 
 /** Lien de texte souligné vers une autre page. */
-export function Lien({ className, ...props }: React.ComponentProps<typeof Link>) {
-  return <Link className={`${styles.lien} ${className ?? ""}`.trim()} {...props} />;
+export function Lien(props: Omit<React.ComponentProps<typeof Link>, "className">) {
+  return <Link className={styles.lien} {...props} />;
 }

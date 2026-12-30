@@ -23,7 +23,6 @@ export const pagePlan: { nom: string; description: string; colonnes: { titre: st
         { texte: "Contact", href: "/contact" },
         { texte: "Rendez-vous", href: rendezVous.href },
         { texte: "Espace client", href: "/espace-client" },
-        { texte: "Abonnement", href: "/paiement" },
         { texte: "Mentions légales", href: "/mentions-legales" },
         { texte: "Conditions de vente", href: "/cgv" },
         { texte: "Confidentialité", href: "/politique-de-confidentialite" },

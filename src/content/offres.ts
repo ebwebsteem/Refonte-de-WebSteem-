@@ -12,7 +12,6 @@ export interface Offre {
   nom: string;
   titre: string;
   intro: string;
-  /** Présent : l'offre se souscrit en ligne (page /paiement) */
   prix?: string;
   points: Point[];
   /** Site de l'offre : lien à côté du premier bouton, vers un nouvel onglet */

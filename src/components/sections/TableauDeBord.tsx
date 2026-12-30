@@ -2,7 +2,6 @@ import type { pageEspaceClient } from "@/content/pages/espace-client";
 import { Demandes } from "../formulaires/Demandes";
 import { Colonnes } from "../ui/Colonnes";
 import { Faits } from "../ui/Faits";
-import { Lien } from "../ui/Lien";
 import { Section } from "../ui/Section";
 import styles from "./TableauDeBord.module.css";
 
@@ -16,9 +15,6 @@ export function TableauDeBord({ etat, demandes }: Props) {
         <div className={styles.bloc}>
           <h2>{etat.titre}</h2>
           <Faits faits={etat.faits} />
-          <Lien className={styles.lien} href={etat.lien.href}>
-            {etat.lien.texte}
-          </Lien>
         </div>
         <div className={styles.bloc}>
           <h2>{demandes.titre}</h2>
