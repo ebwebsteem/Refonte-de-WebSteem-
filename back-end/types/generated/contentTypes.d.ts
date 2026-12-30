@@ -472,8 +472,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    seo: Schema.Attribute.Component<'shared.seo', false> &
-      Schema.Attribute.Required;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'titre'>;
     tempsLecture: Schema.Attribute.Integer;
     titre: Schema.Attribute.String & Schema.Attribute.Required;
@@ -855,8 +854,7 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
     points: Schema.Attribute.Component<'shared.point', true>;
     projets: Schema.Attribute.Relation<'oneToMany', 'api::projet.projet'>;
     publishedAt: Schema.Attribute.DateTime;
-    seo: Schema.Attribute.Component<'shared.seo', false> &
-      Schema.Attribute.Required;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'nom'> & Schema.Attribute.Required;
     titre: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
