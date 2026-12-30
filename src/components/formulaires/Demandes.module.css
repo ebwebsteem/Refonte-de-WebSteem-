@@ -1,0 +1,22 @@
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableau td,
+.tableau th {
+  text-align: left;
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid var(--filet);
+  font-weight: 400;
+}
+
+.tableau th {
+  color: var(--gris);
+  font-size: 15px;
+  border: 0;
+}
+
+.ajout {
+  margin-top: 24px;
+}
