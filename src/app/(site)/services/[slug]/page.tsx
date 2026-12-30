@@ -36,7 +36,7 @@ export default async function PageService({ params }: Props) {
     <Page>
       <TitrePage titre={service.titre} intro={service.intro} />
       <PhotoLarge image={service.image} ratio={2.2} />
-      <ListePoints {...points} />
+      <ListePoints {...points} colle />
       <Gens {...equipe} ton="brume" />
       {avecProjets && <ProjetsLies {...projets} />}
       <AppelRendezVous {...fin} filet={!avecProjets} />
