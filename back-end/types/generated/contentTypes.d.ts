@@ -836,18 +836,27 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descriptionCourte: Schema.Attribute.Text;
+    equipe: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::team-member.team-member'
+    >;
     image: Schema.Attribute.Media<'images' | 'files'>;
+    intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::service.service'
     > &
       Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    nomCourt: Schema.Attribute.String;
     ordre: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    points: Schema.Attribute.Component<'shared.point', true>;
+    projets: Schema.Attribute.Relation<'oneToMany', 'api::projet.projet'>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.Required;
-    slug: Schema.Attribute.UID<'titre'> & Schema.Attribute.Required;
+    slug: Schema.Attribute.UID<'nom'> & Schema.Attribute.Required;
     titre: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
