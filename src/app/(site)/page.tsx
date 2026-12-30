@@ -11,9 +11,11 @@ import { Paroles } from "@/components/sections/Paroles";
 import { ServicesEpingles, type ServiceEpingle } from "@/components/sections/ServicesEpingles";
 import { Page } from "@/components/structure/Page";
 import { Lien } from "@/components/ui/Lien";
+import { Vignette } from "@/components/video/Vignette";
 import { accueil, paroles } from "@/content/accueil";
 import { equipe, membres, partenaires } from "@/content/equipe";
 import { services } from "@/content/services";
+import { video } from "@/content/video";
 import { getDerniersArticles } from "@/lib/articles";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -56,6 +58,7 @@ export default async function PageAccueil() {
         <DerniersArticles {...accueil.blog} articles={articles} />
         <OnEnParle {...accueil.final} />
       </Parcours>
+      <Vignette titre={video.titre} {...video.vignette} />
     </Page>
   );
 }

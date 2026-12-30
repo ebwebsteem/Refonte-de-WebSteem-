@@ -7,6 +7,8 @@ export const video = {
   youtube: "",
   fichier: "",
   titre: "Emmanuel vous parle de WebSteem",
+  /** Vignette de l'accueil */
+  vignette: { image: "/images/e-emmanuel.webp", action: "Voir la vidéo" },
   /** Affiché à la place de la vidéo tant qu'elle n'est pas fournie */
   attente: {
     image: "/images/e-emmanuel.webp",
