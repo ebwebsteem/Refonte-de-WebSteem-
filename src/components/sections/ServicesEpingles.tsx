@@ -5,6 +5,7 @@ import type { Service } from "@/content/services";
 import { useParcours } from "../animations/Parcours";
 import { Fleche } from "../ui/Fleche";
 import { Lien } from "../ui/Lien";
+import plaque from "../ui/plaque.module.css";
 import styles from "./ServicesEpingles.module.css";
 
 export type ServiceEpingle = Pick<Service, "id" | "nomCourt" | "titre" | "intro" | "points"> & {
@@ -31,7 +32,7 @@ export function ServicesEpingles({ titre, services }: Props) {
             {services.map(({ id, nomCourt }, rang) => (
               <li key={id}>
                 <Link
-                  className={styles.nom}
+                  className={`${plaque.plaque} ${styles.nom}`}
                   href={`/services/${id}`}
                   data-service=""
                   aria-current={rang === actif ? "true" : undefined}

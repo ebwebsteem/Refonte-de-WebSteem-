@@ -24,3 +24,8 @@
   gap: 12px 28px;
   align-items: center;
 }
+
+/* Titre d'une section, au-dessus d'une liste ou d'une grille */
+.titreListe {
+  margin-bottom: 48px;
+}

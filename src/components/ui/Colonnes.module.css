@@ -1,0 +1,25 @@
+.colonnes {
+  display: grid;
+  grid-template-columns: 5fr 8fr;
+  gap: 48px clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.moitie {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .colonnes,
+  .moitie {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colonnes.sommaire {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+}
+
+.colonnes.faits {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}

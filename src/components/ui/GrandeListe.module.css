@@ -1,0 +1,17 @@
+.ligne {
+  --corps: clamp(25px, 2.7vw, 38px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nom {
+  font-size: var(--corps);
+}
+
+/* La précision s'aligne sur le nom, après la petite flèche */
+.ligne > span {
+  flex-basis: 100%;
+  color: var(--gris);
+  padding: 0 0 14px calc(0.92 * var(--corps));
+}
