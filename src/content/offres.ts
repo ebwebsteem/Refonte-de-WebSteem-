@@ -12,7 +12,6 @@ export interface Offre {
   nom: string;
   titre: string;
   intro: string;
-  prix?: string;
   points: Point[];
   /** Site de l'offre : lien à côté du premier bouton, vers un nouvel onglet */
   site?: LienTexte;
@@ -31,17 +30,17 @@ export const offres: Offre[] = [
       {
         titre: "Visibilité",
         texte:
-          "250 € HT par mois. Pour les indépendants : fiche Google et annuaires, mini-site de 6 pages maximum, hébergement et maintenance",
+          "Pour les indépendants : fiche Google et annuaires, mini-site de 6 pages maximum, hébergement et maintenance",
       },
       {
         titre: "Développement",
         texte:
-          "450 € HT par mois. Pour les TPE : site personnalisé de 15 pages maximum, référencement suivi, calendrier pour vos réseaux sociaux",
+          "Pour les TPE : site personnalisé de 15 pages maximum, référencement suivi, calendrier pour vos réseaux sociaux",
       },
       {
         titre: "Croissance",
         texte:
-          "850 € HT par mois. Pour les PME : site avancé ou boutique, référencement continu, e-mailing, 1 à 2 heures de conseil par mois",
+          "Pour les PME : site avancé ou boutique, référencement continu, e-mailing, 1 à 2 heures de conseil par mois",
       },
       { titre: "Avant de choisir", texte: "Un diagnostic offert, sans engagement" },
       { titre: "Avec qui", texte: "Emmanuel Bertrand et Christophe Vitiello, de Mars Conseil" },
@@ -65,7 +64,6 @@ export const offres: Offre[] = [
         texte: "Des horaires et des coordonnées exacts, de belles photos, des avis clients, des nouveautés publiées",
       },
       { titre: "Ce que vous y gagnez", texte: "Une meilleure place dans les recherches près de chez vous" },
-      { titre: "Tarif", texte: "Compris dans les formules Cap Croissance, à partir de 250 € HT par mois" },
     ],
   },
   {
@@ -73,7 +71,6 @@ export const offres: Offre[] = [
     nom: "Rapports et audits SEO",
     titre: "Savoir où vous en êtes sur Google.",
     intro: "Des rapports de positionnement et des audits techniques, chaque mois.",
-    prix: "39 € HT par mois",
     points: [
       { titre: "Rapports de positionnement", texte: "Votre place dans les résultats de recherche" },
       { titre: "Audits techniques", texte: "Ce qui freine votre site, et quoi corriger" },
@@ -84,10 +81,7 @@ export const offres: Offre[] = [
     nom: "Visibilité dans les IA",
     titre: "Les IA parlent-elles de vous ?",
     intro: "Un rapport sur la présence de votre entreprise dans les réponses des assistants IA.",
-    points: [
-      { titre: "Le rapport", texte: "[À FOURNIR]" },
-      { titre: "Tarif", texte: "[À FOURNIR]" },
-    ],
+    points: [{ titre: "Le rapport", texte: "[À FOURNIR]" }],
   },
   {
     id: "retractation",

@@ -30,7 +30,6 @@ export const questions: Question[] = [
   { question: "Où êtes-vous ?", reponse: "À Grenoble, en Isère, et à Saint-Cyr-sur-Mer, dans le Var." },
   {
     question: "Combien coûte un site ?",
-    reponse:
-      "Cela dépend de votre projet : le devis est gratuit et sans engagement. Si vous préférez un abonnement, les formules Cap Croissance commencent à 250 € HT par mois, avec un mini-site, son hébergement et sa maintenance.",
+    reponse: "Cela dépend de votre projet. Le devis est gratuit et sans engagement.",
   },
 ];

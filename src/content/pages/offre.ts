@@ -3,12 +3,11 @@ import type { Offre } from "../offres";
 import { prochain } from "./commun";
 
 /** Contenu d'une page /offres/[slug]. */
-export function pageOffre({ titre, intro, prix, points, site, lien }: Offre) {
+export function pageOffre({ titre, intro, points, site, lien }: Offre) {
   return {
     ouverture: {
       titre,
       intro,
-      prix,
       bouton: { texte: "En parler avec Emmanuel", href: rendezVous.href },
       site,
     },
