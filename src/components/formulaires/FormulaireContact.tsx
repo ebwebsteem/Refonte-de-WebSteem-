@@ -5,6 +5,7 @@ import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { recoitDemande } from "@/app/(site)/contact/actions";
 import type { questionsContact } from "@/content/pages/contact";
+import { insecables } from "@/lib/typographie";
 import { Bouton } from "../ui/Bouton";
 import texteCommun from "../ui/texte.module.css";
 import { demandeVide, PIEGE, verifieAdresse, verifieChoix, type Champ, type Erreur } from "./demande";
@@ -100,7 +101,7 @@ export function FormulaireContact({ questions, adresse, fin }: Props) {
           </div>
           <div className={styles.rail}>
             <fieldset key={etape} className={`${commun.groupe} ${styles[sens] ?? ""}`.trim()}>
-              <legend tabIndex={-1}>{question ? question.question : adresse}</legend>
+              <legend tabIndex={-1}>{insecables(question ? question.question : adresse)}</legend>
               {question ? (
                 <div className={commun.options}>
                   {question.reponses.map((reponse) => (

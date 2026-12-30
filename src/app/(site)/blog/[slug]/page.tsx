@@ -10,7 +10,6 @@ import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
 import { lisArticle, lisArticles } from "@/lib/strapi/articles";
 import { lisTextes } from "@/lib/strapi/pages";
 import { introuvable } from "@/lib/strapi/redirections";
-import { insecables } from "@/lib/typographie";
 
 type Props = PageProps<"/blog/[slug]">;
 
@@ -54,7 +53,7 @@ export default async function PageArticle({ params }: Props) {
     >
       <TitrePage
         variante="article"
-        titre={insecables(titre)}
+        titre={titre}
         surtitre={[date, auteur && `par ${auteur}`].filter(Boolean).join(", ")}
       />
       <ImageArticle image={image} />
