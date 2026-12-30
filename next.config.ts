@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { redirections } from "./src/content/redirections";
 
 // Même valeur par défaut que dans src/lib/strapi/client.ts
 const strapiUrl = process.env.STRAPI_URL ?? "http://localhost:1337";
@@ -13,6 +14,10 @@ const nextConfig: NextConfig = {
   // Lue ici, au moment du build : la même réponse vaut pour toutes les pages,
   // y compris celles que Next reconstruit plus tard. Voir README.md.
   env: { SITE_INDEXABLE: process.env.SITE_INDEXABLE ?? "" },
+
+  // Adresses de l'ancien site
+  redirects: async () =>
+    Object.entries(redirections).map(([source, destination]) => ({ source, destination, permanent: true })),
 
   // Nécessaire pour 'use cache' / cacheLife / cacheTag (appels Strapi)
   cacheComponents: true,
