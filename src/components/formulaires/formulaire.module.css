@@ -1,0 +1,118 @@
+/* Styles communs aux formulaires et au calendrier */
+.boite {
+  background: var(--brume);
+  border-radius: 8px;
+  padding: clamp(20px, 3vw, 40px);
+}
+
+/* :where() laisse chaque bloc choisir une autre taille */
+.boite :where(legend, h2) {
+  padding: 0;
+  margin-bottom: 22px;
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.groupe {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Réponses à choisir : une case blanche par réponse */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.options label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 66px;
+  padding: 14px 18px;
+  background: var(--blanc);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--filet);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.options label:hover {
+  box-shadow: inset 0 0 0 1px var(--bleu);
+}
+
+.options label:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--bleu);
+}
+
+.options input,
+.case input {
+  accent-color: var(--bleu);
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+}
+
+/* Champs de saisie, sur deux colonnes */
+.champs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.champs label {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.champs .tout {
+  grid-column: 1 / -1;
+}
+
+.champs label:not(.case) > input,
+.champs textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--gris);
+  border-radius: 6px;
+  background: var(--blanc);
+  font: inherit;
+  color: inherit;
+}
+
+.champs .case {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 400;
+}
+
+.erreur {
+  color: #a81c00;
+  font-weight: 600;
+  min-height: 1.5em;
+  margin-top: 12px;
+}
+
+.pied {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .options,
+  .champs {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,18 @@
+.photo {
+  width: 180px;
+  margin-bottom: 22px;
+}
+
+.directes {
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--bleu);
+}
+
+.directes a {
+  text-decoration: none;
+}
+
+.bureau {
+  display: block;
+}
