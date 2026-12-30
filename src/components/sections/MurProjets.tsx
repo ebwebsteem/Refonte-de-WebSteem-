@@ -2,6 +2,7 @@
 
 import { startTransition, useState, ViewTransition } from "react";
 import type { Projet } from "@/content/projets";
+import { tailles } from "@/lib/tailles";
 import { CarteProjet } from "../ui/CarteProjet";
 import filtre from "../ui/Filtres.module.css";
 import { Section } from "../ui/Section";
@@ -39,7 +40,7 @@ export function MurProjets({ filtres, projets }: Props) {
         <ul className={styles.mur}>
           {visibles.map((projet) => (
             <li key={projet.id}>
-              <CarteProjet projet={projet} sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 410px" />
+              <CarteProjet projet={projet} sizes={tailles(410, "(max-width: 560px) 90vw, (max-width: 900px) 45vw")} />
             </li>
           ))}
         </ul>

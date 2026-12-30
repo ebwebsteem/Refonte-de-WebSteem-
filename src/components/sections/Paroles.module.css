@@ -5,27 +5,27 @@
 .colonnes {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 56px clamp(40px, 7vw, 112px);
+  gap: 3.5rem clamp(2.5rem, 7vw, 7rem);
   align-items: start;
 }
 
 .photo {
-  margin-bottom: 28px;
+  margin-bottom: 1.75rem;
 }
 
 .premier figure blockquote {
-  font-size: clamp(19px, 1.5vw, 21px);
+  font-size: clamp(1.1875rem, 1.5vw, 1.3125rem);
   line-height: 1.5;
 }
 
 .suivants figure + figure {
   border-top: 1px solid #ecc9b4;
-  margin-top: 36px;
-  padding-top: 36px;
+  margin-top: 2.25rem;
+  padding-top: 2.25rem;
 }
 
 .suivants p {
-  margin-top: 36px;
+  margin-top: 2.25rem;
 }
 
 @media (max-width: 900px) {

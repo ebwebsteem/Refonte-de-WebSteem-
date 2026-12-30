@@ -54,13 +54,13 @@ export default function Noel({ place }: PropsDecor) {
     case "fin":
       return (
         <Element className={styles.fin}>
-          <Pose haut="min(34vh, 300px)" style={{ right: "7%" }}>
+          <Pose haut="min(34vh, 18.75rem)" style={{ right: "7%" }}>
             <Sapin decore />
           </Pose>
-          <Pose haut="min(22vh, 190px)" style={{ right: "19%" }}>
+          <Pose haut="min(22vh, 11.875rem)" style={{ right: "19%" }}>
             <Sapin />
           </Pose>
-          <Pose haut="min(16vh, 140px)" style={{ right: "1.5%" }}>
+          <Pose haut="min(16vh, 8.75rem)" style={{ right: "1.5%" }}>
             <Sapin />
           </Pose>
           <ToileFete genre="neige" devant />
@@ -69,10 +69,10 @@ export default function Noel({ place }: PropsDecor) {
     case "titre":
       return (
         <Element className={styles.titre}>
-          <Pose haut="68px">
+          <Pose haut="4.25rem">
             <Sapin decore />
           </Pose>
-          <Pose haut="44px" style={{ marginRight: 46 }}>
+          <Pose haut="2.75rem" style={{ marginRight: "2.875rem" }}>
             <Sapin />
           </Pose>
         </Element>

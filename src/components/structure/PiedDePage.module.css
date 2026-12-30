@@ -5,14 +5,14 @@
   z-index: 12;
   background: var(--encre);
   color: var(--blanc);
-  padding: clamp(56px, 6.2vw, 88px) var(--m) 40px;
+  padding: clamp(3.5rem, 6.2vw, 5.5rem) var(--m) 2.5rem;
 }
 
 .tete,
 .colonnes,
 .partenaires,
 .legal {
-  max-width: 1280px;
+  max-width: var(--large);
   margin-inline: auto;
 }
 
@@ -21,15 +21,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px 48px;
-  padding-bottom: 48px;
+  gap: 2rem 3rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid var(--gris);
 }
 
 .logo {
   display: block;
-  width: 180px;
-  margin-bottom: 16px;
+  width: 11.25rem;
+  margin-bottom: 1rem;
 }
 
 .logo svg {
@@ -40,7 +40,7 @@
 
 .tete p {
   max-width: 25em;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.5;
   color: var(--filet);
 }
@@ -48,11 +48,11 @@
 .question {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .question p {
-  margin-right: 10px;
+  margin-right: 0.625rem;
   text-align: right;
   white-space: pre;
 }
@@ -66,21 +66,21 @@
   display: grid;
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
-  gap: 40px 44px;
-  padding: 48px 0 52px;
+  gap: 2.5rem 2.75rem;
+  padding: 3rem 0 3.25rem;
 }
 
 .colonnes h2,
 .partenaires h2 {
-  margin-bottom: 14px;
-  font-size: 14px;
+  margin-bottom: 0.875rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .colonnes a {
   display: inline-block;
-  padding: 7px 0;
+  padding: 0.4375rem 0;
   text-decoration: none;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .colonnes p {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   line-height: 1.6;
   color: var(--filet);
   white-space: pre-line;
@@ -98,8 +98,8 @@
 
 .navigation ul {
   columns: 2;
-  column-gap: 28px;
-  width: 330px;
+  column-gap: 1.75rem;
+  width: 20.625rem;
 }
 
 .navigation li {
@@ -112,14 +112,14 @@
 
 .reseaux {
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .colonnes .reseaux a {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 2.875rem;
+  height: 2.875rem;
   padding: 0;
   border: 1px solid #7f88ad;
   border-radius: 50%;
@@ -131,8 +131,8 @@
 }
 
 .reseaux svg {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   fill: none;
   stroke: var(--blanc);
   stroke-width: 1.4;
@@ -148,22 +148,22 @@
   --contour: var(--bleu);
   display: flex;
   justify-content: space-between;
-  padding: 34px 40px 36px;
-  border-radius: 8px;
+  padding: 2.125rem 2.5rem 2.25rem;
+  border-radius: 0.5rem;
   background: var(--blanc);
   color: var(--encre);
 }
 
 .partenaires > div + div {
-  padding-left: 44px;
+  padding-left: 2.75rem;
   border-left: 1px solid var(--filet);
 }
 
 .partenaires ul {
   display: flex;
   align-items: center;
-  gap: 18px 28px;
-  min-height: 76px;
+  gap: 1.125rem 1.75rem;
+  min-height: 4.75rem;
 }
 
 .partenaires a {
@@ -177,15 +177,15 @@
 }
 
 .note {
-  margin-left: -10px;
-  font-size: 15px;
+  margin-left: -0.625rem;
+  font-size: 0.9375rem;
   line-height: 1.45;
   white-space: pre-line;
 }
 
 .note b {
   display: block;
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
@@ -194,11 +194,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 32px;
-  margin-top: 44px;
-  padding-top: 26px;
+  gap: 0.5rem 2rem;
+  margin-top: 2.75rem;
+  padding-top: 1.625rem;
   border-top: 1px solid var(--gris);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .legal span {
@@ -208,13 +208,13 @@
 .legal ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 26px;
+  gap: 0.25rem 1.625rem;
   margin-left: auto;
 }
 
 .legal a {
   display: inline-block;
-  padding: 8px 0;
+  padding: 0.5rem 0;
   text-decoration: none;
 }
 

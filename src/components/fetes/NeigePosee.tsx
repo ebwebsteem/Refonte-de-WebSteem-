@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { echelle } from "../animations/defilement";
 import styles from "./fetes.module.css";
 
 /** Bourrelet de neige de y0 à y1, avec des bosses irrégulières mais toujours les mêmes. */
@@ -29,11 +30,13 @@ function bosses(L: number, y0: number, y1: number, epaisseur: number, pas: numbe
 /** Neige posée sur la crête de l'ouverture ou en haut du pied de page. Elle suit la largeur de l'écran. */
 export function NeigePosee({ sur }: { sur: "crete" | "pied" }) {
   const racine = useRef<HTMLDivElement>(null);
-  const [{ L, H }, setTaille] = useState({ L: 0, H: 0 });
+  const [{ L, H, e }, setTaille] = useState({ L: 0, H: 0, e: 1 });
 
   useEffect(() => {
     const support = racine.current!.parentElement!;
-    const observateur = new ResizeObserver(() => setTaille({ L: support.clientWidth, H: support.clientHeight }));
+    const observateur = new ResizeObserver(() => 
+      setTaille({ L: support.clientWidth, H: support.clientHeight, e: echelle() }),
+    );
     observateur.observe(support);
     return () => observateur.disconnect();
   }, []);
@@ -42,8 +45,8 @@ export function NeigePosee({ sur }: { sur: "crete" | "pied" }) {
   const haut = sur === "crete" ? H + 40 : 60;
   const trace =
     sur === "crete"
-      ? bosses(L, H * 0.76, 0, petit ? 6 : 10, petit ? 46 : 84, 11)
-      : bosses(L, 0, 0, petit ? 9 : 14, petit ? 60 : 110, 5);
+      ? bosses(L, H * 0.76, 0, petit ? 6 : 10 * e, petit ? 46 : 84 * e, 11)
+      : bosses(L, 0, 0, petit ? 9 : 14 * e, petit ? 60 : 110 * e, 5);
 
   return (
     <div ref={racine} className={`${styles.decor} ${styles.neigePosee}`} aria-hidden="true">

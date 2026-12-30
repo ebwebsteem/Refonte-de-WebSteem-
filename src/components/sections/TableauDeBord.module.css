@@ -1,4 +1,4 @@
 .bloc h2 {
   font-size: calc(34 * var(--t));
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
 }

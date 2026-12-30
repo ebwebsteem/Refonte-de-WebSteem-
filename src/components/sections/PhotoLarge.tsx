@@ -7,7 +7,7 @@ type Props = { image: string | null; ratio: number };
 export function PhotoLarge({ image, ratio }: Props) {
   return (
     <Section colle>
-      <Photo src={image} alt="" ratio={ratio} sizes="(max-width: 1440px) 90vw, 1280px" prioritaire />
+      <Photo src={image} alt="" ratio={ratio} sizes="90vw" prioritaire />
     </Section>
   );
 }

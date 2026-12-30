@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { tailles } from "@/lib/tailles";
 import { mouvementReduit, position, suisDefilement, suisTaille } from "../animations/defilement";
 import { TRACE_FLECHE } from "../ui/Fleche";
 import { BoutonFilm } from "./BoutonFilm";
@@ -63,7 +64,7 @@ export function Vignette({ image, titre, action, actionCourte }: Props) {
     >
       <BoutonFilm className={styles.voir}>
         <span className={styles.image}>
-          <Image src={image} alt="" width={96} height={96} />
+          <Image src={image} alt="" width={96} height={96} sizes={tailles(96)} />
           <svg viewBox="0 0 185 185" aria-hidden="true">
             <path fill="var(--fleche)" d={TRACE_FLECHE} />
           </svg>

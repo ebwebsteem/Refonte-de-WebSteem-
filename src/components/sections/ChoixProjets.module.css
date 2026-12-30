@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px 24px;
+  gap: 2.5rem 1.5rem;
 }
 
 .choix > :nth-child(1),
@@ -25,11 +25,11 @@
 
   /* La grande photo remplit la hauteur des deux lignes, moins sa légende */
   .choix > :nth-child(1) > div {
-    height: calc(100% - 68px);
+    height: calc(100% - 4.25rem);
     aspect-ratio: auto;
   }
 }
 
 .suite {
-  margin-top: 48px;
+  margin-top: 3rem;
 }

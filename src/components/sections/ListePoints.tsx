@@ -1,4 +1,5 @@
 import type { Point } from "@/content/types";
+import { tailles } from "@/lib/tailles";
 import { Colonnes } from "../ui/Colonnes";
 import { Lignes } from "../ui/Lignes";
 import { Photo } from "../ui/Photo";
@@ -23,7 +24,7 @@ export function ListePoints({ titre, points, image, colle, children }: Props) {
         <div>
           <h2>{titre}</h2>
           {image && (
-            <Photo className={styles.photo} src={image} alt="" ratio={0.85} sizes="(max-width: 900px) 90vw, 460px" />
+            <Photo className={styles.photo} src={image} alt="" ratio={0.85} sizes={tailles(460, "(max-width: 900px) 90vw")} />
           )}
         </div>
         <div>

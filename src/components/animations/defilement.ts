@@ -45,5 +45,8 @@ export function suisTaille(f: () => void): () => void {
 /** Réglage « réduire les animations » du visiteur. */
 export const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)");
 
+/** Agrandissement des grands écrans : 1 jusqu'à 1440 px de large (voir globals.css). */
+export const echelle = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+
 /** Position de défilement, sans les valeurs négatives du rebond de Safari. */
 export const position = () => Math.max(0, scrollY);

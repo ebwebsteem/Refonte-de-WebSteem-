@@ -5,6 +5,24 @@
 :root {
   color-scheme: light;
 
+  /*
+   * Grands écrans : tout grandit ensemble, sans saut. 1rem vaut 16 px jusqu'à
+   * 1440 px de large, puis environ 18 px à 1920, 21 px à 2560 et 26 px à 3840.
+   * Toutes les tailles du site sont en rem, sauf les filets de 1 à 3 px et les
+   * réglages réservés aux petits écrans. Sur une fenêtre large mais basse, la
+   * hauteur freine l'agrandissement.
+   */
+  font-size: max(16px, min(9.78px + 0.4313vw, 2.1vh, 26.35px));
+
+  /* Largeur du contenu : 1280 px, puis environ 1440, 1800 et 2400 px sur les mêmes écrans */
+  --large: max(1280px, min(max(800px + 33.33vw, 360px + 56.25vw), 600px + 46.875vw, 2400px));
+
+  /*
+   * Longueur d'une ligne de texte : 75 caractères au plus sur grand écran. La
+   * limite se resserre peu à peu entre 1440 et 1700 px, et ne joue pas en dessous.
+   */
+  --ligne: calc(31.5em + max(0px, (1700px - 100vw) * 1.2));
+
   /* Couleurs */
   --orange: #ff8442;
   --peche: #ffeee3;
@@ -18,8 +36,8 @@
   --degrade: linear-gradient(100deg, #25358a 8%, #405395 58%, #5866a7);
 
   /* Espacements : marge des côtés, puis haut et bas des sections */
-  --m: clamp(20px, 5.6vw, 80px);
-  --v: clamp(72px, 8.4vw, 120px);
+  --m: clamp(1.25rem, 5.6vw, 5rem);
+  --v: clamp(4.5rem, 8.4vw, 7.5rem);
 
   /*
    * Un pixel de titre sur téléphone : 1px à partir de 390 px de large, moins en
@@ -28,7 +46,7 @@
   --t: min(1px, calc((100vw - 40px) / 350));
 
   /* Hauteur de l'en-tête */
-  --tete: 80px;
+  --tete: 5rem;
 
   --vif: 180ms cubic-bezier(0.2, 0, 0, 1);
 
@@ -55,7 +73,7 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--tete) + 10px);
+  scroll-padding-top: calc(var(--tete) + 0.625rem);
 }
 
 body {
@@ -63,7 +81,7 @@ body {
   background: var(--blanc);
   color: var(--encre);
   font:
-    400 17px/1.55 var(--police),
+    400 1.0625rem/1.55 var(--police),
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -99,16 +117,16 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(42 * var(--t), 5.6vw, 80px);
+  font-size: clamp(42 * var(--t), 5.6vw, 5rem);
   max-width: 12.5em;
 }
 
 h2 {
-  font-size: clamp(34 * var(--t), 3.9vw, 56px);
+  font-size: clamp(34 * var(--t), 3.9vw, 3.5rem);
 }
 
 h3 {
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: -0.015em;
   line-height: 1.25;
 }
@@ -130,12 +148,12 @@ img {
 
 dt {
   color: var(--gris);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 dd {
   font-weight: 600;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 /* Le titre et le contenu reçoivent le focus par le code : pas de contour dans ce cas */
@@ -147,7 +165,7 @@ main:focus {
 :focus-visible {
   outline: 3px solid var(--contour);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 0.25rem;
 }
 
 /* Passage d'une page à l'autre (voir structure/Page.tsx) */

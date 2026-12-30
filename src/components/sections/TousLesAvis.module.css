@@ -1,12 +1,12 @@
 .colonnes {
   columns: 2;
-  column-gap: clamp(40px, 6vw, 96px);
+  column-gap: clamp(2.5rem, 6vw, 6rem);
 }
 
 .avis {
   break-inside: avoid;
   border-top: 1px solid var(--filet);
-  padding: 32px 0 44px;
+  padding: 2rem 0 2.75rem;
 }
 
 @media (max-width: 900px) {

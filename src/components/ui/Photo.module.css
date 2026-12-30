@@ -1,7 +1,7 @@
 .photo {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: var(--fond-photo);
   aspect-ratio: var(--ar, 4/3);
 }

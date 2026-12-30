@@ -1,6 +1,6 @@
 /* « ul » en plus : passe devant les listes d'article de TexteLong */
 ul.liste {
-  max-width: 34em;
+  max-width: min(34em, var(--ligne));
   margin-bottom: 1.2em;
   padding-left: 1.1em;
 }
@@ -18,7 +18,7 @@ ul.liste {
 }
 
 .manque {
-  padding: 1px 6px;
+  padding: 1px 0.375rem;
   background: #ffd2b5;
   color: var(--encre);
 }

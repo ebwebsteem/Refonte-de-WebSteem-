@@ -29,7 +29,7 @@ export function Objet({
   children: React.ReactNode;
 }) {
   return (
-    <Element className={`${styles.objet} ${className}`} style={variables({ f: x, h: haut, e: `${enfonce}px` })}>
+    <Element className={`${styles.objet} ${className}`} style={variables({ f: x, h: haut, e: `${enfonce / 16}rem` })}>
       {children}
     </Element>
   );

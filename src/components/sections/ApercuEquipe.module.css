@@ -1,10 +1,10 @@
 .groupe h3 {
-  font-size: clamp(24px, 2.1vw, 30px);
-  margin-bottom: 24px;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  margin-bottom: 1.5rem;
 }
 
 .groupe + .groupe {
-  margin-top: 64px;
+  margin-top: 4rem;
 }
 
 .liste {
@@ -12,5 +12,5 @@
 }
 
 .suite {
-  margin-top: 44px;
+  margin-top: 2.75rem;
 }

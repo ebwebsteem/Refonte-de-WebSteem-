@@ -16,7 +16,7 @@
   pointer-events: none;
   background: var(--trait, #fff);
   opacity: var(--force, 0.13);
-  mask: url("/images/relief.svg") 50% 40% / var(--taille, 1500px) auto;
+  mask: url("/images/relief.svg") 50% 40% / var(--taille, 93.75rem) auto;
 }
 
 /* Sur un aplat bleu, le motif glisse un peu moins vite que la page */
@@ -27,17 +27,17 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .glisse::before {
-      inset: -90px 0;
+      inset: -5.625rem 0;
       animation: relief linear both;
       animation-timeline: view();
     }
 
     @keyframes relief {
       from {
-        transform: translateY(-70px);
+        transform: translateY(-4.375rem);
       }
       to {
-        transform: translateY(70px);
+        transform: translateY(4.375rem);
       }
     }
   }

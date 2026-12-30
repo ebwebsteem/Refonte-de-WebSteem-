@@ -91,7 +91,7 @@ export async function PiedDePage() {
                       alt={`${nom} (nouvel onglet)`}
                       width={largeur}
                       height={hauteur}
-                      style={{ "--h": `${affichage}px` } as React.CSSProperties}
+                      style={{ "--h": `${affichage / 16}rem` } as React.CSSProperties}
                       unoptimized
                     />
                   </a>

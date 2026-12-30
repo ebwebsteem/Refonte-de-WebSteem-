@@ -1,5 +1,6 @@
 import type { Avis } from "@/content/avis";
 import type { LienTexte } from "@/content/types";
+import { tailles } from "@/lib/tailles";
 import { Decor } from "../fetes/Decor";
 import { Lien } from "../ui/Lien";
 import { Photo } from "../ui/Photo";
@@ -26,7 +27,7 @@ export function Paroles({ titre, photo, avis: [premier, ...suivants], lien }: Pr
       </TeteSection>
       <div className={styles.colonnes}>
         <div className={styles.premier}>
-          <Photo className={styles.photo} {...photo} ratio={1.32} sizes="(max-width: 900px) 90vw, 490px" />
+          <Photo className={styles.photo} {...photo} ratio={1.32} sizes={tailles(490, "(max-width: 900px) 90vw")} />
           <Temoignage avis={premier} />
         </div>
         <div className={styles.suivants}>

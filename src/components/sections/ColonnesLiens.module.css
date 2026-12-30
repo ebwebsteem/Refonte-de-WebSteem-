@@ -1,12 +1,12 @@
 .colonnes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px 24px;
+  gap: 2.5rem 1.5rem;
 }
 
 .colonnes h2 {
-  font-size: 26px;
-  margin-bottom: 12px;
+  font-size: 1.625rem;
+  margin-bottom: 0.75rem;
 }
 
 @media (max-width: 800px) {

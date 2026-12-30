@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { LogoClient } from "@/content/clients";
+import { tailles } from "@/lib/tailles";
 import { Section } from "../ui/Section";
 import styles from "./MurLogos.module.css";
 
@@ -10,7 +11,7 @@ export function MurLogos({ logos }: { logos: LogoClient[] }) {
       <div className={styles.logos}>
         {logos.map(({ id, nom, image }) => (
           <div key={id} className={styles.logo}>
-            <Image src={image} alt={nom} fill sizes="200px" />
+            <Image src={image} alt={nom} fill sizes={tailles(200)} />
           </div>
         ))}
       </div>

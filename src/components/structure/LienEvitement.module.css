@@ -5,9 +5,9 @@
   z-index: 99;
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  padding: 12px;
-  border-radius: 6px;
+  min-height: 3.25rem;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
   background: var(--blanc);
   color: var(--encre);
   font-weight: 600;
@@ -15,6 +15,6 @@
 }
 
 .saut:focus {
-  left: 12px;
-  top: 12px;
+  left: 0.75rem;
+  top: 0.75rem;
 }

@@ -2,6 +2,7 @@
 
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
 import Image from "next/image";
+import { tailles } from "@/lib/tailles";
 
 /**
  * Texte d'un article saisi dans Strapi. Composant client, car BlocksRenderer
@@ -28,7 +29,7 @@ export function BlocsStrapi({ blocs }: { blocs: BlocksContent }) {
               alt={image.alternativeText ?? ""}
               width={image.width}
               height={image.height}
-              sizes="(max-width: 1100px) 65vw, 760px"
+              sizes={tailles(760, "(max-width: 1100px) 65vw")}
             />
             {image.caption && <figcaption>{image.caption}</figcaption>}
           </figure>

@@ -3,7 +3,7 @@ import { AileChauve, Araignee, Chauve, Citrouille, ToileAraignee } from "./dessi
 import { Element, Objet, Pose, variables } from "./elements";
 import styles from "./fetes.module.css";
 
-/** Chauves-souris du ciel : place en %, largeur en pixels. */
+/** Chauves-souris du ciel : place en %, largeur en pixels sur un écran de 1440. */
 const VOL = [
   [52, 16, 64],
   [60, 10, 40],
@@ -23,7 +23,7 @@ export default function Halloween({ place }: PropsDecor) {
             <Element
               key={i}
               className={styles.chauve}
-              style={{ left: `${x}%`, top: `${y}%`, width: largeur, ...variables({ i }) }}
+              style={{ left: `${x}%`, top: `${y}%`, width: `${largeur / 16}rem`, ...variables({ i }) }}
             >
               <Chauve />
             </Element>
@@ -53,10 +53,10 @@ export default function Halloween({ place }: PropsDecor) {
           <Element className={styles.coin}>
             <ToileAraignee />
           </Element>
-          <Element className={styles.chauve} style={{ right: "30%", top: "14%", width: 120, ...variables({ i: 1 }) }}>
+          <Element className={styles.chauve} style={{ right: "30%", top: "14%", width: "7.5rem", ...variables({ i: 1 }) }}>
             <Chauve />
           </Element>
-          <Element className={styles.chauve} style={{ right: "24%", top: "30%", width: 60, ...variables({ i: 3 }) }}>
+          <Element className={styles.chauve} style={{ right: "24%", top: "30%", width: "3.75rem", ...variables({ i: 3 }) }}>
             <Chauve />
           </Element>
         </Element>
@@ -64,7 +64,7 @@ export default function Halloween({ place }: PropsDecor) {
     case "titre":
       return (
         <Element className={styles.titre}>
-          <Pose haut="58px">
+          <Pose haut="3.625rem">
             <Citrouille />
           </Pose>
         </Element>

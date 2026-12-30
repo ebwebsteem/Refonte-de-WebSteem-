@@ -1,5 +1,6 @@
 import type { Projet } from "@/content/projets";
 import type { LienTexte } from "@/content/types";
+import { tailles } from "@/lib/tailles";
 import { Decor } from "../fetes/Decor";
 import { BoutonLien } from "../ui/Bouton";
 import { CarteProjet } from "../ui/CarteProjet";
@@ -25,7 +26,7 @@ export function ChoixProjets({ titre, choix, action }: Props) {
             key={projet.id}
             projet={projet}
             ratio={ratio}
-            sizes={rang < 2 ? "(max-width: 800px) 90vw, 630px" : "(max-width: 800px) 45vw, 310px"}
+            sizes={rang < 2 ? tailles(630, "(max-width: 800px) 90vw") : tailles(310, "(max-width: 800px) 45vw")}
           />
         ))}
         <Decor place="oeuf" rang={1} />

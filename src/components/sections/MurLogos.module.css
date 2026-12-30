@@ -1,13 +1,13 @@
 .logos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 42%), 1fr));
-  gap: 64px 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.375rem, 42%), 1fr));
+  gap: 4rem 3rem;
   align-items: center;
 }
 
 .logo {
   position: relative;
-  height: 72px;
+  height: 4.5rem;
 }
 
 .logo img {

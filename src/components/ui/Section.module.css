@@ -8,6 +8,11 @@
 
 /* :where() ne pèse rien : un bloc peut toujours choisir sa propre largeur */
 :where(.section) > * {
-  max-width: 1280px;
+  max-width: var(--large);
   margin-inline: auto;
+}
+
+/* Un titre ou un texte posé directement dans la section part du même bord que le reste */
+.section > :is(h2, h3, p, ul, ol, dl) {
+  margin-inline: max(0px, calc((100% - var(--large)) / 2));
 }

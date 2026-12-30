@@ -1,7 +1,7 @@
 .colonnes {
   display: grid;
   grid-template-columns: 5fr 8fr;
-  gap: 48px clamp(32px, 6vw, 96px);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
 

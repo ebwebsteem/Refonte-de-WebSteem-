@@ -6,17 +6,17 @@
 .tableau td,
 .tableau th {
   text-align: left;
-  padding: 14px 12px 14px 0;
+  padding: 0.875rem 0.75rem 0.875rem 0;
   border-top: 1px solid var(--filet);
   font-weight: 400;
 }
 
 .tableau th {
   color: var(--gris);
-  font-size: 15px;
+  font-size: 0.9375rem;
   border: 0;
 }
 
 .ajout {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }

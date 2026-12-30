@@ -230,8 +230,8 @@ export const Lapin = () => (
 export function Fanions() {
   const hauteur = (t: number) => 6 + 34 * 4 * t * (1 - t);
   return (
-    <svg viewBox="0 0 2400 90" preserveAspectRatio="xMinYMin meet">
-      {[0, 480, 960, 1440, 1920].map((x0) => (
+    <svg viewBox="0 0 3840 90" preserveAspectRatio="xMinYMin meet">
+      {Array.from({ length: 8 }, (_, i) => i * 480).map((x0) => (
         <g key={x0}>
           <path d={`M${x0} 6Q${x0 + 240} 74 ${x0 + 480} 6`} fill="none" stroke="#141c3f" strokeWidth="2" />
           {Array.from({ length: 9 }, (_, i) => {

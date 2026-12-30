@@ -59,10 +59,10 @@ export default function Paques(props: PropsDecor) {
     case "fin":
       return (
         <Element className={styles.fin}>
-          <Pose haut="min(26vh, 230px)" style={{ right: "8%", rotate: "9deg" }}>
+          <Pose haut="min(26vh, 14.375rem)" style={{ right: "8%", rotate: "9deg" }}>
             <OeufPeint fond="#ff8442" couleur="#fffff8" motif="vagues" />
           </Pose>
-          <Pose haut="min(17vh, 150px)" style={{ right: "22%", rotate: "-12deg" }}>
+          <Pose haut="min(17vh, 9.375rem)" style={{ right: "22%", rotate: "-12deg" }}>
             <OeufPeint fond="#9bd0f8" couleur="#25358a" motif="semis" />
           </Pose>
         </Element>
@@ -70,10 +70,10 @@ export default function Paques(props: PropsDecor) {
     case "titre":
       return (
         <Element className={styles.titre}>
-          <Pose haut="52px" style={{ rotate: "8deg" }}>
+          <Pose haut="3.25rem" style={{ rotate: "8deg" }}>
             <OeufPeint fond="#ff8442" couleur="#fffff8" motif="bandes" />
           </Pose>
-          <Pose haut="40px" style={{ marginRight: 56, rotate: "-10deg" }}>
+          <Pose haut="2.5rem" style={{ marginRight: "3.5rem", rotate: "-10deg" }}>
             <OeufPeint fond="#9bd0f8" couleur="#25358a" motif="fleche" />
           </Pose>
         </Element>

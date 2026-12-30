@@ -1,11 +1,11 @@
 .haut {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   /* 44 px de haut pour le doigt, sans déplacer la ligne */
-  min-height: 44px;
+  min-height: 2.75rem;
   margin-block: -3px;
-  padding: 8px 0;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
   color: var(--blanc);
@@ -19,8 +19,8 @@
 
 /* La flèche du logo, pointe en haut */
 .haut svg {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
   fill: currentColor;
   transform: rotate(-45deg);
 }

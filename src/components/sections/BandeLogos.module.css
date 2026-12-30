@@ -6,16 +6,16 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 28px;
+  gap: 1.75rem;
   align-items: center;
-  max-width: 1280px;
+  max-width: var(--large);
   margin-inline: auto;
-  padding-block: 36px;
+  padding-block: 2.25rem;
 }
 
 .logo {
   position: relative;
-  height: 72px;
+  height: 4.5rem;
 }
 
 .logo img {

@@ -1,7 +1,7 @@
 .role {
   color: var(--bleu);
   font-weight: 500;
-  margin: 10px 0 26px;
+  margin: 0.625rem 0 1.625rem;
 }
 
 .role + .texte {
@@ -9,11 +9,12 @@
 }
 
 .note {
-  margin: 20px 0;
+  max-width: var(--ligne);
+  margin: 1.25rem 0;
 }
 
 .suite {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 32px;
+  gap: 0.25rem 2rem;
 }

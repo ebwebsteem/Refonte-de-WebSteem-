@@ -1,5 +1,6 @@
 import type { Membre } from "@/content/equipe";
 import type { LienTexte } from "@/content/types";
+import { tailles } from "@/lib/tailles";
 import { Colonnes } from "../ui/Colonnes";
 import { Lien } from "../ui/Lien";
 import lienCommun from "../ui/Lien.module.css";
@@ -23,7 +24,7 @@ export function Portrait({ personne, texte, note, film, lien }: Props) {
   return (
     <Section ton="brume">
       <Colonnes>
-        <Photo src={personne.photo} alt={personne.nom} ratio={1} sizes="(max-width: 900px) 90vw, 460px" />
+        <Photo src={personne.photo} alt={personne.nom} ratio={1} sizes={tailles(460, "(max-width: 900px) 90vw")} />
         <div>
           <h2>{personne.nom}</h2>
           <p className={styles.role}>{personne.role}</p>

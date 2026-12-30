@@ -1,17 +1,17 @@
 .cote {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 48px clamp(32px, 5vw, 80px);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
   align-items: start;
 }
 
 .aparte h2 {
-  font-size: 27px;
+  font-size: 1.6875rem;
   line-height: 1.18;
 }
 
 .aparte p {
-  margin-top: 14px;
+  margin-top: 0.875rem;
 }
 
 @media (max-width: 900px) {

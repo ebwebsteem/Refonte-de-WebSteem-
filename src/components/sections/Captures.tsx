@@ -13,7 +13,7 @@ export function Captures({ captures }: { captures: { src: string; alt: string }[
             src={src}
             alt={alt}
             ratio={1.85}
-            sizes={rang === 0 ? "(max-width: 1440px) 90vw, 1280px" : "(max-width: 1440px) 45vw, 630px"}
+            sizes={rang === 0 ? "90vw" : "45vw"}
           />
         ))}
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { mouvementReduit } from "../animations/defilement";
+import { echelle, mouvementReduit } from "../animations/defilement";
 import { TRACE_FLECHE } from "../ui/Fleche";
 import styles from "./fetes.module.css";
 
@@ -204,11 +204,14 @@ export function ToileFete({ genre, devant = false }: Props) {
 
     function taille() {
       const cadre = hote.getBoundingClientRect();
-      D = Math.min(2, devicePixelRatio || 1);
-      L = cadre.width;
-      H = cadre.height;
-      canevas.width = L * D;
-      canevas.height = H * D;
+      const net = Math.min(2, devicePixelRatio || 1);
+      // Le dessin garde ses dimensions d'un écran de 1440 ; sur un grand écran, tout est agrandi ensemble
+      const e = echelle();
+      D = net * e;
+      L = cadre.width / e;
+      H = cadre.height / e;
+      canevas.width = cadre.width * net;
+      canevas.height = cadre.height * net;
       if (genre === "neige") spectacle = neige(x, L, H);
       else if (genre === "confetti") spectacle = confetti(x, L, H, fleche);
       else spectacle = feu(x, L, H, fleche, devant);

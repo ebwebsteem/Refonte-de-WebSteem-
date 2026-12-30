@@ -1,11 +1,12 @@
 import type { Membre } from "@/content/equipe";
+import { tailles } from "@/lib/tailles";
 import styles from "./ListeGens.module.css";
 import { Photo } from "./Photo";
 
 const TAILLES = {
-  quatre: "(max-width: 800px) 45vw, 300px",
-  trois: "(max-width: 800px) 45vw, 410px",
-  huit: "(max-width: 560px) 45vw, (max-width: 1080px) 22vw, 150px",
+  quatre: tailles(300, "(max-width: 800px) 45vw"),
+  trois: tailles(410, "(max-width: 800px) 45vw"),
+  huit: tailles(150, "(max-width: 560px) 45vw, (max-width: 1080px) 22vw"),
 };
 
 type Props = {

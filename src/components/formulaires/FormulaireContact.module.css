@@ -1,12 +1,12 @@
 .jauge {
   display: flex;
-  gap: 10px;
-  margin: 14px 0 32px;
+  gap: 0.625rem;
+  margin: 0.875rem 0 2rem;
 }
 
 .jauge i {
   flex: 1;
-  height: 5px;
+  height: 0.3125rem;
   border-radius: 2px;
   background: var(--filet);
   overflow: hidden;
@@ -29,16 +29,16 @@
 /* L'étape glisse de côté sans dépasser de la boîte ; la marge laisse voir le contour du focus */
 .rail {
   overflow: hidden;
-  margin: -4px;
-  padding: 4px;
+  margin: -0.25rem;
+  padding: 0.25rem;
 }
 
 .va {
-  --depart: 64px;
+  --depart: 4rem;
 }
 
 .vient {
-  --depart: -64px;
+  --depart: -4rem;
 }
 
 .va,

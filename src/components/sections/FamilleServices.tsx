@@ -1,3 +1,4 @@
+import { tailles } from "@/lib/tailles";
 import { Colonnes } from "../ui/Colonnes";
 import { GrandeListe } from "../ui/GrandeListe";
 import { Photo } from "../ui/Photo";
@@ -16,7 +17,7 @@ type Props = {
 
 /** Une famille de services : sa photo, une phrase et la liste des services. */
 export function FamilleServices({ titre, texte, services, image, photoAGauche }: Props) {
-  const photo = <Photo src={image} alt="" ratio={1.35} sizes="(max-width: 900px) 90vw, 600px" />;
+  const photo = <Photo src={image} alt="" ratio={1.35} sizes={tailles(600, "(max-width: 900px) 90vw")} />;
   return (
     <Section ton={photoAGauche ? "brume" : undefined}>
       <Colonnes parts="moitie">

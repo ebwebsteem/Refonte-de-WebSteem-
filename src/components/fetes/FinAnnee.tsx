@@ -41,7 +41,7 @@ export default function FinAnnee({ place }: PropsDecor) {
     case "titre":
       return (
         <Element className={styles.titre}>
-          <Pose haut="34px" className={styles.chiffres}>
+          <Pose haut="2.125rem" className={styles.chiffres}>
             <span className={styles.annee}>{annee}</span>
           </Pose>
         </Element>

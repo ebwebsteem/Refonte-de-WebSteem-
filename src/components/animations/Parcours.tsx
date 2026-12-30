@@ -13,7 +13,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Decor } from "../fetes/Decor";
 import { TRACE_FLECHE } from "../ui/Fleche";
-import { mouvementReduit, position, suisDefilement, suisTaille } from "./defilement";
+import { echelle, mouvementReduit, position, suisDefilement, suisTaille } from "./defilement";
 import { angle, doux, mix, serre } from "./geometrie";
 import styles from "./Parcours.module.css";
 
@@ -53,6 +53,7 @@ export function Parcours({ children }: { children: React.ReactNode }) {
     if (!zone || !ouverture || !final || !logo || !liens.length) return;
 
     let arrets: Arret[] = [];
+    let agrandi = 1;
     /** Position de défilement où la liste commence, puis longueur de son parcours */
     let services = { haut: 0, long: 1 };
     let fin = { de: 0, a: 1 };
@@ -71,6 +72,7 @@ export function Parcours({ children }: { children: React.ReactNode }) {
     function prepare() {
       arrets = [];
       if (calme.matches) return;
+      agrandi = echelle();
       const H = innerHeight;
       const y0 = scrollY;
       const haut = (e: Element) => e.getBoundingClientRect().top + y0;
@@ -158,7 +160,7 @@ export function Parcours({ children }: { children: React.ReactNode }) {
 
       // Long trajet : elle passe par la marge pour ne jamais gêner la lecture
       if (a - de > H * 0.8) {
-        const g = serre(W * 0.056, 20, 80);
+        const g = serre(W * 0.056, 20, 80 * agrandi);
         const M: Lieu = { x: W - g / 2, y: H * 0.5, t: Math.max(16, g * 0.55), r: 135 };
         const z = 1 / Math.max(3, ((a - de) / H) * 1.6);
         if (t < z) return va(A, M, doux(t / z), doux(serre((t / z) * 2.6)));

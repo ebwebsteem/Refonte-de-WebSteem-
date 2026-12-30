@@ -10,22 +10,22 @@
   height: 100svh;
   display: grid;
   align-content: center;
-  padding: 92px var(--m) 28px;
+  padding: 5.75rem var(--m) 1.75rem;
 }
 
 .large {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--large);
   margin-inline: auto;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 28px clamp(32px, 6vw, 104px);
+  gap: 1.75rem clamp(2rem, 6vw, 6.5rem);
   align-items: center;
 }
 
 .large h2 {
   grid-column: 1/-1;
-  font-size: clamp(26px, 2.6vw, 38px);
+  font-size: clamp(1.625rem, 2.6vw, 2.375rem);
 }
 
 .large li {
@@ -35,38 +35,38 @@
 }
 
 .nom {
-  font-size: clamp(25px, min(3.5vw, 6.6svh), 50px);
+  font-size: clamp(1.5625rem, min(3.5vw, 6.6svh), 3.125rem);
 }
 
 .fiche {
   background: var(--peche);
-  border-radius: 8px;
-  padding: clamp(24px, 3vw, 44px);
-  min-height: min(70svh, 610px);
+  border-radius: 0.5rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  min-height: min(70svh, 38.125rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .fiche h3 {
-  font-size: clamp(23px, 2.1vw, 30px);
+  font-size: clamp(1.4375rem, 2.1vw, 1.875rem);
   letter-spacing: -0.025em;
 }
 
 .fiche p {
   color: var(--gris);
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
 }
 
 .fiche dl {
   margin: auto 0 0;
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .fiche dd {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 500;
 }
 
