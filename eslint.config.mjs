@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Maquette de référence, hors du site :
     "maquette/**",
+    // Strapi a ses propres règles :
+    "back-end/**",
   ]),
 ]);
 
