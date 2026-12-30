@@ -3,7 +3,7 @@ import styles from "./Colonnes.module.css";
 type Props = React.ComponentProps<"div"> & {
   /**
    * Partage de la largeur : 5/8 par défaut, « moitie », « sommaire » (1/2,4) et
-   * « faits » (1,7/1). Les deux derniers restent côte à côte sur mobile.
+   * « faits » (1,7/1). Une seule colonne jusqu'à 900 px.
    */
   parts?: "moitie" | "sommaire" | "faits";
   /** Aligne les deux blocs sur leur bas */

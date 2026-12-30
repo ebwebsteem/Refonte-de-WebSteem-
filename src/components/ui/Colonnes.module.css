@@ -9,21 +9,23 @@
   grid-template-columns: 1fr 1fr;
 }
 
+.sommaire {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+}
+
+.faits {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
 @media (max-width: 900px) {
   .colonnes,
-  .moitie {
-    grid-template-columns: 1fr;
+  .moitie,
+  .sommaire,
+  .faits {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .colonnes.enBas {
   align-items: end;
-}
-
-.colonnes.sommaire {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-}
-
-.colonnes.faits {
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 }
