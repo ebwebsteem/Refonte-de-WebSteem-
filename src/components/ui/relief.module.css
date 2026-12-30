@@ -1,6 +1,7 @@
 /*
  * Courbes de niveau : seulement sur les fonds bleus et les titres de page,
- * jamais derrière un long texte. Le motif sert de masque à un aplat de couleur.
+ * jamais derrière un long texte. Le motif sert de masque à un aplat de couleur. Il
+ * n'est jamais plus étroit que son bloc : répété, ses lignes seraient coupées net.
  * :where() ne pèse rien : la section qui l'utilise garde toujours le dernier mot.
  */
 :where(.relief) {
@@ -16,7 +17,7 @@
   pointer-events: none;
   background: var(--trait, #fff);
   opacity: var(--force, 0.13);
-  mask: url("/images/relief.svg") 50% 40% / var(--taille, 93.75rem) auto;
+  mask: url("/images/relief.svg") 50% 40% / var(--taille, max(93.75rem, 100%)) auto;
 }
 
 /* Sur un aplat bleu, le motif glisse un peu moins vite que la page */
