@@ -41,6 +41,11 @@ export function Calendrier({ creneaux, mois: nombreDeMois, invite, fin }: Props)
     setDemande(null);
   }
 
+  function changeDeMois(nouveau: number) {
+    setDecalage(nouveau);
+    setDemande(null);
+  }
+
   function confirme() {
     if (!jour || !heure) return;
     setDemande(`${enToutesLettres(jour)} à ${heure}`);
@@ -87,7 +92,7 @@ export function Calendrier({ creneaux, mois: nombreDeMois, invite, fin }: Props)
           decalage={decalage}
           dernier={nombreDeMois - 1}
           choisi={jour}
-          surMois={setDecalage}
+          surMois={changeDeMois}
           surJour={choisit}
         />
       </div>
