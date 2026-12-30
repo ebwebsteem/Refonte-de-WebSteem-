@@ -1,0 +1,21 @@
+.mur {
+  columns: 3;
+  column-gap: 24px;
+}
+
+.mur li {
+  break-inside: avoid;
+  padding-bottom: 44px;
+}
+
+@media (max-width: 900px) {
+  .mur {
+    columns: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .mur {
+    columns: 1;
+  }
+}
