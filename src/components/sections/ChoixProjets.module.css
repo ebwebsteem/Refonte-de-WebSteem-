@@ -1,4 +1,5 @@
 .choix {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px 24px;

@@ -1,5 +1,6 @@
 import type { Projet } from "@/content/projets";
 import type { LienTexte } from "@/content/types";
+import { Decor } from "../fetes/Decor";
 import { BoutonLien } from "../ui/Bouton";
 import { CarteProjet } from "../ui/CarteProjet";
 import { Section } from "../ui/Section";
@@ -27,6 +28,7 @@ export function ChoixProjets({ titre, choix, action }: Props) {
             sizes={rang < 2 ? "(max-width: 800px) 90vw, 630px" : "(max-width: 800px) 45vw, 310px"}
           />
         ))}
+        <Decor place="oeuf" rang={1} />
       </div>
       <p className={styles.suite}>
         <BoutonLien href={action.href}>{action.texte}</BoutonLien>

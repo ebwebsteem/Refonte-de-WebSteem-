@@ -11,6 +11,7 @@
  * - data-avant-final, data-final : la section qui s'efface, puis la dernière.
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { Decor } from "../fetes/Decor";
 import { TRACE_FLECHE } from "../ui/Fleche";
 import { mouvementReduit, position, suisDefilement, suisTaille } from "./defilement";
 import { angle, doux, mix, serre } from "./geometrie";
@@ -237,6 +238,7 @@ export function Parcours({ children }: { children: React.ReactNode }) {
     <Contexte value={{ actif, vise }}>
       <div ref={racine}>{children}</div>
       <svg ref={guide} className={styles.guide} viewBox="0 0 185 185" aria-hidden="true">
+        <Decor place="traine" />
         <path d={TRACE_FLECHE} />
       </svg>
     </Contexte>

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LienTexte } from "@/content/types";
 import { mouvementReduit, suisDefilement, suisTaille } from "../animations/defilement";
 import { doux, mix, serre } from "../animations/geometrie";
+import { Decor } from "../fetes/Decor";
 import { BoutonLien } from "../ui/Bouton";
 import { Lien } from "../ui/Lien";
 import relief from "../ui/relief.module.css";
@@ -175,6 +176,7 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
     <section ref={fenetre} className={styles.fenetre} data-ouverture="">
       <div ref={scene} className={styles.scene}>
         <i className={`${relief.relief} ${styles.relief}`} />
+        <Decor place="ciel" />
         <i ref={plan} className={styles.plan} />
         <i ref={ombre} className={styles.ombre} />
         <div ref={vue} className={styles.vue}>
@@ -206,8 +208,11 @@ export function Ouverture({ titre, intro, action, lien, photo, ecrans, recit }: 
           <div ref={place} className={styles.place} />
         </div>
         <i ref={coupe} className={styles.coupe}>
+          <Decor place="sol" />
+          <Decor place="devant" />
           <b />
         </i>
+        <Decor place="neige" />
       </div>
 
       <div className={styles.cadreRecit}>

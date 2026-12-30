@@ -4,6 +4,7 @@ import Link from "next/link";
 import { colonnesPied, liensLegaux } from "@/content/navigation";
 import { logosPartenaires } from "@/content/partenaires";
 import { site } from "@/content/site";
+import { Decor } from "../fetes/Decor";
 import { CadrePied } from "./CadrePied";
 import { Logo } from "./Logo";
 import styles from "./PiedDePage.module.css";
@@ -20,6 +21,7 @@ export async function PiedDePage() {
 
   return (
     <CadrePied className={styles.pied} classeAccueil={styles.court}>
+      <Decor place="pied" />
       <div className={styles.appel}>
         <p>
           Une question ?<br />

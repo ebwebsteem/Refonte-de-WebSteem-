@@ -1,5 +1,6 @@
 import type { LienTexte } from "@/content/types";
 import type { ResumeArticle } from "@/lib/articles";
+import { Decor } from "../fetes/Decor";
 import { Lien } from "../ui/Lien";
 import { LigneArticle } from "../ui/LigneArticle";
 import { Section } from "../ui/Section";
@@ -12,7 +13,9 @@ type Props = { titre: string; articles: ResumeArticle[]; lien: LienTexte };
 export function DerniersArticles({ titre, articles, lien }: Props) {
   return (
     <Section data-avant-final="">
-      <TeteSection titre={titre} angle={135} />
+      <TeteSection titre={titre} angle={135}>
+        <Decor place="oeuf" rang={4} />
+      </TeteSection>
       <div>
         {articles.map((article) => (
           <LigneArticle key={article.slug} article={article} />

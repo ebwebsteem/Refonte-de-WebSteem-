@@ -1,3 +1,4 @@
+import { Decor } from "@/components/fetes/Decor";
 import { EnTete } from "@/components/structure/EnTete";
 import { FocusTitre } from "@/components/structure/FocusTitre";
 import { LienEvitement } from "@/components/structure/LienEvitement";
@@ -15,6 +16,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       </main>
       <PiedDePage />
       <FocusTitre />
+      <Decor place="panier" />
     </>
   );
 }

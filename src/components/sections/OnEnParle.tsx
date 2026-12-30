@@ -1,4 +1,5 @@
 import type { LienTexte } from "@/content/types";
+import { Decor } from "../fetes/Decor";
 import { BoutonLien } from "../ui/Bouton";
 import relief from "../ui/relief.module.css";
 import texteCommun from "../ui/texte.module.css";
@@ -14,6 +15,7 @@ type Props = { titre: string; texte: string; action: LienTexte; telephone: LienT
 export function OnEnParle({ titre, texte, action, telephone }: Props) {
   return (
     <section className={`${styles.final} ${tons.surBleu} ${relief.relief}`} data-final="">
+      <Decor place="fin" />
       <div className={styles.contenu}>
         <div>
           <h2>{titre}</h2>

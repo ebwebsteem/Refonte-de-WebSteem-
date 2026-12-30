@@ -1,3 +1,4 @@
+import { Decor } from "../fetes/Decor";
 import texteCommun from "../ui/texte.module.css";
 import styles from "./TitrePage.module.css";
 
@@ -19,6 +20,7 @@ export function TitrePage({ titre, intro, surtitre, variante }: Props) {
         <h1>{titre}</h1>
         {intro && <p className={texteCommun.intro}>{intro}</p>}
       </div>
+      <Decor place="titre" />
     </section>
   );
 }
