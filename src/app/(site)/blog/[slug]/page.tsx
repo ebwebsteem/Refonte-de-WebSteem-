@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CorpsArticle } from "@/components/sections/CorpsArticle";
-import { PhotoLarge } from "@/components/sections/PhotoLarge";
+import { ImageArticle } from "@/components/sections/ImageArticle";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
 import { pageArticle } from "@/content/pages/blog";
@@ -57,7 +57,7 @@ export default async function PageArticle({ params }: Props) {
         titre={insecables(titre)}
         surtitre={[date, auteur && `par ${auteur}`].filter(Boolean).join(", ")}
       />
-      <PhotoLarge image={image} ratio={2.3} />
+      <ImageArticle image={image} />
       <CorpsArticle article={article} textes={pageArticle} />
     </Page>
   );

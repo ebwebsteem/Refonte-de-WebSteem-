@@ -1,15 +1,17 @@
 /** Articles du blog. */
 import "server-only";
-import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import { articlesLocaux, type ArticleLocal } from "@/content/articles";
 import { ancres } from "@/lib/ancres";
+import { miseEnForme, texteBrut } from "@/lib/blocs";
 import { dateEnFrancais } from "@/lib/dates";
+import { nouvelleAdresse, type Redirection } from "@/lib/redirections";
 import { visuelLocal } from "@/lib/visuels";
 import type { ArticleComplet, Categorie, ResumeArticle } from "@/types/contenus";
 import type { ArticleStrapi } from "@/types/strapi";
 import { SEO, seo, VISUEL, visuel } from "./champs";
 import { adresseMedia } from "./client";
 import { lisFiches, type Question } from "./lecture";
+import { lisRedirections } from "./redirections";
 
 /** Nombre d'articles par page de la liste. */
 const PAR_PAGE = 9;
@@ -87,7 +89,7 @@ export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
     populate: { image: VISUEL, categorie: { fields: ["nom", "slug"] }, auteur: { fields: ["nom"] }, seo: SEO },
   });
   // Strapi n'a pas de champ pour ce lien : il reste dans src/content/articles.ts
-  if (fiches) return fiches[0] ? { ...complet(fiches[0]), site: local?.site } : null;
+  if (fiches) return fiches[0] ? { ...complet(fiches[0], await lisRedirections()), site: local?.site } : null;
   if (!local) return null;
 
   const { chapo, parties, site } = local;
@@ -102,36 +104,26 @@ export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
   };
 }
 
-/** Texte brut d'un bloc et de ses enfants. */
-function texteBrut(noeud: { text?: string; children?: unknown[] }): string {
-  return noeud.text ?? (noeud.children ?? []).map((n) => texteBrut(n as typeof noeud)).join("");
-}
-
 /** Les 150 premiers caractères au plus, sans couper un mot. */
 function debut(texte: string): string {
   const propre = texte.replace(/\s+/g, " ").trim();
   return propre.length <= 150 ? propre : `${propre.slice(0, 150).replace(/\s\S*$/, "")}…`;
 }
 
-function complet(article: ArticleStrapi): ArticleComplet {
-  const blocs: BlocksContent = article.contenu ?? [];
-  const estPartie = (bloc: BlocksContent[number]) => bloc.type === "heading" && bloc.level <= 2;
-  const sommaire = ancres(blocs.filter(estPartie).map((bloc) => texteBrut(bloc).trim()));
-  let rang = 0;
+function complet(article: ArticleStrapi, redirections: Redirection[]): ArticleComplet {
+  const contenu = article.contenu ?? [];
+  const { blocs, sommaire } = miseEnForme(contenu, {
+    image: adresseMedia,
+    // Les articles repris de l'ancien site mènent à ses adresses : on évite le détour
+    lien: (url) => (url.startsWith("/") && nouvelleAdresse(url, redirections)) || url,
+  });
 
   return {
     ...depuisStrapi(article),
     auteur: article.auteur?.nom ?? null,
     sommaire,
-    texte: {
-      blocs: blocs.map((bloc) => {
-        // Le titre reçoit l'ancre du sommaire, l'image une adresse complète
-        if (estPartie(bloc)) return { ...bloc, id: sommaire[rang++].id };
-        if (bloc.type !== "image") return bloc;
-        return { ...bloc, image: { ...bloc.image, url: adresseMedia(bloc.image.url) } };
-      }),
-    },
-    resume: debut(blocs.filter((bloc) => bloc.type === "paragraph").map(texteBrut).join(" ")),
+    texte: { blocs },
+    resume: debut(contenu.filter((bloc) => bloc.type === "paragraph").map(texteBrut).join(" ")),
     seo: seo(article.seo),
   };
 }

@@ -9,6 +9,8 @@
 
 .texte {
   max-width: 47.5rem;
+  /* Une longue adresse écrite en toutes lettres passe à la ligne */
+  overflow-wrap: anywhere;
 }
 
 .texte h2 {
@@ -41,6 +43,23 @@
 /* Ce que Strapi permet d'ajouter dans un article */
 .texte h3 {
   margin: 2.25rem 0 0.75rem;
+}
+
+.texte h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Un titre mis en gras dans Strapi garde l'épaisseur des autres */
+.texte :is(h2, h3, h4) strong {
+  font-weight: inherit;
+}
+
+.texte li + li {
+  margin-top: 0.5rem;
 }
 
 .texte :where(ul, ol) {

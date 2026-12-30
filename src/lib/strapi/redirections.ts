@@ -7,7 +7,7 @@ import type { RedirectionStrapi } from "@/types/strapi";
 import { interroge } from "./client";
 import { lisFiches, secoursPermis } from "./lecture";
 
-async function lisRedirections(): Promise<Redirection[]> {
+export async function lisRedirections(): Promise<Redirection[]> {
   const fiches = await lisFiches<RedirectionStrapi>("redirections");
   return fiches ? fiches.map(enPaire) : Object.entries(locales);
 }

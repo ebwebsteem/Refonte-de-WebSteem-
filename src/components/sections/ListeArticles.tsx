@@ -28,7 +28,7 @@ export function ListeArticles({ articles, categories, suite }: Props) {
       )}
       <div>
         {articles.map((article) => (
-          <LigneArticle key={article.slug} article={article} titre="h2" />
+          <LigneArticle key={article.slug} article={article} titre="h2" imageLarge />
         ))}
       </div>
       {suite && (

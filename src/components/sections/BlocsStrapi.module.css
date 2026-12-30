@@ -1,0 +1,17 @@
+.code {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--brume);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Une bande très large garde sa taille et défile, comme le code */
+.bande {
+  overflow-x: auto;
+}
+
+.bande img {
+  width: auto;
+  max-width: none;
+}
