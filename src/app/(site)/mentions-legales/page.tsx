@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TexteLegal } from "@/components/sections/TexteLegal";
-import { mentionsLegales } from "@/content/pages/legales";
+import { mentionsLegales } from "@/content/legales/mentions-legales";
 
 const { nom, adresse } = mentionsLegales;
 

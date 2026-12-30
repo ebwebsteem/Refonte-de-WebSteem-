@@ -1,0 +1,24 @@
+/* « ul » en plus : passe devant les listes d'article de TexteLong */
+ul.liste {
+  max-width: 34em;
+  margin-bottom: 1.2em;
+  padding-left: 1.1em;
+}
+
+.liste li {
+  margin-bottom: 0.5em;
+}
+
+.liste li::marker {
+  color: var(--gris);
+}
+
+.lien {
+  overflow-wrap: anywhere;
+}
+
+.manque {
+  padding: 1px 6px;
+  background: #ffd2b5;
+  color: var(--encre);
+}

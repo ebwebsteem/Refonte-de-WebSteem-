@@ -39,7 +39,7 @@
   margin: 36px 0 12px;
 }
 
-.texte :is(ul, ol) {
+.texte :where(ul, ol) {
   margin-bottom: 18px;
   padding-left: 1.3em;
   font-size: 19px;

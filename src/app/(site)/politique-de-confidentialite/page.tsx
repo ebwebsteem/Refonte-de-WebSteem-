@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TexteLegal } from "@/components/sections/TexteLegal";
-import { confidentialite } from "@/content/pages/legales";
+import { confidentialite } from "@/content/legales/politique-de-confidentialite";
 
 const { nom, adresse } = confidentialite;
 
