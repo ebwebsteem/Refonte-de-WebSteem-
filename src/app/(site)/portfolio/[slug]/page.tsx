@@ -7,6 +7,7 @@ import { PresentationProjet } from "@/components/sections/PresentationProjet";
 import { ProjetSuivant } from "@/components/sections/ProjetSuivant";
 import { SuiviProjet } from "@/components/sections/SuiviProjet";
 import { Page } from "@/components/structure/Page";
+import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { pageProjet } from "@/content/pages/projet";
 import { projets } from "@/content/projets";
 
@@ -19,16 +20,18 @@ export const generateStaticParams = () => projets.map(({ id }) => ({ slug: id })
 
 async function trouve(params: Props["params"]) {
   const { slug } = await params;
-  return projets.find((p) => p.id === slug) ?? notFound();
+  return projets.find((p) => p.id === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id, nom, fait } = await trouve(params);
+  const projet = await trouve(params);
+  if (!projet) return metadonneesIntrouvable;
+  const { id, nom, fait } = projet;
   return { title: nom, description: `${nom} : ${fait}.`, alternates: { canonical: `/portfolio/${id}` } };
 }
 
 export default async function PageProjet({ params }: Props) {
-  const projet = await trouve(params);
+  const projet = (await trouve(params)) ?? notFound();
   const { presentation, captures, suivi, avis, suivant } = pageProjet(projet);
 
   return (

@@ -7,6 +7,7 @@ import { PhotoLarge } from "@/components/sections/PhotoLarge";
 import { ProjetsLies } from "@/components/sections/ProjetsLies";
 import { TitrePage } from "@/components/sections/TitrePage";
 import { Page } from "@/components/structure/Page";
+import { metadonneesIntrouvable } from "@/content/pages/introuvable";
 import { pageService } from "@/content/pages/service";
 import { services } from "@/content/services";
 
@@ -19,16 +20,18 @@ export const generateStaticParams = () => services.map(({ id }) => ({ slug: id }
 
 async function trouve(params: Props["params"]) {
   const { slug } = await params;
-  return services.find((s) => s.id === slug) ?? notFound();
+  return services.find((s) => s.id === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id, nom, intro } = await trouve(params);
+  const service = await trouve(params);
+  if (!service) return metadonneesIntrouvable;
+  const { id, nom, intro } = service;
   return { title: nom, description: intro, alternates: { canonical: `/services/${id}` } };
 }
 
 export default async function PageService({ params }: Props) {
-  const service = await trouve(params);
+  const service = (await trouve(params)) ?? notFound();
   const { points, equipe, projets, fin } = pageService(service);
   const avecProjets = projets.projets.length > 0;
 
