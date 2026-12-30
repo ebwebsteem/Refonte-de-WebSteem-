@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Avis } from "@/content/avis";
+import { tailles } from "@/lib/tailles";
 import { insecables } from "@/lib/typographie";
 import styles from "./Temoignage.module.css";
 
@@ -18,7 +19,7 @@ export function Temoignage({ avis, sansLien, className }: Props) {
       <blockquote>{`«\u00a0${insecables(avis.texte)}\u00a0»`}</blockquote>
       <figcaption>
         <span className={styles.logo}>
-          <Image src={avis.logo} alt="" width={92} height={64} />
+          <Image src={avis.logo} alt="" width={92} height={64} sizes={tailles(92)} />
         </span>
         <span>
           <b>{avis.nom}</b>
