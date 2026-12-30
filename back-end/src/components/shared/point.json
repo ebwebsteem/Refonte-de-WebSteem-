@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_points",
+  "info": {
+    "displayName": "Point"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "texte": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

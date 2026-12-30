@@ -23,6 +23,17 @@ export interface SharedLien extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPoint extends Struct.ComponentSchema {
+  collectionName: 'components_shared_points';
+  info: {
+    displayName: 'Point';
+  };
+  attributes: {
+    texte: Schema.Attribute.Text;
+    titre: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seos';
   info: {
@@ -49,6 +60,7 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'projet.fait': ProjetFait;
       'shared.lien': SharedLien;
+      'shared.point': SharedPoint;
       'shared.seo': SharedSeo;
     }
   }

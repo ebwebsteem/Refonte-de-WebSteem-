@@ -576,6 +576,40 @@ export interface ApiLogoClientLogoClient extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiOffreOffre extends Struct.CollectionTypeSchema {
+  collectionName: 'offres';
+  info: {
+    displayName: 'Offre';
+    pluralName: 'offres';
+    singularName: 'offre';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    annonceLien: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    intro: Schema.Attribute.Text;
+    lien: Schema.Attribute.Component<'shared.lien', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::offre.offre'> &
+      Schema.Attribute.Private;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
+    ordre: Schema.Attribute.Integer;
+    points: Schema.Attribute.Component<'shared.point', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    site: Schema.Attribute.Component<'shared.lien', false>;
+    slug: Schema.Attribute.UID<'nom'> & Schema.Attribute.Required;
+    titre: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
   collectionName: 'prestations';
   info: {
@@ -1241,6 +1275,7 @@ declare module '@strapi/strapi' {
       'api::avis-client.avis-client': ApiAvisClientAvisClient;
       'api::category.category': ApiCategoryCategory;
       'api::logo-client.logo-client': ApiLogoClientLogoClient;
+      'api::offre.offre': ApiOffreOffre;
       'api::prestation.prestation': ApiPrestationPrestation;
       'api::projet.projet': ApiProjetProjet;
       'api::service.service': ApiServiceService;
