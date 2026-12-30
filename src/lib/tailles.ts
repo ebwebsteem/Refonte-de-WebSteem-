@@ -4,6 +4,7 @@
  * @param petits Largeurs sur les écrans plus petits, par exemple « (max-width: 800px) 45vw ».
  */
 export function tailles(largeur: number, petits?: string): string {
-  const grands = `(max-width: 1440px) ${largeur}px, ${Math.ceil(largeur / 14.4)}vw`;
+  // Avec calc(), Next ne tient pas compte de cette valeur pour choisir les plus petits fichiers proposés aux téléphones
+  const grands = `(max-width: 1440px) ${largeur}px, calc(${Math.ceil(largeur / 14.4)}vw)`;
   return petits ? `${petits}, ${grands}` : grands;
 }

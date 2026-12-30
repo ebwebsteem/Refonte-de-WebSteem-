@@ -120,6 +120,22 @@
   }
 }
 
+/* Petit téléphone : tout le menu tient à l'écran, jusqu'au bouton */
+@media (max-width: 389px) and (max-height: 720px) {
+  .nav {
+    padding-block: 4px 16px;
+  }
+
+  .entree {
+    font-size: 24px;
+    padding: 8px 0;
+  }
+
+  .nav .action {
+    margin-top: 16px;
+  }
+}
+
 /* Téléphone couché : le menu ouvert tient sur deux colonnes, sans défiler */
 @media (max-width: 1160px) and (max-height: 500px) {
   .nav {
