@@ -1,0 +1,11 @@
+.filet {
+  border-top: 1px solid var(--filet);
+}
+
+.suite > p {
+  margin-top: 1.25rem;
+}
+
+.gestes {
+  margin-top: 1.75rem;
+}

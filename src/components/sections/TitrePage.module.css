@@ -1,0 +1,54 @@
+.haut {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--m) clamp(3rem, 5.4vw, 5rem);
+}
+
+/* Courbes de niveau orange, seulement à droite : elles s'effacent avant le titre */
+.haut::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 48%;
+  z-index: -1;
+  pointer-events: none;
+  background: #e8590f;
+  opacity: 0.22;
+  mask:
+    url("/images/relief.svg") 100% 30% / 93.75rem auto,
+    linear-gradient(90deg, transparent, #000 45%);
+  mask-composite: intersect;
+}
+
+.contenu {
+  max-width: var(--large);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .contenu {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contenu.large,
+.contenu.article {
+  display: block;
+}
+
+.large h1 {
+  max-width: none;
+}
+
+.article p {
+  margin-bottom: 1.125rem;
+}
+
+.article h1 {
+  font-size: clamp(34 * var(--t), 4.6vw, 4.125rem);
+  max-width: 17em;
+}

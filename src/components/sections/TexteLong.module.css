@@ -1,0 +1,79 @@
+.sommaire {
+  position: sticky;
+  top: 6.875rem;
+}
+
+.sommaire > b + ul {
+  margin-top: 0.5rem;
+}
+
+.texte {
+  max-width: 47.5rem;
+}
+
+.texte h2 {
+  font-size: calc(34 * var(--t));
+  margin: 3.25rem 0 1rem;
+}
+
+.texte :where(p, ul, ol) {
+  max-width: var(--ligne);
+}
+
+.texte > h2:first-child {
+  margin-top: 0;
+}
+
+.texte p {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  margin-bottom: 1.125rem;
+}
+
+/* Premier paragraphe d'un article : le chapeau, en plus grand */
+.texte > p:first-child {
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Ce que Strapi permet d'ajouter dans un article */
+.texte h3 {
+  margin: 2.25rem 0 0.75rem;
+}
+
+.texte :where(ul, ol) {
+  margin-bottom: 1.125rem;
+  padding-left: 1.3em;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+.texte ul {
+  list-style: disc;
+}
+
+.texte ol {
+  list-style: decimal;
+}
+
+.texte :is(blockquote, figure, pre) {
+  margin: 1.75rem 0;
+}
+
+.texte pre {
+  overflow-x: auto;
+}
+
+.texte figure img {
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* Sur un téléphone couché, un long sommaire fixe serait coupé */
+@media (max-width: 900px), (max-height: 500px) {
+  .sommaire {
+    position: static;
+  }
+}

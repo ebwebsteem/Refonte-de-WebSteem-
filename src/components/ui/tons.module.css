@@ -1,0 +1,22 @@
+/* Fonds de section. Chaque ton règle aussi les couleurs qui en dépendent (voir globals.css). */
+.brume {
+  background: var(--brume);
+  --fond-photo: #dfe3ee;
+}
+
+.peche {
+  background: var(--peche);
+}
+
+.bleu {
+  background: var(--bleu);
+}
+
+/* Texte clair posé sur du bleu, avec ou sans l'aplat lui-même */
+.bleu,
+.surBleu {
+  color: var(--blanc);
+  --texte-second: var(--blanc);
+  --couleur-lien: var(--blanc);
+  --contour: var(--blanc);
+}

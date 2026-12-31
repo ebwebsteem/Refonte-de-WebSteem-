@@ -1,0 +1,100 @@
+.film {
+  width: min(70rem, calc(100vw - 2rem), calc((100svh - 8.75rem) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  overflow: visible;
+  visibility: visible;
+}
+
+/* Téléphone couché : la vidéo prend toute la hauteur, le bouton pour fermer reste visible */
+@media (max-height: 500px) {
+  .film {
+    width: min(calc(100vw - 32px), calc((100svh - 64px) * 16 / 9));
+  }
+}
+
+.film::backdrop {
+  background: rgb(20 28 63 / 0.9);
+}
+
+.film :focus-visible {
+  outline-color: var(--blanc);
+  outline-offset: -3px;
+}
+
+.fermer {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0 0 auto;
+  padding: 1px 0.375rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 2.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ecran {
+  aspect-ratio: 16/9;
+  background: var(--bleu);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ecran > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ecran > .attente {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 6%, 4.5rem);
+}
+
+.attente img {
+  width: min(26vw, 17.5rem);
+  border-radius: 0.5rem;
+}
+
+.attente p {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+}
+
+.attente b {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(1.1875rem, 3vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5em;
+}
+
+/* L'écran s'ouvre en biais, dans l'angle de la flèche du logo */
+@media (prefers-reduced-motion: no-preference) {
+  .film[open] {
+    animation: film 420ms cubic-bezier(0.3, 0.7, 0.1, 1);
+  }
+
+  @keyframes film {
+    from {
+      clip-path: polygon(-60% -20%, -1% -20%, -46% 120%, -60% 120%);
+    }
+
+    to {
+      clip-path: polygon(-60% -20%, 155% -20%, 110% 120%, -60% 120%);
+    }
+  }
+}

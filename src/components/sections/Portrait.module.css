@@ -1,0 +1,20 @@
+.role {
+  color: var(--bleu);
+  font-weight: 500;
+  margin: 0.625rem 0 1.625rem;
+}
+
+.role + .texte {
+  color: var(--encre);
+}
+
+.note {
+  max-width: var(--ligne);
+  margin: 1.25rem 0;
+}
+
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}

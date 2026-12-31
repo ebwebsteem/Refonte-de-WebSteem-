@@ -1,0 +1,17 @@
+.tete {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+/* Place réservée à la flèche guide, qui vient s'y poser au défilement */
+.halte {
+  display: block;
+  aspect-ratio: 1;
+  width: clamp(3.5rem, 8vw, 7.25rem);
+  visibility: hidden;
+}

@@ -1,0 +1,177 @@
+.tete {
+  --logo: #2e5366;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--blanc);
+  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* L'en-tête se range quand on descend et revient quand on remonte */
+.cache {
+  transform: translateY(-100%);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--tete);
+  padding-inline: var(--m);
+  max-width: calc(var(--large) + 2 * var(--m));
+  margin: auto;
+}
+
+.logo {
+  display: block;
+  width: 10rem;
+  flex: none;
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.menu {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.875rem, 1.9vw, 1.75rem);
+}
+
+.entree {
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.75rem 0;
+  box-shadow: inset 0 0 0 transparent;
+  transition: color var(--vif);
+}
+
+.entree:hover {
+  color: var(--bleu);
+}
+
+.entree[aria-current] {
+  color: var(--bleu);
+  font-weight: 600;
+}
+
+.nav .action {
+  white-space: nowrap;
+  min-height: 2.875rem;
+  font-size: 1rem;
+  padding: 0.625rem 1.125rem;
+}
+
+@media (max-width: 1160px) {
+  .menu {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    font-weight: 600;
+    font-size: 17px;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--tete) 0 0;
+    height: calc(100dvh - var(--tete));
+    background: var(--blanc);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 12px var(--m) 32px;
+    overflow: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--vif),
+      visibility var(--vif);
+  }
+
+  .ouvert .nav {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .entree {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    width: 100%;
+    border-bottom: 1px solid var(--filet);
+    padding: 14px 0;
+  }
+
+  .nav .action {
+    margin-top: 28px;
+  }
+}
+
+/* Petit téléphone : tout le menu tient à l'écran, jusqu'au bouton */
+@media (max-width: 389px) and (max-height: 720px) {
+  .nav {
+    padding-block: 4px 16px;
+  }
+
+  .entree {
+    font-size: 24px;
+    padding: 8px 0;
+  }
+
+  .nav .action {
+    margin-top: 16px;
+  }
+}
+
+/* Téléphone couché : le menu ouvert tient sur deux colonnes, sans défiler */
+@media (max-width: 1160px) and (max-height: 500px) {
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    align-items: center;
+    column-gap: 40px;
+    padding-block: 0 12px;
+  }
+
+  .entree {
+    font-size: 21px;
+    padding: 9px 0;
+  }
+
+  .nav .action {
+    margin-top: 0;
+  }
+}
+
+/* Posé sur l'ouverture bleue de l'accueil */
+.sur:not(.ouvert) {
+  --logo: var(--blanc);
+  --contour: var(--blanc);
+  background: none;
+  color: var(--blanc);
+}
+
+@media (min-width: 1161px) {
+  .sur .entree,
+  .sur .entree:hover {
+    color: var(--blanc);
+  }
+
+  .sur .entree:hover {
+    box-shadow: inset 0 -2px var(--blanc);
+  }
+}

@@ -1,0 +1,17 @@
+.suivant {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  text-decoration: none;
+}
+
+.suivant h2 {
+  margin: 0.5rem 0 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .suivant {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

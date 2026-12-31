@@ -1,0 +1,289 @@
+/* La hauteur règle la durée du défilement pendant que la liste reste épinglée */
+.services {
+  height: 560vh;
+}
+
+.epingle {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 5.75rem var(--m) 1.75rem;
+}
+
+.large {
+  width: 100%;
+  max-width: var(--large);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.75rem clamp(2rem, 6vw, 6.5rem);
+  align-items: center;
+}
+
+.large h2 {
+  grid-column: 1/-1;
+  font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+}
+
+.large li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nom {
+  font-size: clamp(1.5625rem, min(3.5vw, 6.6svh), 3.125rem);
+}
+
+.fiche {
+  background: var(--peche);
+  border-radius: 0.5rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  min-height: min(70svh, 38.125rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fiche h3 {
+  font-size: clamp(1.4375rem, 2.1vw, 1.875rem);
+  letter-spacing: -0.025em;
+}
+
+.fiche p {
+  color: var(--gris);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.fiche dl {
+  margin: auto 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fiche dd {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .epingle {
+    align-content: stretch;
+    padding-block: 88px 20px;
+  }
+
+  .large {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 12px;
+  }
+
+  .large h2 {
+    font-size: 23px;
+  }
+
+  .large .nom {
+    font-size: clamp(20px, min(3.3svh, 6.6vw), 44px);
+    padding-block: 0.1em 0.14em;
+  }
+
+  .fiche {
+    min-height: 0;
+    align-self: stretch;
+    padding: 18px 20px;
+    gap: 8px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .fiche dl {
+    gap: 4px;
+  }
+
+  .fiche dt {
+    font-size: 15px;
+  }
+
+  .plus {
+    display: none;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 900px) and (min-height: 1100px),
+  (min-width: 761px) and (max-width: 900px) and (min-height: 920px) {
+  .large h2 {
+    font-size: 32px;
+  }
+
+  .fiche {
+    padding: 28px;
+    gap: 12px;
+  }
+
+  .fiche h3 {
+    font-size: 28px;
+  }
+
+  .fiche dl {
+    gap: 10px;
+  }
+
+  .plus {
+    display: block;
+  }
+}
+
+/* Écrans peu hauts : tout se resserre pour que la fiche entière reste visible */
+@media (min-width: 901px) and (max-height: 760px) {
+  .epingle {
+    padding-block: 84px 12px;
+  }
+
+  .large {
+    row-gap: 14px;
+  }
+
+  .fiche {
+    padding-block: 20px;
+    gap: 10px;
+  }
+
+  .fiche h3 {
+    font-size: 24px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .fiche dl {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 640px) {
+  .plus {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 735px), (max-width: 380px) and (max-height: 790px) {
+  .epingle {
+    padding-block: 84px 12px;
+  }
+
+  .large {
+    gap: 8px;
+  }
+
+  .large h2 {
+    font-size: clamp(16px, 5vw, 20px);
+  }
+
+  .large .nom {
+    font-size: clamp(18px, 3svh, 22px);
+  }
+
+  .fiche {
+    padding: 12px 16px;
+    gap: 6px;
+  }
+
+  .fiche p,
+  .fiche dd {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 655px), (max-width: 340px) and (max-height: 700px) {
+  .fiche dl {
+    display: none;
+  }
+}
+
+/*
+ * Téléphone couché : rien n'est épinglé, la liste défile avec la page. La fiche
+ * du service en cours l'accompagne à droite (voir animations/Parcours.tsx).
+ */
+@media (max-height: 500px) {
+  .services {
+    height: auto;
+  }
+
+  .epingle {
+    position: static;
+    height: auto;
+    padding-block: 56px;
+  }
+
+  .large {
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-rows: auto;
+    gap: 16px 32px;
+    align-items: start;
+  }
+
+  .large h2 {
+    font-size: 24px;
+  }
+
+  .large .nom {
+    font-size: 22px;
+    margin-block: 7px;
+  }
+
+  .fiche {
+    position: sticky;
+    top: calc(var(--tete) + 4px);
+    align-self: start;
+    min-height: 0;
+    padding: 16px 20px 10px;
+    gap: 6px;
+  }
+
+  .fiche h3 {
+    font-size: 21px;
+  }
+
+  .fiche p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .fiche dl {
+    display: none;
+  }
+}
+
+.fiche.autre {
+  display: none;
+}
+
+@media (scripting: none) {
+  .fiche.autre {
+    display: flex;
+  }
+}
+
+/* Sans animation ou sans JavaScript : la section défile comme les autres */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .services {
+    height: auto;
+  }
+
+  .epingle {
+    position: relative;
+    height: auto;
+  }
+}

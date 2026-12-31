@@ -1,0 +1,45 @@
+/*
+ * Courbes de niveau : seulement sur les fonds bleus et les titres de page,
+ * jamais derrière un long texte. Le motif sert de masque à un aplat de couleur. Il
+ * n'est jamais plus étroit que son bloc : répété, ses lignes seraient coupées net.
+ * :where() ne pèse rien : la section qui l'utilise garde toujours le dernier mot.
+ */
+:where(.relief) {
+  position: relative;
+  isolation: isolate;
+}
+
+:where(.relief)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--trait, #fff);
+  opacity: var(--force, 0.13);
+  mask: url("/images/relief.svg") 50% 40% / var(--taille, max(93.75rem, 100%)) auto;
+}
+
+/* Sur un aplat bleu, le motif glisse un peu moins vite que la page */
+.glisse {
+  overflow: clip;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .glisse::before {
+      inset: -5.625rem 0;
+      animation: relief linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes relief {
+      from {
+        transform: translateY(-4.375rem);
+      }
+      to {
+        transform: translateY(4.375rem);
+      }
+    }
+  }
+}

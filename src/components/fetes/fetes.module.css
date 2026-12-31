@@ -1,0 +1,719 @@
+/*
+ * Décors de fêtes. Tout est posé par-dessus la page, sans prendre de place et
+ * en laissant passer les clics.
+ */
+.decor {
+  position: absolute;
+  pointer-events: none;
+  margin: 0;
+  max-width: none;
+}
+
+.decor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ciel {
+  inset: 0;
+}
+
+.sol {
+  inset: 0;
+  z-index: -1;
+  transform: translateY(calc(var(--k, 0) * 21.25rem));
+  --u: 0.0625rem;
+}
+
+.sol.avant {
+  z-index: auto;
+}
+
+.objet {
+  left: calc(var(--f) * 100%);
+  bottom: calc((1 - 0.76 * (1 - var(--f))) * 100% - var(--e));
+  height: calc(var(--h) * var(--u));
+  transform: translateX(-50%);
+}
+
+.objet svg {
+  width: auto;
+  height: 100%;
+}
+
+.monts {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% + 11.875rem);
+}
+
+.toileFete {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.premierPlan {
+  z-index: 1;
+}
+
+.feu {
+  inset: 0;
+}
+
+.fin {
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--p, 1);
+  z-index: -1;
+}
+
+.titre {
+  inset: 0;
+  overflow: clip;
+  z-index: -1;
+}
+
+.pose {
+  right: max(var(--m), calc((100% - var(--large)) / 2));
+  bottom: -2px;
+  height: var(--h);
+}
+
+.pose svg {
+  width: auto;
+  height: 100%;
+}
+
+/* ---------- Halloween ---------- */
+.lune {
+  width: min(34vh, 18.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe3cf;
+  right: -2%;
+  top: 42%;
+}
+
+.chauve svg {
+  fill: #0f1638;
+  animation: aile 0.42s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.13s);
+}
+
+.chauve {
+  animation: plane 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -2.1s);
+}
+
+.fil {
+  left: 50.5%;
+  top: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  margin-top: 21vh;
+  animation: pend 5s ease-in-out infinite alternate;
+  transform-origin: 50% -21vh;
+}
+
+.fil::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 78%;
+  width: 1.5px;
+  height: 22vh;
+  background: #fffff8;
+  opacity: 0.5;
+}
+
+.lueur {
+  animation: lueur 3.4s steps(1) infinite;
+}
+
+.deuxieme .lueur {
+  animation-delay: -1.3s;
+}
+
+.troisieme .lueur {
+  animation-delay: -2.2s;
+}
+
+.coin {
+  right: 0;
+  top: 0;
+  width: min(46vh, 26.25rem);
+  aspect-ratio: 1;
+  opacity: 0.5;
+}
+
+@keyframes aile {
+  to {
+    transform: scaleX(0.52) translateY(-6%);
+  }
+}
+
+@keyframes plane {
+  from {
+    transform: translate(-1rem, 0.625rem) rotate(-5deg);
+  }
+
+  to {
+    transform: translate(1.625rem, -1.125rem) rotate(6deg);
+  }
+}
+
+@keyframes pend {
+  from {
+    transform: rotate(-2.4deg);
+  }
+
+  to {
+    transform: rotate(2.4deg) translateY(1.125rem);
+  }
+}
+
+@keyframes lueur {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  38% {
+    opacity: 0.72;
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.84;
+  }
+
+  74% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Noël ---------- */
+.neigePosee {
+  left: 0;
+  /* La même marge que dans NeigePosee.tsx */
+  top: -40px;
+}
+
+.neigePosee svg {
+  width: auto;
+  height: auto;
+}
+
+.lampe {
+  animation: lampe 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.47s);
+}
+
+@keyframes lampe {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Fin d’année ---------- */
+.annee {
+  font-style: normal;
+  display: flex;
+  align-items: flex-end;
+  height: var(--h1);
+  font-weight: 700;
+  font-size: calc(var(--h1) / 0.7);
+  line-height: 0.7;
+  letter-spacing: -0.045em;
+  color: var(--blanc);
+  white-space: nowrap;
+}
+
+.objet.chiffres {
+  --h1: calc(var(--h) * var(--u));
+}
+
+/* Sur ordinateur seulement, l'année suit la pente de la crête */
+@media (min-width: 901px) {
+  .objet.chiffres {
+    rotate: -6.4deg;
+  }
+}
+
+.pose.chiffres {
+  --h1: var(--h);
+  bottom: 0.875rem;
+}
+
+.pose.chiffres .annee {
+  color: var(--bleu);
+}
+
+.voeux {
+  --h1: clamp(3.5rem, 13vh, 7.75rem);
+  right: max(var(--m), calc((100% - var(--large)) / 2));
+  bottom: clamp(5.5rem, 9vh, 6rem);
+}
+
+.voeux p {
+  margin: 1.125rem 0 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  color: var(--blanc);
+  max-width: none;
+}
+
+/* ---------- Pâques ---------- */
+.incline {
+  rotate: 9deg;
+}
+
+.autre {
+  rotate: -11deg;
+}
+
+.lapin {
+  animation: guette 9s ease-in-out infinite;
+}
+
+.oreille {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: oreille 4.5s ease-in-out infinite;
+}
+
+.oreille.gauche {
+  animation-delay: -0.4s;
+}
+
+@keyframes guette {
+  0%,
+  8%,
+  92%,
+  100% {
+    margin-bottom: -7.5rem;
+  }
+
+  18%,
+  82% {
+    margin-bottom: 0;
+  }
+}
+
+@keyframes oreille {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  66%,
+  78% {
+    transform: rotate(9deg);
+  }
+
+  72% {
+    transform: rotate(-4deg);
+  }
+}
+
+.oeuf {
+  pointer-events: auto;
+  width: 2.75rem;
+  height: 3.25rem;
+  padding: 0.3125rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 200ms;
+  z-index: 2;
+}
+
+.oeuf:hover {
+  transform: translateY(-0.3125rem) rotate(-8deg);
+}
+
+.oeuf.pris {
+  animation: pris 480ms cubic-bezier(0.3, 0.7, 0.1, 1) forwards;
+}
+
+@keyframes pris {
+  to {
+    transform: translateY(-5.625rem) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+.logos {
+  right: calc(33% - 1.25rem);
+  bottom: -0.375rem;
+  rotate: 12deg;
+}
+
+.projets {
+  left: calc(50% - 1.5rem);
+  bottom: 34%;
+  rotate: -10deg;
+}
+
+.partenaires {
+  right: -0.5rem;
+  top: 40%;
+  rotate: 14deg;
+}
+
+.avis {
+  left: min(56%, 43.125rem);
+  bottom: 2px;
+  rotate: 9deg;
+}
+
+.articles {
+  left: min(72%, 53.75rem);
+  bottom: 0;
+  rotate: -12deg;
+}
+
+.panier {
+  position: fixed;
+  inset: auto 0 5.75rem;
+  margin-inline: auto;
+  z-index: 41;
+  background: var(--encre);
+  color: var(--blanc);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  visibility: hidden;
+  transform: translateY(1.5rem);
+  opacity: 0;
+  transition:
+    transform 260ms,
+    opacity 200ms,
+    visibility 0s 260ms;
+}
+
+.panier.visible {
+  visibility: visible;
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 260ms,
+    opacity 200ms;
+}
+
+.panier b {
+  display: block;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+/* ---------- 14 juillet ---------- */
+.patrouille {
+  left: 0;
+  top: max(5.25rem, 10.8vh);
+  width: max(100vw, 56.25rem);
+  height: auto;
+  transform-origin: 0 100%;
+  animation: patrouille 13s linear infinite;
+}
+
+.patrouille svg {
+  height: auto;
+}
+
+@keyframes patrouille {
+  from {
+    transform: rotate(-3deg) translateX(-104%);
+  }
+
+  62%,
+  to {
+    transform: rotate(-3deg) translateX(112%);
+  }
+}
+
+.bulles {
+  right: -1%;
+  bottom: calc(100% - 4rem);
+  width: min(24vw, 22.5rem);
+  aspect-ratio: 420/260;
+}
+
+.bulles .cabines {
+  animation: monte 26s ease-in-out infinite alternate;
+}
+
+@keyframes monte {
+  from {
+    transform: translate(-7.5rem, 4.125rem);
+  }
+
+  to {
+    transform: translate(6.25rem, -3.4375rem);
+  }
+}
+
+.fanions {
+  left: 0;
+  top: 0;
+  height: 5.625rem;
+  width: 240rem;
+}
+
+.titre .fanions {
+  top: 0;
+  height: 3.625rem;
+  width: 154.6875rem;
+}
+
+.fanions.haut {
+  right: 0;
+  width: auto;
+  overflow: hidden;
+}
+
+.fanions.haut svg {
+  width: 240rem;
+}
+
+.fanion {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: fanion 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.31s);
+}
+
+@keyframes fanion {
+  from {
+    transform: skewX(-4deg);
+  }
+
+  to {
+    transform: skewX(7deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .sol {
+    --u: 0.62px;
+  }
+
+  .monts {
+    height: calc(100% + 20px);
+  }
+
+  .titre .pose {
+    display: none;
+  }
+
+  .lune {
+    width: 130px;
+    right: -30px;
+    top: 52%;
+  }
+
+  .fil {
+    left: 88%;
+    margin-top: 9vh;
+    transform-origin: 50% -9vh;
+  }
+
+  .fil::before {
+    height: 10vh;
+  }
+
+  .chauve {
+    scale: 0.7;
+  }
+
+  .bulles,
+  .nuit {
+    display: none;
+  }
+
+  .patrouille {
+    width: 760px;
+    top: calc(100svh - 338px);
+  }
+
+  .avis,
+  .articles {
+    left: auto;
+    right: 8px;
+  }
+
+  .partenaires {
+    right: -4px;
+  }
+
+  .fanions,
+  .titre .fanions,
+  .fanions.haut {
+    height: 60px;
+  }
+
+  .fanions.haut svg,
+  .fanions {
+    width: 2560px;
+  }
+
+  .voeux {
+    --h1: 44px;
+    right: auto;
+    left: var(--m);
+    bottom: auto;
+    top: 96px;
+  }
+
+  .voeux p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .objet.chiffres {
+    --h1: 40px;
+    left: auto;
+    right: var(--m);
+    transform: none;
+    bottom: calc(100% + 112px);
+    height: auto;
+  }
+
+  .panier {
+    bottom: 78px;
+  }
+}
+
+/*
+ * Téléphone avec les barres du navigateur : la flèche remonte contre le texte, les
+ * décors se placent autour. Le texte a la même hauteur sur tous ces écrans : les
+ * places sont en pixels depuis le haut.
+ */
+@media (max-width: 800px) and (min-height: 501px) and (max-height: 799px) {
+  .lune,
+  .patrouille {
+    top: 440px;
+  }
+
+  /* L'année est posée à gauche, sur la bande */
+  .objet.chiffres {
+    --h1: 32px;
+    right: auto;
+    left: var(--m);
+    bottom: calc(45% + 6px);
+  }
+
+  .voeux {
+    --h1: 32px;
+    top: 14px;
+  }
+
+  .voeux p {
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+}
+
+/* Le lien est sous le bouton : la lune va à droite du bouton, la patrouille sous le lien */
+@media (max-width: 413px) and (min-height: 501px) and (max-height: 799px) {
+  .lune {
+    top: 365px;
+  }
+
+  .patrouille {
+    top: 506px;
+  }
+}
+
+/* Il ne reste pas la place de l'année entre le lien et la bande : elle attend « On en parle ? » */
+@media (max-width: 800px) and (min-height: 501px) and (max-height: 599px) {
+  .objet.chiffres {
+    display: none;
+  }
+}
+
+/* Petit téléphone peu haut : le texte remplit l'écran, les décors se serrent dans le bas */
+@media (max-width: 389px) and (max-height: 700px) {
+  .lune {
+    width: 90px;
+    right: -34px;
+    top: 66%;
+  }
+
+  .lune + .chauve {
+    display: none;
+  }
+
+  .fin .pose {
+    scale: 0.7;
+    transform-origin: 100% 100%;
+  }
+}
+
+/* Téléphone couché : tout se place à droite du texte ou juste au-dessus de la bande */
+@media (max-height: 500px) {
+  .lune + .chauve {
+    display: none;
+  }
+
+  .fil {
+    left: 63%;
+    margin-top: 12vh;
+    transform-origin: 50% -12vh;
+  }
+
+  .fil::before {
+    height: 13vh;
+  }
+
+  .patrouille {
+    top: calc(82svh - 60px);
+    width: 560px;
+  }
+
+  .objet.chiffres {
+    bottom: calc(100% + 4px);
+  }
+
+  .voeux {
+    left: auto;
+    right: var(--m);
+    top: 24px;
+    text-align: right;
+  }
+
+  .voeux .annee {
+    justify-content: flex-end;
+  }
+}
+
+/* Les fanions s'arrêtent au-dessus du titre de la page */
+@media (max-width: 389px), (max-width: 900px) and (max-height: 500px) {
+  .titre .fanions {
+    height: 38px;
+    width: 1622px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor,
+  .decor * {
+    animation: none !important;
+  }
+
+  .patrouille {
+    transform: rotate(-3deg) translateX(-14%);
+  }
+}

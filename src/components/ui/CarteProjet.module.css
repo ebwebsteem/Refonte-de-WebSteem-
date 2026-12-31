@@ -1,0 +1,88 @@
+.carte {
+  display: block;
+  text-decoration: none;
+}
+
+.carte > b {
+  display: block;
+  font-size: max(1.0625rem, 20 * var(--t));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1rem;
+}
+
+.carte > span {
+  color: var(--gris);
+  font-size: 1rem;
+}
+
+/* Au survol, le voile bleu arrive en biais et la légende monte sur la photo */
+.voile {
+  display: none;
+}
+
+@media (hover: hover) {
+  .voile {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: clamp(18 * var(--t), 1.9vw, 1.875rem);
+    background: rgb(37 53 138 / 0.74);
+    color: var(--blanc);
+    font-style: normal;
+    clip-path: polygon(-60% 0, -1% 0, -46% 100%, -60% 100%);
+    transition: clip-path 460ms cubic-bezier(0.3, 0.7, 0.1, 1);
+  }
+
+  .voile svg {
+    position: absolute;
+    top: clamp(1.125rem, 1.9vw, 1.875rem);
+    right: clamp(1.125rem, 1.9vw, 1.875rem);
+    width: clamp(1.875rem, 2.7vw, 2.625rem);
+    transform: translate(-60%, 60%);
+    transition: transform 420ms 60ms cubic-bezier(0.3, 0.7, 0.1, 1);
+  }
+
+  .voile strong {
+    font-weight: 600;
+    font-size: clamp(21 * var(--t), 2vw, 1.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .voile small {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .voile em {
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  .carte:hover .voile,
+  .carte:focus-visible .voile {
+    clip-path: polygon(-60% 0, 147% 0, 102% 100%, -60% 100%);
+  }
+
+  .carte:hover .voile svg,
+  .carte:focus-visible .voile svg {
+    transform: none;
+  }
+
+  .carte > b,
+  .carte > span {
+    transition: opacity 200ms;
+  }
+
+  .carte:hover > b,
+  .carte:hover > span,
+  .carte:focus-visible > b,
+  .carte:focus-visible > span {
+    opacity: 0;
+  }
+}

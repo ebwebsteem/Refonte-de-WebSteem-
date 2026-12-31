@@ -1,0 +1,11 @@
+.titre {
+  font-size: clamp(38 * var(--t), 4.3vw, 3.875rem);
+}
+
+.intro {
+  margin-top: 1.25rem;
+}
+
+.gestes {
+  margin-top: 1.75rem;
+}

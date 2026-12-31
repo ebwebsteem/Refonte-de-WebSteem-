@@ -1,0 +1,62 @@
+/* --p va de 0 à 1 pendant que le fond passe au bleu */
+.final {
+  --force: calc(var(--p, 1) * 0.14);
+  --taille: max(106.25rem, 115vw);
+}
+
+.contenu {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 6.25rem var(--m) 3.75rem max(var(--m), calc((100vw - var(--large)) / 2));
+}
+
+.contenu h2 {
+  font-size: clamp(54 * var(--t), min(10vw, 22vh), 9.75rem);
+  letter-spacing: -0.045em;
+}
+
+.contenu p {
+  font-size: clamp(1.1875rem, 1.8vw, 1.625rem);
+  font-weight: 500;
+  margin: 1.375rem 0 2rem;
+}
+
+.telephone {
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.8vw, 2.625rem);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* Place où la flèche guide termine son parcours */
+.halte {
+  display: block;
+  aspect-ratio: 1;
+  width: clamp(6.875rem, 17vw, 15.625rem);
+  margin-right: max(0px, calc((100vw - var(--large)) / 2 - var(--m)));
+  visibility: hidden;
+}
+
+@media (max-width: 800px) {
+  .contenu {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .halte {
+    width: 130px;
+    order: -1;
+    margin-left: 28px;
+  }
+}
+
+/* Sans animation ou sans JavaScript, le fond est bleu dès le départ */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .final {
+    background: var(--bleu);
+  }
+}

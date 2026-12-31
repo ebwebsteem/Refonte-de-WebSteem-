@@ -1,0 +1,50 @@
+.avis blockquote {
+  max-width: min(36em, var(--ligne));
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.avis figcaption {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+.avis b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.avis figcaption a {
+  display: block;
+  width: max-content;
+  /* 24 px de haut au moins, sans déplacer la ligne */
+  margin-block: -2px;
+  padding-block: 2px;
+  color: var(--bleu);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.logo {
+  flex: none;
+  width: 5.75rem;
+  height: 4rem;
+  display: grid;
+  place-items: center;
+}
+
+.logo img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  min-height: 0;
+}

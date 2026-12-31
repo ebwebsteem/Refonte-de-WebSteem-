@@ -1,0 +1,61 @@
+.jauge {
+  display: flex;
+  gap: 0.625rem;
+  margin: 0.875rem 0 2rem;
+}
+
+.jauge i {
+  flex: 1;
+  height: 0.3125rem;
+  border-radius: 2px;
+  background: var(--filet);
+  overflow: hidden;
+}
+
+.jauge i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--bleu);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.jauge .faite::after {
+  transform: none;
+}
+
+/* L'étape glisse de côté sans dépasser de la boîte ; la marge laisse voir le contour du focus */
+.rail {
+  overflow: hidden;
+  margin: -0.25rem;
+  padding: 0.25rem;
+}
+
+.va {
+  --depart: 4rem;
+}
+
+.vient {
+  --depart: -4rem;
+}
+
+.va,
+.vient {
+  animation: glisse 340ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes glisse {
+  from {
+    transform: translateX(var(--depart));
+    opacity: 0;
+  }
+}
+
+.piege {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}

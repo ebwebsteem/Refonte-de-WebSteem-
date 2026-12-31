@@ -1,0 +1,40 @@
+.aide > * {
+  margin-top: 1.25rem;
+}
+
+.question {
+  border-top: 1px solid var(--filet);
+}
+
+.question summary {
+  cursor: pointer;
+  padding: 1.375rem 0;
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.01em;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.question[open] summary::after {
+  content: "–";
+}
+
+.question p {
+  padding-bottom: 1.625rem;
+  max-width: min(42em, var(--ligne));
+  color: var(--gris);
+}

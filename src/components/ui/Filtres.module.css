@@ -1,0 +1,29 @@
+/* Rangée de filtres : des boutons (projets) ou des liens (catégories du blog) */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.625rem;
+  margin-bottom: 2.25rem;
+}
+
+.filtre {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  font-family: inherit;
+  color: var(--gris);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.filtre[aria-pressed="true"],
+.filtre[aria-current] {
+  color: var(--bleu);
+  border-color: var(--bleu);
+  font-weight: 600;
+}

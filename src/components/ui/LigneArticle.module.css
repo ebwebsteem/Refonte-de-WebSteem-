@@ -1,0 +1,64 @@
+.article {
+  display: grid;
+  grid-template-columns: 16.25rem 1fr 13.75rem;
+  gap: 0.75rem 3rem;
+  align-items: start;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--filet);
+  text-decoration: none;
+}
+
+.titre {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-size: clamp(max(1.125rem, 20 * var(--t)), 2vw, 1.75rem);
+  padding-top: 0.5rem;
+}
+
+.date {
+  font-size: 0.9375rem;
+  color: var(--gris);
+  padding-top: 0.875rem;
+}
+
+@media (max-width: 800px) {
+  .article {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .date {
+    grid-column: 2;
+    padding: 0;
+  }
+}
+
+/* Petits téléphones : un mot long du titre doit tenir à côté de la photo */
+@media (max-width: 389px) {
+  .article {
+    grid-template-columns: 88px 1fr;
+    column-gap: 16px;
+  }
+}
+
+/* En dessous, il passe sous la photo */
+@media (max-width: 319px) {
+  .article {
+    grid-template-columns: 1fr;
+  }
+
+  .article > :first-child {
+    max-width: 160px;
+  }
+
+  .date {
+    grid-column: 1;
+  }
+}
+
+/* Entre tablette et ordinateur, téléphone couché compris : la photo et la date laissent plus de place au titre */
+@media (min-width: 801px) and (max-width: 900px) {
+  .article {
+    grid-template-columns: 200px 1fr 160px;
+    column-gap: 32px;
+  }
+}

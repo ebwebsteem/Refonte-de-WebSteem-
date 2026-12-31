@@ -1,0 +1,17 @@
+.projets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+
+.projets > a > b {
+  font-size: max(1.0625rem, 19 * var(--t));
+  margin-top: 0.875rem;
+}
+
+@media (max-width: 800px) {
+  .projets {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+  }
+}

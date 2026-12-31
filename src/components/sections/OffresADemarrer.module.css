@@ -1,0 +1,38 @@
+.offres {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+}
+
+.offre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  min-height: 15rem;
+}
+
+.offre h3 {
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+}
+
+.offre p {
+  max-width: var(--ligne);
+  margin: 0.75rem 0 1.5rem;
+}
+
+.offre > :last-child {
+  margin-top: auto;
+}
+
+.autres {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 800px) {
+  .offres {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,16 @@
+.groupe h3 {
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  margin-bottom: 1.5rem;
+}
+
+.groupe + .groupe {
+  margin-top: 4rem;
+}
+
+.liste {
+  position: relative;
+}
+
+.suite {
+  margin-top: 2.75rem;
+}

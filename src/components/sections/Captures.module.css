@@ -1,0 +1,9 @@
+.captures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.captures > :first-child {
+  grid-column: 1 / -1;
+}
