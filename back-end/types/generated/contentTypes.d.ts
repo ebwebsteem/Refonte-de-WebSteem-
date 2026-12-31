@@ -1105,6 +1105,7 @@ export interface ApiTeamMemberTeamMember extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     groupe: Schema.Attribute.Enumeration<['equipe', 'partenaire']> &
       Schema.Attribute.Required;
+    linkedin: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

@@ -26,6 +26,10 @@
         "files"
       ]
     },
+    "linkedin": {
+      "type": "string",
+      "regex": "^https://([a-z]+\\.)?linkedin\\.com/\\S+$"
+    },
     "bio": {
       "type": "text"
     },

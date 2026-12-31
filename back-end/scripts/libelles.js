@@ -143,6 +143,7 @@ const LIBELLES = {
     nom: ["Prénom et nom", "Dans cet ordre."],
     poste: ["Métier", "Exemple : Développeur web."],
     photo: ["Portrait", "Une photo carrée, ou qui supporte d’être recadrée au carré."],
+    linkedin: ["Profil LinkedIn", `${ADRESSE_WEB}. Vide : le logo n’apparaît pas.`],
     articles: ["Articles", "Les articles du blog que cette personne signe."],
     groupe: ["Groupe", "« equipe » pour l’agence, « partenaire » pour les autres."],
     ordre: ["Ordre", "1 pour la première personne de son groupe."],
