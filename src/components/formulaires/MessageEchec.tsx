@@ -23,7 +23,8 @@ export function MessageEchec({ raison, creneauSeul, telephone, email }: Props) {
   return (
     <div className={styles.echec} role="alert">
       <p>
-        <b>{creneauSeul ? "Votre créneau n’est pas parti." : "Votre demande n’est pas partie."}</b> {EXPLICATIONS[raison]}
+        <b>{creneauSeul ? "Votre créneau n’est pas parti." : "Votre demande n’est pas partie."}</b>{" "}
+        {EXPLICATIONS[raison]}
       </p>
       {creneauSeul && <p>Votre demande, elle, est bien arrivée : Emmanuel vous recontacte.</p>}
       {(telephone || email) && (

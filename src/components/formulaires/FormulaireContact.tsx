@@ -103,7 +103,7 @@ export function FormulaireContact({ questions, adresse, joindre }: Props) {
           {demande.telephone.trim() && (
             <>
               {" "}
-              ou au <b className={styles.telephone}>{demande.telephone.trim()}</b>
+              ou au <b className={styles.ensemble}>{demande.telephone.trim()}</b>
             </>
           )}
           . Vous n’avez rien d’autre à faire.
@@ -121,7 +121,7 @@ export function FormulaireContact({ questions, adresse, joindre }: Props) {
     contenu = (
       <>
         <h2 tabIndex={-1}>
-          Quand <span className={styles.telephone}>êtes-vous</span> {insecables("disponible ?")}
+          Quand <span className={styles.ensemble}>êtes-vous</span> {insecables("disponible ?")}
         </h2>
         <Calendrier choix={choix} surChoix={setChoix} />
         <div className={calendrier.dessous} aria-live="polite">

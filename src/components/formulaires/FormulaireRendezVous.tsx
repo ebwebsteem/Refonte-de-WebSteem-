@@ -94,12 +94,7 @@ export function FormulaireRendezVous({ invite, joindre }: Props) {
       <form ref={formulaire} className={commun.boite} onSubmit={valide} noValidate>
         <fieldset className={commun.groupe}>
           <legend tabIndex={-1}>{insecables("Qui Emmanuel va-t-il rencontrer ?")}</legend>
-          <Saisies
-            champs={["prenom", "nom", "email", "telephone"]}
-            demande={demande}
-            remplit={remplit}
-            piege={piege}
-          />
+          <Saisies champs={["prenom", "nom", "email", "telephone"]} demande={demande} remplit={remplit} piege={piege} />
         </fieldset>
         {echec ? (
           <MessageEchec raison={echec} {...joindre} />
