@@ -6,7 +6,7 @@ import { codeErreur, envoieCourriel } from '../../../courriel';
 const UID = 'api::demande.demande';
 const UNE_HEURE = 60 * 60 * 1000;
 
-/** Ce que le site peut envoyer. Les longueurs et les choix permis sont dans schema.json. */
+/** Ce que le site peut envoyer. Les choix permis (besoin, budget, délai) sont dans schema.json. */
 const LIBELLES = {
   origine: 'Origine',
   prenom: 'Prénom',
@@ -27,6 +27,13 @@ type Champ = keyof typeof LIBELLES;
 type Demande = Partial<Record<Champ, string>>;
 
 const CHAMPS = Object.keys(LIBELLES) as Champ[];
+
+/**
+ * Longueurs permises. Dans schema.json, elles s'afficheraient sous chaque champ
+ * de la fiche, alors que personne ne les y remplit.
+ */
+const LONGUEURS: Record<string, number> = { email: 160, telephone: 30, entreprise: 120, fonction: 120, message: 3000 };
+const LONGUEUR_COURANTE = 60;
 
 /** Champs obligatoires en plus de ceux de schema.json (prénom, nom, e-mail). */
 const EN_PLUS = new Map<string | undefined, Champ[]>([
@@ -53,6 +60,7 @@ function lis(recu: unknown, permis: string[]) {
     if (typeof valeur !== 'string') refuse(`Texte attendu : ${champ}`);
     // Une seule ligne partout, sauf dans le message
     const texte = champ === 'message' ? valeur.trim() : valeur.replace(/\s+/g, ' ').trim();
+    if (texte.length > (LONGUEURS[champ] ?? LONGUEUR_COURANTE)) refuse(`Texte trop long : ${champ}`);
     if (texte) textes[champ] = texte;
   }
   return textes;

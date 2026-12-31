@@ -71,35 +71,28 @@
       "type": "date"
     },
     "heure": {
-      "type": "string",
-      "maxLength": 10
+      "type": "string"
     },
     "prenom": {
       "type": "string",
-      "required": true,
-      "maxLength": 60
+      "required": true
     },
     "nom": {
       "type": "string",
-      "required": true,
-      "maxLength": 60
+      "required": true
     },
     "email": {
       "type": "email",
-      "required": true,
-      "maxLength": 160
+      "required": true
     },
     "telephone": {
-      "type": "string",
-      "maxLength": 30
+      "type": "string"
     },
     "entreprise": {
-      "type": "string",
-      "maxLength": 120
+      "type": "string"
     },
     "fonction": {
-      "type": "string",
-      "maxLength": 120
+      "type": "string"
     },
     "besoin": {
       "type": "enumeration",
@@ -121,8 +114,7 @@
       "enum": ["Dès que possible", "Dans les 3 mois", "Dans l’année", "Rien ne presse"]
     },
     "message": {
-      "type": "text",
-      "maxLength": 3000
+      "type": "text"
     },
     "reponse": {
       "type": "text"

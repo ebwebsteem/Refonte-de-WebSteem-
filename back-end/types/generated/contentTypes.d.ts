@@ -623,23 +623,10 @@ export interface ApiDemandeDemande extends Struct.CollectionTypeSchema {
         'Rien ne presse',
       ]
     >;
-    email: Schema.Attribute.Email &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 160;
-      }>;
-    entreprise: Schema.Attribute.String &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 120;
-      }>;
-    fonction: Schema.Attribute.String &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 120;
-      }>;
-    heure: Schema.Attribute.String &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 10;
-      }>;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    entreprise: Schema.Attribute.String;
+    fonction: Schema.Attribute.String;
+    heure: Schema.Attribute.String;
     jour: Schema.Attribute.Date;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -647,23 +634,12 @@ export interface ApiDemandeDemande extends Struct.CollectionTypeSchema {
       'api::demande.demande'
     > &
       Schema.Attribute.Private;
-    message: Schema.Attribute.Text &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 3000;
-      }>;
-    nom: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 60;
-      }>;
+    message: Schema.Attribute.Text;
+    nom: Schema.Attribute.String & Schema.Attribute.Required;
     notes: Schema.Attribute.Text;
     origine: Schema.Attribute.Enumeration<['Contact', 'Rendez-vous']> &
       Schema.Attribute.Required;
-    prenom: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 60;
-      }>;
+    prenom: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     reponse: Schema.Attribute.Text;
     reponseEnvoyeeLe: Schema.Attribute.DateTime;
@@ -672,10 +648,7 @@ export interface ApiDemandeDemande extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'\u00C0 traiter'>;
-    telephone: Schema.Attribute.String &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 30;
-      }>;
+    telephone: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

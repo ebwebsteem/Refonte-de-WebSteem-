@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { controleAdresses } from './pages';
+import { routeReponse } from './reponse';
 
 export default {
   /** Avant l'initialisation de Strapi : ajustements de ses propres types de contenu. */
@@ -12,6 +13,7 @@ export default {
     };
 
     controleAdresses(strapi);
+    routeReponse(strapi);
   },
 
   bootstrap() {},
