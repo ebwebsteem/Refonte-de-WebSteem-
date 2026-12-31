@@ -32,7 +32,7 @@ const LIBELLES = {
   "api::article.article": {
     titre: ["Titre", "Le titre de l’article."],
     slug: SLUG,
-    contenu: ["Texte", "Le texte de l’article. Les titres servent à construire son sommaire."],
+    contenu: ["Texte", "Tout l’article s’écrit ici : titres, paragraphes, listes, images."],
     image: ["Image", "Affichée dans la liste du blog et en haut de l’article."],
     datePublication: ["Date de publication", "Celle qui est affichée. Elle sert aussi à trier les articles."],
     tempsLecture: ["Temps de lecture", "En minutes. Facultatif."],
@@ -146,6 +146,7 @@ const LIBELLES = {
     poste: ["Métier", "Exemple : Développeur web."],
     photo: ["Portrait", "Une photo carrée, ou qui supporte d’être recadrée au carré."],
     linkedin: ["Profil LinkedIn", `${ADRESSE_WEB}. Vide : le logo n’apparaît pas.`],
+    bio: ["Présentation", "Affichée sous ses articles."],
     articles: ["Articles", "Les articles du blog que cette personne signe."],
     groupe: ["Groupe", "« equipe » pour l’agence, « partenaire » pour les autres."],
     ordre: ["Ordre", "1 pour la première personne de son groupe."],
@@ -347,6 +348,7 @@ const LIBELLES = {
 
 /** Aides posées par une version précédente de ce fichier : la nouvelle les remplace. */
 const ANCIENNES_AIDES = new Set([
+  "Le texte de l’article. Les titres servent à construire son sommaire.",
   "Ne la changez pas sans raison : les liens existants vers cette page seraient cassés. Si vous la changez, ajoutez une Redirection de l’ancienne adresse vers la nouvelle.",
   "Comme il doit s’afficher : 06 78 28 19 27. Il est aussi écrit dans les Textes des pages (FAQ) et les mentions légales.",
   "Choisis parmi les fiches Logo client, dans cet ordre.",
@@ -378,6 +380,45 @@ function rangerService({ settings, layouts }) {
   }
 }
 
+/**
+ * Ordre des champs d'un formulaire. Il ne remplace que la disposition d'origine :
+ * une disposition changée à la main reste en place.
+ *
+ * Écriture : « champ:largeur », une rangée par texte. Une rangée fait 12.
+ */
+const DISPOSITIONS = {
+  "api::article.article": {
+    origines: ["titre:6 slug:6 | contenu:12 | image:6 datePublication:4 | tempsLecture:4 | seo:12 | categorie:6 auteur:6"],
+    rangees: [
+      "titre:12",
+      "contenu:12",
+      "image:6 categorie:6",
+      "auteur:6 datePublication:6",
+      "tempsLecture:6 slug:6",
+      "seo:12",
+    ],
+  },
+  "api::team-member.team-member": {
+    origines: [
+      // Base remplie avant le profil LinkedIn, puis base neuve
+      "nom:6 poste:6 | photo:6 | articles:6 groupe:6 | ordre:4 linkedin:6",
+      "nom:6 poste:6 | photo:6 linkedin:6 | bio:6 articles:6 | groupe:6 ordre:4",
+    ],
+    rangees: ["nom:6 poste:6", "photo:6 linkedin:6", "bio:12", "groupe:6 ordre:6", "articles:6"],
+  },
+};
+
+function disposer(layouts, { origines, rangees }) {
+  const actuelle = layouts.edit.map((rangee) => rangee.map(({ name, size }) => `${name}:${size}`).join(" ")).join(" | ");
+  if (!origines.includes(actuelle)) return;
+  layouts.edit = rangees.map((rangee) =>
+    rangee.split(" ").map((champ) => {
+      const [name, size] = champ.split(":");
+      return { name, size: Number(size) };
+    }),
+  );
+}
+
 /** Pose les libellés et les aides qui ne l'ont pas encore été. Renvoie leur nombre. */
 module.exports = async function poserLibelles(strapi) {
   const carnet = strapi.store({ type: "script", name: "import_contenus", key: "libelles" });
@@ -396,6 +437,16 @@ module.exports = async function poserLibelles(strapi) {
       if (modele.kind === "singleType" && vue.settings.mainField === premierTexte) vue.settings.mainField = "id";
       if (uid === "api::service.service") rangerService(vue);
       poses.add(uid);
+    }
+
+    const cleDisposition = `${uid} (disposition)`;
+    if (DISPOSITIONS[uid] && !poses.has(cleDisposition)) {
+      disposer(vue.layouts, DISPOSITIONS[uid]);
+      // « bio » a longtemps été cachée : dans une disposition changée à la main, elle arrive à la fin
+      if (champs.bio && !vue.layouts.edit.flat().some(({ name }) => name === "bio")) {
+        vue.layouts.edit.push([{ name: "bio", size: 12 }]);
+      }
+      poses.add(cleDisposition);
     }
 
     for (const [champ, [libelle, aide]] of Object.entries(champs)) {
