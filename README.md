@@ -20,12 +20,11 @@ Au 31 décembre 2026.
 - Le site branché sur Strapi : textes, images, référencement et redirections
 - La page article du blog : catégories, sommaire qui suit la lecture, partage, auteur, articles du même thème
 - Les profils LinkedIn sur la page Équipe
-- Dans Strapi, le coin « Demandes reçues » : suivre une demande et y répondre par e-mail
+- Les formulaires Contact et Rendez-vous, reliés au coin « Demandes reçues » de Strapi : suivre une demande et y répondre par e-mail
 
 **À faire**
 
-- [ ] Envoi du formulaire de contact
-- [ ] Prise de rendez-vous : les créneaux affichés sont des exemples
+- [ ] Faire valider par Emmanuel les heures de rendez-vous (`src/content/pages/rendez-vous.ts`)
 - [ ] Espace client : contenu à définir
 - [ ] Régler les e-mails de Strapi sur le serveur (voir « Les demandes reçues »)
 - [ ] Pilote `mysql2` pour MariaDB (PR #12)
@@ -78,6 +77,7 @@ npm run develop            # http://localhost:1337/admin
 
 1. Dans Strapi : Paramètres → Jetons d'API → Ajouter une entrée, de type **Lecture seule**.
 2. À la racine du projet : `cp .env.example .env.local`, puis coller le jeton après `STRAPI_API_TOKEN=`.
+3. Pour que les formulaires fonctionnent, créer aussi [le jeton des demandes](#le-jeton-des-demandes).
 
 `STRAPI_URL` est lue pendant le build : la changer oblige à reconstruire le site.
 
@@ -131,6 +131,16 @@ Pour enregistrer une demande, le site a besoin d'un second jeton. Il ne peut rie
 
 Dans Strapi : Paramètres → Jetons d'API → Ajouter une entrée, de type **Personnalisé** et de durée **Illimitée** (un jeton expiré bloquerait les demandes). Dans « Demande », cocher seulement `cree` et `ajouteCreneau`. Aucun autre type de jeton n'est accepté.
 
+Le coller dans `.env.local`, à la racine du projet, après `STRAPI_DEMANDES_TOKEN=`, puis redémarrer le site. Il ne quitte jamais le serveur.
+
+### Côté site
+
+- **Contact** : la demande part à la fin de la quatrième étape. Le visiteur peut ensuite ajouter un créneau à la même demande, pendant une heure.
+- **Rendez-vous** : le créneau est proposé, jamais réservé. Emmanuel le confirme par e-mail.
+- « Votre demande est partie » ne s'affiche que si Strapi a confirmé l'enregistrement. Sinon, le visiteur garde son texte, un bouton « Réessayer », le téléphone et l'e-mail de l'agence.
+- **5 envois par heure et par visiteur** au plus. Le compteur est en mémoire : il repart à zéro quand le site redémarre. Il se sert de l'en-tête `X-Forwarded-For` : vérifier en préproduction que l'hébergeur le transmet, sinon tous les visiteurs partageraient la même limite.
+- Une réponse du formulaire, ou une longueur de champ, se change à deux endroits : `src/` et `back-end/src/api/demande/`.
+
 ### Les e-mails
 
 À remplir dans `back-end/.env`, puis redémarrer Strapi. L'hébergeur de la messagerie donne ces valeurs.
@@ -159,7 +169,7 @@ Dans Strapi : Paramètres → Jetons d'API → Ajouter une entrée, de type **Pe
 | `src/app/` | Les pages du site |
 | `src/components/` | Les morceaux de page |
 | `src/content/` | Les contenus de départ : ils remplissent Strapi, et le remplacent s'il est éteint pendant un build |
-| `src/lib/strapi/` | La lecture de Strapi : tout le site passe par là |
+| `src/lib/strapi/` | La lecture de Strapi, et l'envoi des demandes : tout le site passe par là |
 | `src/lib/` | Les autres fonctions : référencement, plan du site, dates |
 | `src/proxy.ts` | Les redirections des anciennes adresses |
 | `public/` | Les images et les logos |
