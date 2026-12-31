@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     titre,
     description: resume,
     image,
-    article: { publieLe, auteur },
+    article: { publieLe, auteur: auteur?.nom ?? null },
     seo,
   });
 }
@@ -54,7 +54,7 @@ export default async function PageArticle({ params }: Props) {
       <TitrePage
         variante="article"
         titre={titre}
-        surtitre={[date, auteur && `par ${auteur}`].filter(Boolean).join(", ")}
+        surtitre={[date, auteur && `par ${auteur.nom}`].filter(Boolean).join(", ")}
       />
       <ImageArticle image={image} />
       <CorpsArticle article={article} textes={pageArticle} />

@@ -209,7 +209,7 @@ export function article({ slug, titre, resume, publieLe, auteur, image }: Articl
     description: resume,
     inLanguage: "fr",
     mainEntityOfPage: adresseComplete(`/blog/${slug}`),
-    author: auteur ? { "@type": "Person", name: auteur } : undefined,
+    author: auteur ? { "@type": "Person", name: auteur.nom, sameAs: auteur.linkedin || undefined } : undefined,
     publisher: agenceCitee,
   };
 }

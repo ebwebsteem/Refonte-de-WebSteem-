@@ -1,12 +1,14 @@
 /** Articles du blog. */
 import "server-only";
 import * as local from "@/content/articles";
+import { equipe } from "@/content/equipe";
 import { ancres } from "@/lib/ancres";
 import { miseEnForme, texteBrut } from "@/lib/blocs";
 import { dateEnFrancais } from "@/lib/dates";
+import { profilLinkedin } from "@/lib/linkedin";
 import { nouvelleAdresse, type Redirection } from "@/lib/redirections";
 import { visuelLocal } from "@/lib/visuels";
-import type { ArticleComplet, Categorie, ResumeArticle } from "@/types/contenus";
+import type { ArticleComplet, Auteur, AutourArticle, Categorie, ResumeArticle } from "@/types/contenus";
 import type { ArticleStrapi } from "@/types/strapi";
 import { complets, SEO, seo, VISUEL, visuel } from "./champs";
 import { adresseMedia } from "./client";
@@ -79,6 +81,20 @@ export async function lisCategories(): Promise<Categorie[]> {
   return [...trouvees.values()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 }
 
+/** Ce qui entoure un article : ses voisins dans le temps, les plus récents, et trois du même thème. */
+export async function lisAutour({ slug, categorie }: ResumeArticle): Promise<AutourArticle> {
+  const tous = await lisArticles();
+  const rang = tous.findIndex((article) => article.slug === slug);
+  const autres = tous.filter((article) => article.slug !== slug);
+  const duTheme = (article: ResumeArticle) => Boolean(categorie) && article.categorie?.slug === categorie?.slug;
+  return {
+    precedent: tous[rang + 1] ?? null,
+    suivant: tous[rang - 1] ?? null,
+    recents: autres.slice(0, 4),
+    proches: [...autres.filter(duTheme), ...autres.filter((article) => !duTheme(article))].slice(0, 3),
+  };
+}
+
 /** Un article entier, ou null si l'adresse ne correspond à rien. */
 export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
   // La liste d'abord : une adresse inventée ne fait pas de question de plus à Strapi
@@ -88,8 +104,13 @@ export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
   const article = articlesLocaux.find((un) => un.slug === slug);
   const fiches = await lisFiches<ArticleStrapi>("articles", {
     filters: { slug: { $eq: slug } },
-    fields: ["titre", "slug", "datePublication", "contenu"],
-    populate: { image: VISUEL, categorie: { fields: ["nom", "slug"] }, auteur: { fields: ["nom"] }, seo: SEO },
+    fields: ["titre", "slug", "datePublication", "contenu", "tempsLecture"],
+    populate: {
+      image: VISUEL,
+      categorie: { fields: ["nom", "slug"] },
+      auteur: { fields: ["nom", "bio", "linkedin"], populate: { photo: VISUEL } },
+      seo: SEO,
+    },
   });
   // Strapi n'a pas de champ pour ce lien : il reste dans src/content/articles.ts
   if (fiches) return fiches[0] ? { ...complet(fiches[0], await lisRedirections()), site: article?.site } : null;
@@ -99,13 +120,26 @@ export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
   const parties = complets(article.parties, "titre", "texte");
   return {
     ...resume,
-    auteur: "Emmanuel Bertrand",
+    auteur: auteurLocal(),
+    minutes: null,
     sommaire: ancres(parties.map(({ titre }) => titre)),
     texte: { chapo, parties },
     site,
     resume: chapo,
     seo: {},
   };
+}
+
+function auteur(fiche: ArticleStrapi["auteur"]): Auteur | null {
+  if (!fiche?.nom) return null;
+  const { nom, photo, bio, linkedin } = fiche;
+  return { nom, photo: visuel(photo), presentation: bio ?? "", linkedin: profilLinkedin(linkedin) };
+}
+
+/** Les articles de src/content sont tous d'Emmanuel, le premier de l'équipe. */
+function auteurLocal(): Auteur {
+  const { nom, photo, presentation = "", linkedin } = sansMentions(equipe[0]);
+  return { nom, photo: visuelLocal(photo, nom), presentation, linkedin: profilLinkedin(linkedin) };
 }
 
 /** Les 150 premiers caractères au plus, sans couper un mot. */
@@ -124,7 +158,8 @@ function complet(article: ArticleStrapi, redirections: Redirection[]): ArticleCo
 
   return {
     ...depuisStrapi(article),
-    auteur: article.auteur?.nom || null,
+    auteur: auteur(article.auteur),
+    minutes: article.tempsLecture || null,
     sommaire,
     texte: { blocs },
     resume: debut(contenu.filter((bloc) => bloc.type === "paragraph").map(texteBrut).join(" ")),

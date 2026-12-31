@@ -144,16 +144,37 @@ export interface Categorie {
   nom: string;
 }
 
+/** La personne qui signe un article. */
+export interface Auteur {
+  nom: string;
+  photo: Visuel | null;
+  /** Vide : l'article ne montre que son nom */
+  presentation: string;
+  linkedin: string;
+}
+
 /** Un article entier. Son texte est fait de blocs, ou d'un chapô et de parties. */
 export interface ArticleComplet extends ResumeArticle {
-  auteur: string | null;
+  auteur: Auteur | null;
+  /** Temps de lecture, en minutes */
+  minutes: number | null;
   sommaire: Partie[];
   texte: { blocs: BlocksContent } | { chapo: string; parties: PartieArticle[] };
-  /** Lien à la fin de l'article, à côté du bouton de rendez-vous */
+  /** Lien à la fin du texte */
   site?: LienTexte;
   /** Premières lignes : la description, quand aucune n'est saisie */
   resume: string;
   seo: ReglageSeo;
+}
+
+/** Les autres articles montrés autour d'un article. */
+export interface AutourArticle {
+  /** Celui publié juste avant, puis juste après */
+  precedent: ResumeArticle | null;
+  suivant: ResumeArticle | null;
+  recents: ResumeArticle[];
+  /** Même catégorie d'abord, puis les plus récents */
+  proches: ResumeArticle[];
 }
 
 /** Ce qu'il faut pour présenter un projet dans une liste. */

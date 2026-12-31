@@ -112,6 +112,8 @@ export interface MembreStrapi extends FicheRangee {
   poste: Texte;
   groupe: "equipe" | "partenaire";
   linkedin: Texte;
+  /** Demandée seulement pour l'auteur d'un article */
+  bio?: Texte;
   photo?: MediaStrapi | null;
 }
 
@@ -139,7 +141,8 @@ export interface ArticleStrapi extends FicheStrapi {
   seo?: SeoStrapi | null;
   /** Demandés seulement pour un article entier */
   contenu?: BlocksContent | null;
-  auteur?: { nom: string } | null;
+  auteur?: Pick<MembreStrapi, "nom" | "photo" | "linkedin" | "bio"> | null;
+  tempsLecture?: number | null;
 }
 
 /* Projets */

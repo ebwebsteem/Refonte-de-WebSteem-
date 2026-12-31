@@ -19,7 +19,7 @@ export interface ArticleLocal {
   image: string;
   chapo: string;
   parties: PartieArticle[];
-  /** Site présenté par l'article : lien à la fin, à côté du bouton de rendez-vous */
+  /** Site présenté par l'article : lien à la fin du texte */
   site?: LienTexte;
 }
 
