@@ -98,6 +98,8 @@ export interface Membre {
   nom: string;
   role: string;
   photo: Visuel | null;
+  /** Adresse de son profil LinkedIn, ou vide */
+  linkedin: string;
 }
 
 export interface Equipe {

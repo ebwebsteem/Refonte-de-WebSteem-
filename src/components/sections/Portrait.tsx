@@ -3,6 +3,7 @@ import { tailles } from "@/lib/tailles";
 import { Colonnes } from "../ui/Colonnes";
 import { Lien } from "../ui/Lien";
 import lienCommun from "../ui/Lien.module.css";
+import { LienLinkedin, MarqueLinkedin } from "../ui/LienLinkedin";
 import { Photo } from "../ui/Photo";
 import { Section } from "../ui/Section";
 import texteCommun from "../ui/texte.module.css";
@@ -24,7 +25,13 @@ export function Portrait({ personne, texte, note, action, film, lien }: Props) {
   return (
     <Section ton="brume">
       <Colonnes>
-        {personne.photo && <Photo image={personne.photo} ratio={1} sizes={tailles(460, "(max-width: 900px) 90vw")} />}
+        {personne.photo && (
+          <LienLinkedin personne={personne}>
+            <Photo image={personne.photo} ratio={1} sizes={tailles(460, "(max-width: 900px) 90vw")}>
+              <MarqueLinkedin personne={personne} />
+            </Photo>
+          </LienLinkedin>
+        )}
         <div>
           <h2>{personne.nom}</h2>
           {personne.role && <p className={styles.role}>{personne.role}</p>}

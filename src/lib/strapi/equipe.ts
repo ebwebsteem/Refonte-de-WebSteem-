@@ -2,6 +2,7 @@
 import "server-only";
 import * as local from "@/content/equipe";
 import { pageEquipe } from "@/content/pages/equipe";
+import { profilLinkedin } from "@/lib/linkedin";
 import { visuelLocal } from "@/lib/visuels";
 import type { Equipe, Membre, PageEquipe } from "@/types/contenus";
 import type { MembreStrapi, PageEquipeStrapi } from "@/types/strapi";
@@ -14,7 +15,7 @@ const GERANT = "Emmanuel Bertrand";
 
 export async function lisEquipe(): Promise<Equipe> {
   const fiches = await lisFiches<MembreStrapi>("team-members", {
-    fields: ["nom", "poste", "groupe", "ordre"],
+    fields: ["nom", "poste", "groupe", "ordre", "linkedin"],
     populate: { photo: VISUEL },
   });
   const groupe = (nom: MembreStrapi["groupe"]) =>
@@ -28,12 +29,16 @@ export async function lisEquipe(): Promise<Equipe> {
   };
 }
 
-function depuisStrapi({ documentId, nom, poste, photo }: MembreStrapi): Membre {
-  return { id: documentId, nom, role: poste ?? "", photo: visuel(photo) };
+function depuisStrapi({ documentId, nom, poste, photo, linkedin }: MembreStrapi): Membre {
+  return { id: documentId, nom, role: poste ?? "", photo: visuel(photo), linkedin: profilLinkedin(linkedin) };
 }
 
 function locaux(gens: local.Membre[]): Membre[] {
-  return complets(sansMentions(gens), "nom").map((membre) => ({ ...membre, photo: visuelLocal(membre.photo, membre.nom) }));
+  return complets(sansMentions(gens), "nom").map((membre) => ({
+    ...membre,
+    photo: visuelLocal(membre.photo, membre.nom),
+    linkedin: profilLinkedin(membre.linkedin),
+  }));
 }
 
 /** Retrouve des personnes par leur identifiant, dans l'ordre demandé. */

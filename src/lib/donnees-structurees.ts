@@ -183,6 +183,7 @@ export function personnes(nom: string, gens: Membre[], lien: "worksFor" | "affil
       name: m.nom,
       jobTitle: m.role || undefined,
       image: m.photo ? adresseImage(m.photo.src) : undefined,
+      sameAs: m.linkedin || undefined,
       [lien]: agenceCitee,
     })),
   );

@@ -111,6 +111,7 @@ export interface MembreStrapi extends FicheRangee {
   nom: string;
   poste: Texte;
   groupe: "equipe" | "partenaire";
+  linkedin: Texte;
   photo?: MediaStrapi | null;
 }
 

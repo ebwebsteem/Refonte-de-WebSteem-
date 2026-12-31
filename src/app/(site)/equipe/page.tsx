@@ -45,8 +45,8 @@ export default async function PageEquipe() {
           lien={ouvert({ texte: page.gerant.bouton, href: rendezVous.href })}
         />
       )}
-      <Gens titre={page.titreEquipe} gens={agence.filter((membre) => membre !== gerant)} colonnes="trois" />
-      <Gens titre={page.titrePartenaires} gens={partenaires} colle />
+      <Gens titre={page.titreEquipe} gens={agence.filter((membre) => membre !== gerant)} colonnes="trois" profils />
+      <Gens titre={page.titrePartenaires} gens={partenaires} colle profils />
     </Page>
   );
 }

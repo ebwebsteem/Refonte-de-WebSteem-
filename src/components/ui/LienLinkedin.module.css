@@ -1,0 +1,44 @@
+.lien {
+  /* La photo ne grossit pas : le voile suffit */
+  --zoom: 1;
+  display: block;
+  text-decoration: none;
+}
+
+/* Le voile des projets, en plus léger */
+.voile {
+  position: absolute;
+  inset: 0;
+  background: rgb(37 53 138 / 0.42);
+  clip-path: polygon(-60% 0, -1% 0, -46% 100%, -60% 100%);
+  transition: clip-path 460ms cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+.lien:focus-visible .voile {
+  clip-path: polygon(-60% 0, 147% 0, 102% 100%, -60% 100%);
+}
+
+@media (hover: hover) {
+  .lien:hover .voile {
+    clip-path: polygon(-60% 0, 147% 0, 102% 100%, -60% 100%);
+  }
+}
+
+/* La pastille suit la taille de la photo : sur une petite, elle reste loin du visage */
+.logo {
+  position: absolute;
+  right: clamp(6px, 4%, 0.75rem);
+  bottom: clamp(6px, 4%, 0.75rem);
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 14%, 2.25rem);
+  aspect-ratio: 1;
+  background: var(--bleu);
+  border-radius: 50%;
+}
+
+.logo svg {
+  width: 56%;
+  height: 56%;
+  fill: var(--blanc);
+}
