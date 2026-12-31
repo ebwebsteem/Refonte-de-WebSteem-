@@ -17,8 +17,8 @@ export interface PageLegale {
   misAJour: string;
   /**
    * Le texte entier. « ## » ouvre une partie, « - » une ligne de liste,
-   * [texte](adresse) fait un lien, [À CONFIRMER] est surligné et une ligne
-   * marquée [À FOURNIR] ne s'affiche pas.
+   * [texte](adresse) fait un lien. Les mentions entre crochets, comme
+   * [À CONFIRMER], ne s'affichent pas (src/lib/strapi/mentions.ts).
    */
   texte: string;
 }

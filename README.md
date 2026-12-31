@@ -28,6 +28,7 @@ Au 30 décembre 2026.
 - [ ] Pilote `mysql2` pour MariaDB (PR #12)
 - [ ] Préproduction, puis mise en ligne
 - [ ] Remplacer les photos trop petites et compléter les mentions `[À FOURNIR]`, que le site n'affiche pas
+- [ ] Faire confirmer par Emmanuel avant la mise en ligne : la messagerie qui reçoit les demandes et la durée de conservation des données
 
 ## Installer le projet
 
@@ -87,6 +88,7 @@ npm run develop            # http://localhost:1337/admin
   - Un point de liste sans texte ne s'affiche pas, ni son titre. Une section dont tous les points sont masqués disparaît en entier.
   - Un projet, un service, une offre, un article ou une personne dont le nom est à fournir ne s'affiche pas.
   - Dès que la mention est remplacée par un vrai texte et la fiche publiée, il s'affiche.
+- **Un passage à vérifier** : écrire `[À CONFIRMER]` ou `[À COMPLÉTER]` à côté, avec une précision si besoin. Seuls les crochets et leur contenu sont masqués, le texte autour reste. Une ligne qui ne contient que la mention disparaît, avec son titre s'il ne reste rien dessous.
 - **Redirections** : une page en ligne passe toujours avant une redirection.
 - **Strapi éteint** : le site garde sa dernière bonne version. Un build fait à ce moment-là prend les contenus de `src/content/`.
 

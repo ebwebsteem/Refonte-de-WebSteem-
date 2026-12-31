@@ -1,5 +1,5 @@
-/** Un bout de phrase : du texte, un lien, ou une mention [À CONFIRMER]. */
-export type Morceau = string | { texte: string; href: string } | { manque: string };
+/** Un bout de phrase : du texte ou un lien. */
+export type Morceau = string | { texte: string; href: string };
 
 export type Bloc = { paragraphe: Morceau[] } | { liste: Morceau[][] };
 
@@ -8,16 +8,16 @@ export interface PartieLegale {
   blocs: Bloc[];
 }
 
-/** [texte](adresse), ou une mention entre crochets qui commence par « À ». */
-const SPECIAL = /\[([^\]]+)\]\(([^)]+)\)|(\[À [^\]]+\])/g;
+/** [texte](adresse) */
+const LIEN = /\[([^\]]+)\]\(([^)]+)\)/g;
 
 function morceaux(ligne: string): Morceau[] {
   const liste: Morceau[] = [];
   let fin = 0;
-  for (const trouve of ligne.matchAll(SPECIAL)) {
-    const [tout, texte, href, manque] = trouve;
+  for (const trouve of ligne.matchAll(LIEN)) {
+    const [tout, texte, href] = trouve;
     if (trouve.index > fin) liste.push(ligne.slice(fin, trouve.index));
-    liste.push(manque ? { manque } : { texte, href });
+    liste.push({ texte, href });
     fin = trouve.index + tout.length;
   }
   if (fin < ligne.length) liste.push(ligne.slice(fin));

@@ -51,13 +51,6 @@ function BlocLegal({ bloc }: { bloc: Bloc }) {
 
 function enLigne(morceau: Morceau, i: number) {
   if (typeof morceau === "string") return insecables(morceau);
-  if ("manque" in morceau) {
-    return (
-      <mark key={i} className={styles.manque}>
-        {insecables(morceau.manque)}
-      </mark>
-    );
-  }
   // Une page du site s'ouvre sans rechargement ; un autre site, un téléphone ou un e-mail, non
   const Balise = morceau.href.startsWith("/") ? Link : "a";
   return (

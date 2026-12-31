@@ -16,9 +16,3 @@ ul.liste {
 .lien {
   overflow-wrap: anywhere;
 }
-
-.manque {
-  padding: 1px 0.375rem;
-  background: #ffd2b5;
-  color: var(--encre);
-}
