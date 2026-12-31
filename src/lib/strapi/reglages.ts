@@ -7,9 +7,10 @@ import { video } from "@/content/video";
 import { visuelLocal } from "@/lib/visuels";
 import type { Reglages, Video } from "@/types/contenus";
 import type { ReglagesStrapi } from "@/types/strapi";
-import { VISUEL, visuel } from "./champs";
+import { complets, VISUEL, visuel } from "./champs";
 import { cheminMedia } from "./client";
 import { lisUnique } from "./lecture";
+import { sansMentions } from "./mentions";
 
 export async function lisReglages(): Promise<Reglages> {
   const fiche = await lisUnique<ReglagesStrapi>("reglages", {
@@ -19,7 +20,7 @@ export async function lisReglages(): Promise<Reglages> {
       imagePartage: VISUEL,
     },
   });
-  return fiche === undefined ? local : depuisStrapi(fiche ?? {});
+  return fiche === undefined ? depuisLocal() : depuisStrapi(fiche ?? {});
 }
 
 function depuisStrapi(fiche: Partial<ReglagesStrapi>): Reglages {
@@ -28,7 +29,7 @@ function depuisStrapi(fiche: Partial<ReglagesStrapi>): Reglages {
     description: fiche.description ?? "",
     email: fiche.email ?? "",
     telephone: telephone(fiche.telephone),
-    bureaux: (fiche.bureaux ?? []).map(({ ville, departement, rue, codePostal }) => ({
+    bureaux: complets(fiche.bureaux ?? [], "ville").map(({ ville, departement, rue, codePostal }) => ({
       ville,
       departement: departement ?? "",
       rue: rue ?? "",
@@ -48,29 +49,33 @@ function depuisStrapi(fiche: Partial<ReglagesStrapi>): Reglages {
   };
 }
 
-const local: Reglages = {
-  titre: site.titre,
-  description: site.description,
-  email: site.email,
-  telephone: telephone(site.telephone.texte),
-  bureaux: site.bureaux,
-  tva: site.tva,
-  depuis: site.depuis,
-  reseaux: reseauxSociaux,
-  video: {
-    youtube: video.youtube,
-    fichier: video.fichier,
-    titre: video.titre,
-    miseEnLigne: video.miseEnLigne,
-    minutes: video.minutes,
-    image: visuelLocal(video.vignette.image),
-    action: video.vignette.action,
-    actionCourte: video.vignette.actionCourte,
-  },
-  partage: { src: "/images/partage.png", alt: site.titre, largeur: 1200, hauteur: 630 },
-  accesIa,
-  fin: { texte: prochain.texte, lien: prochain.lien.texte },
-};
+function depuisLocal(): Reglages {
+  const { titre, description, email, telephone: numero, bureaux, tva, depuis } = sansMentions(site);
+  const { vignette, ...film } = sansMentions(video);
+  const { texte, lien } = sansMentions(prochain);
+  return {
+    titre: titre || site.nom,
+    description,
+    email,
+    telephone: telephone(numero.texte),
+    bureaux: complets(bureaux, "ville"),
+    tva,
+    depuis,
+    reseaux: complets(sansMentions(reseauxSociaux), "href"),
+    video:
+      film.youtube || film.fichier
+        ? {
+            ...film,
+            image: visuelLocal(vignette.image),
+            action: vignette.action,
+            actionCourte: vignette.actionCourte || vignette.action,
+          }
+        : null,
+    partage: { src: "/images/partage.png", alt: titre, largeur: 1200, hauteur: 630 },
+    accesIa,
+    fin: { texte, lien: lien.texte },
+  };
+}
 
 /** « 06 78 28 19 27 » → aussi « +33 (0)6 78 28 19 27 » et « tel:+33678281927 ». */
 function telephone(champ: string | null | undefined): Reglages["telephone"] {

@@ -16,9 +16,9 @@ type Props = {
   children?: React.ReactNode;
 };
 
-/** Un titre à gauche et la liste détaillée à droite. */
+/** Un titre à gauche et la liste détaillée à droite. Sans aucun point, toute la section disparaît. */
 export function ListePoints({ titre, points, image, colle, children }: Props) {
-  if (points.length === 0 && !image && !children) return null;
+  if (points.length === 0) return null;
   return (
     <Section colle={colle}>
       <Colonnes>
@@ -29,7 +29,7 @@ export function ListePoints({ titre, points, image, colle, children }: Props) {
           )}
         </div>
         <div>
-          {points.length > 0 && <Lignes points={points} />}
+          <Lignes points={points} />
           {children}
         </div>
       </Colonnes>

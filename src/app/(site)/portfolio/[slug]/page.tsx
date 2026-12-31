@@ -46,7 +46,7 @@ export default async function PageProjet({ params }: Props) {
     lisTextes("/portfolio"),
   ]);
   const projet = projets.find(({ id }) => id === slug) ?? (await introuvable(`/portfolio/${slug}`));
-  const { id, nom, titre, intro, manque, faits, captures, suivi } = projet;
+  const { id, nom, titre, intro, faits, captures, suivi } = projet;
   const avis = tousLesAvis.find((a) => a.projet === id);
   const suivant = projets[(projets.indexOf(projet) + 1) % projets.length];
 
@@ -58,7 +58,7 @@ export default async function PageProjet({ params }: Props) {
       ]}
     >
       <PhotoPleine projet={projet} />
-      <PresentationProjet titre={titre} intro={intro} manque={manque} faits={faits} />
+      <PresentationProjet titre={titre} intro={intro} faits={faits} />
       {captures.length > 0 && <Captures captures={captures} />}
       {suivi ? (
         <SuiviProjet {...suivi} avis={avis} colle={captures.length === 0} />

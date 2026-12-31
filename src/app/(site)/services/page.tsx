@@ -24,7 +24,7 @@ export default async function PageServices() {
       <TitrePage titre={page.titre} intro={page.intro} />
       {page.familles.map(({ titre, texte, image, services }, rang) => (
         <FamilleServices
-          key={titre}
+          key={rang}
           titre={titre}
           texte={texte}
           image={image}

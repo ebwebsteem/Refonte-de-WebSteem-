@@ -75,7 +75,7 @@ export function OeufCache({ rang }: { rang: number }) {
 /** Message qui compte les œufs trouvés, lu aussi à voix haute. */
 export function Panier() {
   const { trouves, message } = useChasse();
-  const { compte, reste, bravo, recompense } = fetes.chasse;
+  const { compte, reste, bravo } = fetes.chasse;
   const total = CACHETTES.length;
   const fini = trouves.length === total;
   return (
@@ -83,7 +83,7 @@ export function Panier() {
       {trouves.length > 0 && (
         <>
           <b>{fini ? bravo : compte(trouves.length, total)}</b>
-          {fini ? recompense : reste(total - trouves.length)}
+          {!fini && reste(total - trouves.length)}
         </>
       )}
     </div>

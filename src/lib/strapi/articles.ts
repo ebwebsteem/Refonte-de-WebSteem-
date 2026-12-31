@@ -1,6 +1,6 @@
 /** Articles du blog. */
 import "server-only";
-import { articlesLocaux, type ArticleLocal } from "@/content/articles";
+import * as local from "@/content/articles";
 import { ancres } from "@/lib/ancres";
 import { miseEnForme, texteBrut } from "@/lib/blocs";
 import { dateEnFrancais } from "@/lib/dates";
@@ -8,10 +8,13 @@ import { nouvelleAdresse, type Redirection } from "@/lib/redirections";
 import { visuelLocal } from "@/lib/visuels";
 import type { ArticleComplet, Categorie, ResumeArticle } from "@/types/contenus";
 import type { ArticleStrapi } from "@/types/strapi";
-import { SEO, seo, VISUEL, visuel } from "./champs";
+import { complets, SEO, seo, VISUEL, visuel } from "./champs";
 import { adresseMedia } from "./client";
 import { lisFiches, type Question } from "./lecture";
+import { sansMentions } from "./mentions";
 import { lisRedirections } from "./redirections";
+
+const articlesLocaux = sansMentions(local.articlesLocaux);
 
 /** Nombre d'articles par page de la liste. */
 const PAR_PAGE = 9;
@@ -30,12 +33,12 @@ function depuisStrapi({ slug, titre, datePublication, image, categorie, seo }: A
     date: datePublication && dateEnFrancais(datePublication),
     publieLe: datePublication,
     image: visuel(image),
-    categorie: categorie ? { slug: categorie.slug, nom: categorie.nom } : null,
+    categorie: categorie?.nom ? { slug: categorie.slug, nom: categorie.nom } : null,
     masquer: Boolean(seo?.masquer),
   };
 }
 
-function depuisLocal({ slug, titre, date, image }: ArticleLocal): ResumeArticle {
+function depuisLocal({ slug, titre, date, image }: local.ArticleLocal): ResumeArticle {
   return {
     slug,
     titre,
@@ -50,13 +53,13 @@ function depuisLocal({ slug, titre, date, image }: ArticleLocal): ResumeArticle 
 /** Tous les articles en ligne, du plus récent au plus ancien. */
 export async function lisArticles(): Promise<ResumeArticle[]> {
   const fiches = await lisFiches<ArticleStrapi>("articles", RESUME);
-  return fiches ? fiches.map(depuisStrapi) : articlesLocaux.map(depuisLocal);
+  return fiches ? complets(fiches, "titre").map(depuisStrapi) : complets(articlesLocaux, "titre").map(depuisLocal);
 }
 
 /** Les articles montrés sur l'accueil : les plus récents. */
 export async function lisDerniersArticles(nombre: number): Promise<ResumeArticle[]> {
   const fiches = await lisFiches<ArticleStrapi>("articles", RESUME);
-  if (fiches) return fiches.map(depuisStrapi).slice(0, nombre);
+  if (fiches) return complets(fiches, "titre").map(depuisStrapi).slice(0, nombre);
   // Dans src/content, le premier article présente Cap Croissance, déjà montrée juste au-dessus
   return articlesLocaux.slice(1, 1 + nombre).map(depuisLocal);
 }
@@ -82,17 +85,18 @@ export async function lisArticle(slug: string): Promise<ArticleComplet | null> {
   const resume = (await lisArticles()).find((article) => article.slug === slug);
   if (!resume) return null;
 
-  const local = articlesLocaux.find((article) => article.slug === slug);
+  const article = articlesLocaux.find((un) => un.slug === slug);
   const fiches = await lisFiches<ArticleStrapi>("articles", {
     filters: { slug: { $eq: slug } },
     fields: ["titre", "slug", "datePublication", "contenu"],
     populate: { image: VISUEL, categorie: { fields: ["nom", "slug"] }, auteur: { fields: ["nom"] }, seo: SEO },
   });
   // Strapi n'a pas de champ pour ce lien : il reste dans src/content/articles.ts
-  if (fiches) return fiches[0] ? { ...complet(fiches[0], await lisRedirections()), site: local?.site } : null;
-  if (!local) return null;
+  if (fiches) return fiches[0] ? { ...complet(fiches[0], await lisRedirections()), site: article?.site } : null;
+  if (!article) return null;
 
-  const { chapo, parties, site } = local;
+  const { chapo, site } = article;
+  const parties = complets(article.parties, "titre", "texte");
   return {
     ...resume,
     auteur: "Emmanuel Bertrand",
@@ -120,7 +124,7 @@ function complet(article: ArticleStrapi, redirections: Redirection[]): ArticleCo
 
   return {
     ...depuisStrapi(article),
-    auteur: article.auteur?.nom ?? null,
+    auteur: article.auteur?.nom || null,
     sommaire,
     texte: { blocs },
     resume: debut(contenu.filter((bloc) => bloc.type === "paragraph").map(texteBrut).join(" ")),

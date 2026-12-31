@@ -4,13 +4,13 @@ import { offres as offresLocales } from "@/content/offres";
 import { pageOffre } from "@/content/pages/offre";
 import { pageService } from "@/content/pages/service";
 import { pageServices } from "@/content/pages/services";
-import { reglagesSeo } from "@/content/seo";
 import { services as servicesLocaux, type Service as ServiceLocal } from "@/content/services";
 import { visuelLocal } from "@/lib/visuels";
 import type { PageServices, Service } from "@/types/contenus";
 import type { PageServicesStrapi, ServiceStrapi } from "@/types/strapi";
-import { points, rangees, SEO, seo, VISUEL, visuel } from "./champs";
+import { complets, points, rangees, SEO, seo, seoLocal, VISUEL, visuel } from "./champs";
 import { lisFiches, lisUnique } from "./lecture";
+import { sansMentions } from "./mentions";
 
 /** Tous les services en ligne, dans l'ordre choisi. */
 export async function lisServices(): Promise<Service[]> {
@@ -23,7 +23,8 @@ export async function lisServices(): Promise<Service[]> {
       seo: SEO,
     },
   });
-  return fiches ? rangees(fiches).map(depuisStrapi) : servicesLocaux.map(depuisLocal);
+  if (fiches) return rangees(complets(fiches, "nom")).map(depuisStrapi);
+  return complets(sansMentions(servicesLocaux), "nom").map(depuisLocal);
 }
 
 function depuisStrapi(fiche: ServiceStrapi): Service {
@@ -32,7 +33,7 @@ function depuisStrapi(fiche: ServiceStrapi): Service {
     nom: fiche.nom,
     nomCourt: fiche.nomCourt || fiche.nom,
     resume: fiche.descriptionCourte ?? "",
-    titre: fiche.titre,
+    titre: fiche.titre || fiche.nom,
     intro: fiche.intro ?? "",
     points: points(fiche.points),
     equipe: fiche.equipe.map(({ documentId }) => documentId),
@@ -43,7 +44,14 @@ function depuisStrapi(fiche: ServiceStrapi): Service {
 }
 
 function depuisLocal(service: ServiceLocal): Service {
-  return { ...service, image: visuelLocal(service.image), seo: reglagesSeo[`/services/${service.id}`] ?? {} };
+  return {
+    ...service,
+    nomCourt: service.nomCourt || service.nom,
+    titre: service.titre || service.nom,
+    points: points(service.points),
+    image: visuelLocal(service.image),
+    seo: seoLocal(`/services/${service.id}`),
+  };
 }
 
 /** La page /services, ou null si elle n'est pas publiée. */
@@ -87,10 +95,10 @@ export async function lisPageServices(): Promise<PageServices | null> {
 }
 
 function pageLocale(parId: (ids: string[]) => Service[]): PageServices {
-  const { nom, titre, intro, familles, offres } = pageServices;
+  const { nom, titre, intro, familles, offres } = sansMentions(pageServices);
   // Les titres communs sont les mêmes pour tous les services et toutes les offres
-  const service = pageService(servicesLocaux[0]);
-  const offre = pageOffre(offresLocales[0]);
+  const service = sansMentions(pageService(servicesLocaux[0]));
+  const offre = sansMentions(pageOffre(offresLocales[0]));
   return {
     nom,
     titre,
@@ -109,6 +117,6 @@ function pageLocale(parId: (ids: string[]) => Service[]): PageServices {
       fin: service.fin.titre,
     },
     titresOffre: { points: offre.points.titre, fin: offre.fin.titre },
-    seo: reglagesSeo["/services"] ?? {},
+    seo: seoLocal("/services"),
   };
 }

@@ -4,8 +4,9 @@ import { groupesPartenaires } from "@/content/partenaires";
 import { pied } from "@/content/pied";
 import type { Pied } from "@/types/contenus";
 import type { PiedStrapi } from "@/types/strapi";
-import { VISUEL, visuel } from "./champs";
+import { complets, VISUEL, visuel } from "./champs";
 import { lisUnique } from "./lecture";
+import { sansMentions } from "./mentions";
 
 /** Hauteur d'un logo quand Emmanuel n'en choisit pas : celle de la plupart des autres. */
 const HAUTEUR = 50;
@@ -26,7 +27,7 @@ function depuisStrapi(fiche: Partial<PiedStrapi>): Pied {
     reseaux: fiche.reseauxTitre ?? "",
     partenaires: (fiche.partenaires ?? []).map(({ titre, logos, noteTitre, noteTexte }) => ({
       titre,
-      logos: logos.flatMap(({ nom, adresse, image, hauteur }) => {
+      logos: complets(logos, "nom").flatMap(({ nom, adresse, image, hauteur }) => {
         const logo = visuel(image);
         return logo ? { nom, href: adresse ?? "", image: logo, affichage: hauteur ?? HAUTEUR } : [];
       }),
@@ -35,7 +36,7 @@ function depuisStrapi(fiche: Partial<PiedStrapi>): Pied {
   };
 }
 
-const local: Pied = {
+const local: Pied = sansMentions({
   presentation: pied.presentation,
   question: pied.question,
   contact: pied.contact.texte,
@@ -43,7 +44,7 @@ const local: Pied = {
   reseaux: pied.reseaux,
   partenaires: groupesPartenaires.map(({ titre, logos, note }) => ({
     titre,
-    logos: logos.map(({ nom, href, image, largeur, hauteur, affichage }) => ({
+    logos: complets(logos, "nom").map(({ nom, href, image, largeur, hauteur, affichage }) => ({
       nom,
       href,
       image: { src: image, alt: nom, largeur, hauteur },
@@ -51,4 +52,4 @@ const local: Pied = {
     })),
     note: note ?? null,
   })),
-};
+});

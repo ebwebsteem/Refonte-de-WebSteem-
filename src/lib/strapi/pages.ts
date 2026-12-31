@@ -7,14 +7,14 @@ import { pagePlan } from "@/content/pages/plan";
 import { pageProjets } from "@/content/pages/projets";
 import { pageReferences } from "@/content/pages/references";
 import { pageRendezVous } from "@/content/pages/rendez-vous";
-import { reglagesSeo } from "@/content/seo";
 import type { LienTexte, TextesPage } from "@/types/contenus";
 import type { PageStrapi } from "@/types/strapi";
-import { lien, SEO, seo } from "./champs";
+import { lien, SEO, seo, seoLocal } from "./champs";
 import { lisFiches } from "./lecture";
+import { sansMentions } from "./mentions";
 
 /** Ces mêmes textes dans src/content. Leurs adresses sont celles des pages qui existent. */
-const locaux: Record<string, TexteLocal> = {
+const locaux = sansMentions<Record<string, TexteLocal>>({
   "/portfolio": pageProjets,
   "/references": { ...pageReferences, titreSection: pageReferences.avis.titre, encadre: pageReferences.fin },
   "/blog": pageBlog,
@@ -25,7 +25,7 @@ const locaux: Record<string, TexteLocal> = {
   },
   "/rendez-vous": pageRendezVous,
   "/plan-du-site": { ...pagePlan, titre: pagePlan.nom },
-};
+});
 
 interface TexteLocal {
   nom: string;
@@ -52,7 +52,8 @@ export async function lisTextes(adresse: string): Promise<TextesPage | undefined
 }
 
 function depuisStrapi(fiche: PageStrapi): TextesPage {
-  const { nom, adresse, titre, intro, titreSection, encadre } = fiche;
+  const { adresse, titre, intro, titreSection, encadre } = fiche;
+  const nom = fiche.nom || locaux[adresse].nom;
   return {
     adresse,
     nom,
@@ -69,10 +70,10 @@ function depuisLocal(adresse: string): TextesPage {
   return {
     adresse,
     nom,
-    titre,
+    titre: titre || nom,
     intro,
     titreSection,
     encadre: { titre: encadre?.titre ?? "", texte: encadre?.texte ?? "", lien: encadre?.lien ?? null },
-    seo: { metaDescription: description, ...reglagesSeo[adresse] },
+    seo: { metaDescription: description, ...seoLocal(adresse) },
   };
 }

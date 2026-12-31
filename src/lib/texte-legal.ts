@@ -1,4 +1,4 @@
-/** Un bout de phrase : du texte, un lien, ou une mention [À FOURNIR]. */
+/** Un bout de phrase : du texte, un lien, ou une mention [À CONFIRMER]. */
 export type Morceau = string | { texte: string; href: string } | { manque: string };
 
 export type Bloc = { paragraphe: Morceau[] } | { liste: Morceau[][] };
@@ -24,7 +24,7 @@ function morceaux(ligne: string): Morceau[] {
   return liste;
 }
 
-/** Découpe le texte d'une page légale en parties. L'écriture attendue est décrite dans src/content/types.ts. */
+/** Découpe le texte d'une page légale en parties. Un titre sans texte est passé. L'écriture attendue est décrite dans src/content/types.ts. */
 export function partiesLegales(texte: string): PartieLegale[] {
   return texte
     .split(/^## /m)
@@ -39,5 +39,6 @@ export function partiesLegales(texte: string): PartieLegale[] {
             : { paragraphe: morceaux(bloc) },
         ),
       };
-    });
+    })
+    .filter(({ titre, blocs }) => titre && blocs.length > 0);
 }

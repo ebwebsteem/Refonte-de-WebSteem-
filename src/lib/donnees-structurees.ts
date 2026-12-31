@@ -188,8 +188,10 @@ export function personnes(nom: string, gens: Membre[], lien: "worksFor" | "affil
   );
 }
 
-export function questionsReponses(questions: Question[]): Donnee {
-  return {
+/** Les questions et leurs réponses, quand il y en a. */
+export function questionsReponses(questions: Question[]): Donnee[] {
+  if (questions.length === 0) return [];
+  const page = {
     "@type": "FAQPage",
     mainEntity: questions.map(({ question, reponse }) => ({
       "@type": "Question",
@@ -197,6 +199,7 @@ export function questionsReponses(questions: Question[]): Donnee {
       acceptedAnswer: { "@type": "Answer", text: reponse },
     })),
   };
+  return [page];
 }
 
 export function article({ slug, titre, resume, publieLe, auteur, image }: ArticleComplet): Donnee {

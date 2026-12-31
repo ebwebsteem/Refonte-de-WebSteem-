@@ -41,13 +41,8 @@ export async function CorpsArticle({ article: { sommaire, texte, site }, textes 
             <h2 key={sommaire[i].id} id={sommaire[i].id} tabIndex={-1}>
               {partie.titre}
             </h2>,
-            <p key={`${sommaire[i].id}-texte`} className={partie.texte ? undefined : texteCommun.aFournir}>
-              {partie.texte ?? textes.suite}
-            </p>,
+            <p key={`${sommaire[i].id}-texte`}>{partie.texte}</p>,
           ])}
-          {texte.parties.length === 0 && (
-            <p className={`${texteCommun.aFournir} ${styles.manque}`}>{textes.texte}</p>
-          )}
         </>
       )}
       <p className={`${texteCommun.gestes} ${styles.gestes}`}>

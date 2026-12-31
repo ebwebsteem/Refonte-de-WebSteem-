@@ -3,22 +3,24 @@ import "server-only";
 import { cgv } from "@/content/legales/cgv";
 import { mentionsLegales } from "@/content/legales/mentions-legales";
 import { confidentialite } from "@/content/legales/politique-de-confidentialite";
-import { reglagesSeo } from "@/content/seo";
 import type { PageLegale } from "@/types/contenus";
 import type { PageLegaleStrapi } from "@/types/strapi";
-import { SEO, seo } from "./champs";
+import { SEO, seo, seoLocal } from "./champs";
 import { lisFiches } from "./lecture";
+import { sansMentions } from "./mentions";
 
-const locales = [mentionsLegales, cgv, confidentialite];
+const locales = sansMentions([mentionsLegales, cgv, confidentialite]);
+/** Le nom habituel de chaque page. Ses adresses sont celles des pages qui existent. */
+const noms = Object.fromEntries(locales.map(({ adresse, nom }) => [adresse, nom]));
 
 /** Les pages légales en ligne. */
 export async function lisPagesLegales(): Promise<PageLegale[]> {
   const fiches = await lisFiches<PageLegaleStrapi>("pages-legales", { populate: { seo: SEO } });
-  if (!fiches) return locales.map((page) => ({ ...page, seo: reglagesSeo[page.adresse] ?? {} }));
+  if (!fiches) return locales.map((page) => ({ ...page, seo: seoLocal(page.adresse) }));
   return fiches
-    .filter(({ adresse }) => locales.some((page) => page.adresse === adresse))
+    .filter(({ adresse }) => adresse in noms)
     .map((fiche) => ({
-      nom: fiche.nom,
+      nom: fiche.nom || noms[fiche.adresse],
       adresse: fiche.adresse,
       misAJour: fiche.misAJour ?? "",
       texte: fiche.texte ?? "",

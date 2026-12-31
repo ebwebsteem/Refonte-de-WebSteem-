@@ -1,23 +1,25 @@
 /** Offres prêtes à démarrer. */
 import "server-only";
 import { offres as offresLocales } from "@/content/offres";
-import { reglagesSeo } from "@/content/seo";
 import type { Offre } from "@/types/contenus";
 import type { OffreStrapi } from "@/types/strapi";
-import { lien, points, rangees, SEO, seo } from "./champs";
+import { complets, lien, points, rangees, SEO, seo, seoLocal } from "./champs";
 import { lisFiches } from "./lecture";
+import { sansMentions } from "./mentions";
 
 /** Toutes les offres en ligne, dans l'ordre choisi. */
 export async function lisOffres(): Promise<Offre[]> {
   const fiches = await lisFiches<OffreStrapi>("offres", {
     populate: { points: true, site: true, lien: true, seo: SEO },
   });
-  if (fiches) return rangees(fiches).map(depuisStrapi);
-  return offresLocales.map((offre) => ({
+  if (fiches) return rangees(complets(fiches, "nom")).map(depuisStrapi);
+  return complets(sansMentions(offresLocales), "nom").map((offre) => ({
     ...offre,
+    titre: offre.titre || offre.nom,
+    points: points(offre.points),
     site: offre.site ?? null,
     lien: offre.lien ?? null,
-    seo: reglagesSeo[`/offres/${offre.id}`] ?? {},
+    seo: seoLocal(`/offres/${offre.id}`),
   }));
 }
 

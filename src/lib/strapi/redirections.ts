@@ -4,15 +4,21 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { redirections as locales } from "@/content/redirections";
 import { nouvelleAdresse, type Redirection } from "@/lib/redirections";
 import type { RedirectionStrapi } from "@/types/strapi";
+import { complets } from "./champs";
 import { interroge } from "./client";
 import { lisFiches, secoursPermis } from "./lecture";
 
 export async function lisRedirections(): Promise<Redirection[]> {
   const fiches = await lisFiches<RedirectionStrapi>("redirections");
-  return fiches ? fiches.map(enPaire) : Object.entries(locales);
+  return fiches ? enPaires(fiches) : Object.entries(locales);
 }
 
-const enPaire = (fiche: RedirectionStrapi): Redirection => [fiche.ancienneAdresse, fiche.nouvelleAdresse];
+function enPaires(fiches: RedirectionStrapi[]): Redirection[] {
+  return complets(fiches, "ancienneAdresse", "nouvelleAdresse").map((fiche) => [
+    fiche.ancienneAdresse,
+    fiche.nouvelleAdresse,
+  ]);
+}
 
 /**
  * Pour une page qui n'est plus en ligne : va vers sa redirection s'il y en a
@@ -48,7 +54,7 @@ export async function lisRedirectionsProxy(): Promise<Redirection[]> {
 /** Strapi éteint : la dernière bonne liste ressert. */
 async function relis(): Promise<void> {
   try {
-    garde.liste = ((await lisFiches<RedirectionStrapi>("redirections", {}, interroge)) ?? []).map(enPaire);
+    garde.liste = enPaires((await lisFiches<RedirectionStrapi>("redirections", {}, interroge)) ?? []);
   } catch (erreur) {
     console.error("[Strapi]", erreur instanceof Error ? erreur.message : erreur);
     if (secoursPermis && garde.lueLe === 0) garde.liste = Object.entries(locales);

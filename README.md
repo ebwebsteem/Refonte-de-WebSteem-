@@ -27,7 +27,7 @@ Au 30 décembre 2026.
 - [ ] Envoi des e-mails de Strapi (mot de passe oublié)
 - [ ] Pilote `mysql2` pour MariaDB (PR #12)
 - [ ] Préproduction, puis mise en ligne
-- [ ] Remplacer les photos trop petites et compléter les mentions `[À FOURNIR]`
+- [ ] Remplacer les photos trop petites et compléter les mentions `[À FOURNIR]`, que le site n'affiche pas
 
 ## Installer le projet
 
@@ -82,6 +82,11 @@ npm run develop            # http://localhost:1337/admin
 - **Publier** suffit. Le changement est prêt en une minute environ, sans reconstruire. Le premier visiteur qui passe ensuite voit encore l'ancienne version, le suivant voit la nouvelle.
 - **Dépublier ou supprimer** une fiche la retire partout : sa page, les listes, le plan du site et `sitemap.xml`.
 - **Un champ vide** masque ce qu'il devait afficher.
+- **Un texte à compléter plus tard** : écrire `[À FOURNIR]` à sa place, avec une précision si besoin, comme `[À FOURNIR : le nom du photographe]`. C'est un pense-bête : le visiteur et Google ne le voient jamais.
+  - Le champ est traité comme un champ vide. Dans un texte de plusieurs lignes, seule la ligne qui porte la mention est masquée.
+  - Un point de liste sans texte ne s'affiche pas, ni son titre. Une section dont tous les points sont masqués disparaît en entier.
+  - Un projet, un service, une offre, un article ou une personne dont le nom est à fournir ne s'affiche pas.
+  - Dès que la mention est remplacée par un vrai texte et la fiche publiée, il s'affiche.
 - **Redirections** : une page en ligne passe toujours avant une redirection.
 - **Strapi éteint** : le site garde sa dernière bonne version. Un build fait à ce moment-là prend les contenus de `src/content/`.
 

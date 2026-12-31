@@ -24,11 +24,13 @@ export function SuiviProjet({ titre, texte, points, avis, colle }: Props) {
           {titre && <h2>{titre}</h2>}
           {texte && <p className={`${texteCommun.intro} ${styles.texte}`}>{insecables(texte)}</p>}
         </div>
-        <ul className={styles.points}>
-          {points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
+        {points.length > 0 && (
+          <ul className={styles.points}>
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </Colonnes>
       {avis && (
         <div className={styles.avis}>

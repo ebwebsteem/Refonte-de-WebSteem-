@@ -6,6 +6,7 @@
  * fichier par erreur : le jeton ne peut pas quitter le serveur.
  */
 import "server-only";
+import { sansMentions } from "./mentions";
 
 /** Adresse du back-office, sans barre oblique à la fin. */
 const STRAPI_URL = (process.env.STRAPI_URL ?? "http://localhost:1337").replace(/\/$/, "");
@@ -24,7 +25,7 @@ export class ErreurStrapi extends Error {
   }
 }
 
-/** Pose une question à Strapi, par exemple « /api/projets?sort=ordre ». */
+/** Pose une question à Strapi, par exemple « /api/projets?sort=ordre ». La réponse arrive sans ses mentions [À FOURNIR]. */
 export async function interroge<T>(adresse: string): Promise<T> {
   const jeton = process.env.STRAPI_API_TOKEN;
   let reponse: Response;
@@ -40,7 +41,7 @@ export async function interroge<T>(adresse: string): Promise<T> {
     // 401 ou 403 : jeton absent, faux ou sans droit de lecture. 400 : question mal posée.
     throw new ErreurStrapi(`Strapi a répondu ${reponse.status} à ${adresse.split("?")[0]}`, reponse.status);
   }
-  return (await reponse.json()) as T;
+  return sansMentions((await reponse.json()) as T);
 }
 
 /** Chemin d'un fichier que le navigateur lit lui-même, comme une vidéo. next.config.ts le relie à Strapi. */

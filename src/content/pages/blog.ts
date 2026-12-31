@@ -11,8 +11,5 @@ export const pageBlog = {
 export const pageArticle = {
   sommaire: "Dans cet article",
   retour: { texte: "Tous les articles", href: "/blog" },
-  /** Mentions affichées tant que le texte n'est pas repris */
-  suite: "[Suite de l’article, reprise du site actuel]",
-  texte: "[Texte de l’article, reprise du site actuel]",
   bouton: { texte: "Prendre rendez-vous avec Emmanuel", href: rendezVous.href },
 };

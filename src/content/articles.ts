@@ -7,7 +7,7 @@ import type { LienTexte } from "./types";
  */
 export interface PartieArticle {
   titre: string;
-  /** Absent : le texte reste à reprendre du site actuel */
+  /** Absent : le texte reste à reprendre du site actuel, et la partie ne s'affiche pas */
   texte?: string;
 }
 

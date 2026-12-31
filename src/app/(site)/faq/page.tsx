@@ -17,7 +17,7 @@ export default async function PageFaq() {
   const [questions, ouvert] = await Promise.all([lisQuestions(), lisLiensOuverts()]);
 
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: adresse }), questionsReponses(questions)]}>
+    <Page donnees={[filDAriane({ texte: nom, href: adresse }), ...questionsReponses(questions)]}>
       <TitrePage titre={titre} intro={intro} />
       <QuestionsFrequentes aide={{ ...encadre, lien: ouvert(encadre.lien) }} questions={questions} />
     </Page>

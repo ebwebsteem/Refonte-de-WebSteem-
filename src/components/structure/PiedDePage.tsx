@@ -104,8 +104,8 @@ export async function PiedDePage() {
 
       {groupes.length > 0 && (
         <div className={styles.partenaires}>
-          {groupes.map((groupe) => (
-            <Groupe key={groupe.titre} {...groupe} />
+          {groupes.map((groupe, rang) => (
+            <Groupe key={rang} {...groupe} />
           ))}
         </div>
       )}
@@ -126,7 +126,7 @@ export async function PiedDePage() {
 function Groupe({ titre, logos, note }: GroupePartenaires) {
   return (
     <div>
-      <h2>{titre}</h2>
+      {titre && <h2>{titre}</h2>}
       <ul>
         {logos.map(({ nom, href, image, affichage }) => {
           const logo = (

@@ -1,13 +1,13 @@
 /** Page d'accueil. */
 import "server-only";
 import { accueil, paroles } from "@/content/accueil";
-import { reglagesSeo } from "@/content/seo";
 import { visuelLocal } from "@/lib/visuels";
 import type { Accueil, Offre, Projet } from "@/types/contenus";
 import type { AccueilStrapi } from "@/types/strapi";
-import { SEO, seo, VISUEL, visuel, visuels } from "./champs";
+import { SEO, seo, seoLocal, VISUEL, visuel, visuels } from "./champs";
 import { lisLogos } from "./clients";
 import { lisUnique } from "./lecture";
+import { sansMentions } from "./mentions";
 import { lisOffres } from "./offres";
 import { projetsParId } from "./projets";
 
@@ -73,7 +73,8 @@ async function depuisStrapi(fiche: Partial<AccueilStrapi>): Promise<Accueil> {
 }
 
 async function depuisLocal(): Promise<Accueil> {
-  const { ouverture, projets, equipe, capCroissance, blog, final } = accueil;
+  const { ouverture, logos, services, projets, equipe, capCroissance, blog, final } = sansMentions(accueil);
+  const { titre, photo } = sansMentions(paroles);
   const { lien } = capCroissance;
   const choix: Projet[] = await projetsParId(projets.choix.map(({ projet }) => projet.id));
   const offre = await offreParId(lien.href.replace("/offres/", ""));
@@ -86,15 +87,15 @@ async function depuisLocal(): Promise<Accueil> {
       ecrans: ouverture.ecrans.map((ecran) => visuelLocal(ecran)),
       recit: { titre: ouverture.recit.titre, texte: ouverture.recit.texte, lien: ouverture.recit.action.texte },
     },
-    logos: await logosParId(accueil.logos.map(({ id }) => id)),
-    services: accueil.services,
+    logos: await logosParId(logos.map(({ id }) => id)),
+    services,
     projets: { titre: projets.titre, choix },
     equipe: { ...equipe, lien: equipe.lien.texte },
-    avis: { titre: paroles.titre, photo: visuelLocal(paroles.photo.src, paroles.photo.alt) },
+    avis: { titre, photo: visuelLocal(photo.src, photo.alt) },
     capCroissance: offre && { titre: capCroissance.titre, texte: capCroissance.texte, lien: lien.texte, offre },
     blog: { titre: blog.titre, lien: blog.lien.texte },
     fin: { titre: final.titre, texte: final.texte },
-    seo: reglagesSeo["/"] ?? {},
+    seo: seoLocal("/"),
   };
 }
 

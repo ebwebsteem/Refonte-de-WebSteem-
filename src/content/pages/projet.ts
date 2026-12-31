@@ -10,7 +10,7 @@ export interface Fait {
   href?: string;
 }
 
-/** Récit complet d'un projet. Un projet sans récit garde sa mention [À FOURNIR]. */
+/** Récit complet d'un projet. */
 interface Recit {
   titre: string;
   intro: string;
@@ -338,7 +338,6 @@ export function pageProjet(projet: Projet) {
     presentation: {
       titre: recit?.titre ?? projet.nom,
       intro: recit?.intro ?? `${projet.fait}.`,
-      manque: recit ? undefined : "[À FOURNIR : le besoin du client, ce qui a été fait, le résultat]",
       faits: fiche(projet, recit),
     },
     captures: recit?.captures,

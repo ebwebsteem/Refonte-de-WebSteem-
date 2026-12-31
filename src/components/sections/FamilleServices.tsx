@@ -25,7 +25,7 @@ export function FamilleServices({ titre, texte, services, image, photoAGauche }:
       <Colonnes parts="moitie">
         {photoAGauche && photo}
         <div>
-          <h2>{titre}</h2>
+          {titre && <h2>{titre}</h2>}
           {texte && <p className={`${texteCommun.intro} ${styles.texte}`}>{texte}</p>}
           {services.length > 0 && <GrandeListe lignes={services} />}
         </div>

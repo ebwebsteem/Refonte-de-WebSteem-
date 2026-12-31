@@ -2,7 +2,8 @@
  * Ce que les pages affichent. Ces types ne disent pas d'où vient un contenu :
  * src/lib/strapi le lit dans Strapi, ou dans src/content pendant un build sans Strapi.
  *
- * Un texte facultatif laissé vide vaut "" ; la page n'affiche alors pas l'élément.
+ * Un texte facultatif laissé vide, ou marqué [À FOURNIR], vaut "" ; la page n'affiche
+ * alors pas l'élément.
  */
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { PartieArticle } from "@/content/articles";
@@ -180,8 +181,6 @@ export interface Fait {
 export interface Projet extends ResumeProjet {
   titre: string;
   intro: string;
-  /** Mention affichée tant que le récit n'est pas fourni */
-  manque?: string;
   faits: Fait[];
   captures: Visuel[];
   suivi: { titre: string; texte: string; points: string[] } | null;

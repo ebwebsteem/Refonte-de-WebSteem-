@@ -1,12 +1,12 @@
 /** Page /engagements-rse. */
 import "server-only";
 import { pageEngagements } from "@/content/pages/engagements";
-import { reglagesSeo } from "@/content/seo";
 import { visuelLocal } from "@/lib/visuels";
 import type { PageEngagements } from "@/types/contenus";
 import type { PageEngagementsStrapi } from "@/types/strapi";
-import { points, SEO, seo, VISUEL, visuel } from "./champs";
+import { points, SEO, seo, seoLocal, VISUEL, visuel } from "./champs";
 import { lisUnique } from "./lecture";
+import { sansMentions } from "./mentions";
 
 /** La page, ou null si elle n'est pas publiée. */
 export async function lisPageEngagements(): Promise<PageEngagements | null> {
@@ -15,11 +15,11 @@ export async function lisPageEngagements(): Promise<PageEngagements | null> {
   });
   if (fiche === null) return null;
   if (!fiche) {
-    const { liste, ...textes } = pageEngagements;
+    const { liste, ...textes } = sansMentions(pageEngagements);
     return {
       ...textes,
-      liste: { ...liste, image: visuelLocal(liste.image) },
-      seo: reglagesSeo["/engagements-rse"] ?? {},
+      liste: { ...liste, image: visuelLocal(liste.image), points: points(liste.points) },
+      seo: seoLocal("/engagements-rse"),
     };
   }
   const nom = fiche.nom || pageEngagements.nom;
