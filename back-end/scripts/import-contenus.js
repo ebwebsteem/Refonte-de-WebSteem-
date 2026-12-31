@@ -249,14 +249,16 @@ async function importer(strapi) {
     poste: membre.role,
     photo: await image(membre.photo),
     linkedin: membre.linkedin,
+    bio: membre.presentation,
     groupe,
     ordre,
   });
   const lAgence = await fiches("team-member", equipe, ({ nom }) => ["nom", nom], personne("equipe"));
   const lesPartenaires = await fiches("team-member", partenaires, ({ nom }) => ["nom", nom], personne("partenaire"));
-  for (const { nom, linkedin } of [...equipe, ...partenaires]) {
+  for (const { nom, linkedin, presentation } of [...equipe, ...partenaires]) {
     const [documentId] = [...lAgence(nom), ...lesPartenaires(nom)];
     await completer("team-member", documentId, "linkedin", linkedin);
+    await completer("team-member", documentId, "bio", presentation);
   }
   const nomDe = (id) => [...equipe, ...partenaires].find((membre) => membre.id === id).nom;
 

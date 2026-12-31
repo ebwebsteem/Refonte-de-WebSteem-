@@ -6,6 +6,8 @@ export interface Membre {
   photo: string;
   /** Adresse complète de son profil. Absente : pas de logo LinkedIn sur sa photo */
   linkedin?: string;
+  /** Affichée sous les articles que cette personne signe */
+  presentation?: string;
 }
 
 /** Les trois personnes de l'agence. */
@@ -16,6 +18,8 @@ export const equipe: Membre[] = [
     role: "Gérant de WebSteem, webmaster",
     photo: "/images/e-emmanuel.webp",
     linkedin: "https://www.linkedin.com/in/ebertrand/",
+    presentation:
+      "Consultant, concepteur-rédacteur et chef de projet web depuis plus de 25 ans, il dirige l’agence WebSteem depuis 2020. Il pilote personnellement votre projet, du premier échange à la mise en ligne, en s’appuyant si besoin sur un réseau de partenaires de confiance.",
   },
   {
     id: "gregory",
