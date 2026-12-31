@@ -6,7 +6,6 @@ import { AvecAparte } from "@/components/ui/AvecAparte";
 import { Section } from "@/components/ui/Section";
 import { pageContact } from "@/content/pages/contact";
 import { agence, filDAriane } from "@/lib/donnees-structurees";
-import { joindre } from "@/lib/joindre";
 import { metadonneesPage } from "@/lib/page";
 import { lisEquipe } from "@/lib/strapi/equipe";
 import { lisLiensOuverts } from "@/lib/strapi/ouverture";
@@ -27,8 +26,8 @@ export default async function PageContact() {
     lisEquipe(),
     lisLiensOuverts(),
   ]);
-  const { questions, adresse: intitule, fin } = pageContact.formulaire;
-  const contact = joindre(reglages);
+  const { questions, adresse: intitule } = pageContact.formulaire;
+  const { telephone, email } = reglages;
 
   return (
     <Page donnees={[filDAriane({ texte: nom, href: adresse }), agence(reglages, pied)]}>
@@ -39,18 +38,14 @@ export default async function PageContact() {
             <Coordonnees
               personne={gerant}
               titre={encadre.titre}
-              telephone={reglages.telephone}
-              email={reglages.email}
+              telephone={telephone}
+              email={email}
               bureaux={encadre.texte}
               lien={ouvert(encadre.lien)}
             />
           }
         >
-          <FormulaireContact
-            questions={questions}
-            adresse={intitule}
-            fin={{ titre: fin.titre, texte: contact ? `${fin.texte} ${contact}.` : fin.texte }}
-          />
+          <FormulaireContact questions={questions} adresse={intitule} joindre={{ telephone, email }} />
         </AvecAparte>
       </Section>
     </Page>

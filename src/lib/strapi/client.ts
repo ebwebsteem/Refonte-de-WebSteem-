@@ -1,6 +1,7 @@
 /**
  * Appels à l'API REST de Strapi. Seul lecture.ts s'en sert : les pages ne
- * manipulent ni adresse, ni jeton.
+ * manipulent ni adresse, ni jeton. Les demandes des visiteurs, elles, partent
+ * par demandes.ts, avec leur propre jeton.
  *
  * « server-only » arrête le build si un composant du navigateur importe ce
  * fichier par erreur : le jeton ne peut pas quitter le serveur.
@@ -9,10 +10,10 @@ import "server-only";
 import { sansMentions } from "./mentions";
 
 /** Adresse du back-office, sans barre oblique à la fin. */
-const STRAPI_URL = (process.env.STRAPI_URL ?? "http://localhost:1337").replace(/\/$/, "");
+export const STRAPI_URL = (process.env.STRAPI_URL ?? "http://localhost:1337").replace(/\/$/, "");
 
 /** Au-delà, Strapi est considéré comme éteint. */
-const DELAI = 10_000;
+export const DELAI = 10_000;
 
 /** Strapi a refusé la question. Sans code, il n'a pas répondu du tout. */
 export class ErreurStrapi extends Error {

@@ -1,0 +1,12 @@
+/* Bouton qui ressemble à un lien : il ne mène pas ailleurs, il revient au calendrier */
+.reprendre {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bleu);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
