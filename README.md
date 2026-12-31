@@ -186,6 +186,7 @@ Pour les rouvrir, si l'espace client en a besoin un jour :
 | `src/lib/` | Les autres fonctions : référencement, plan du site, dates |
 | `src/proxy.ts` | Les redirections des anciennes adresses |
 | `public/` | Les images et les logos |
+| `next.config.ts` | Les réglages du site, dont les en-têtes de sécurité envoyés avec chaque page |
 | `src/app/` : `favicon.ico`, `icon.svg`, `apple-icon.png` | Les icônes de l'onglet et de l'iPhone |
 | `back-end/src/admin/logos/` | Les logos affichés dans Strapi, tirés du même tracé que `src/components/structure/Logo.tsx` |
 | `back-end/src/api/` | Les types de contenu de Strapi |

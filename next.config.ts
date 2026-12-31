@@ -6,6 +6,16 @@ const strapi = new URL(process.env.STRAPI_URL ?? "http://localhost:1337");
 /** Strapi tourne sur la même machine ou le même réseau que le site. */
 const strapiLocal = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(strapi.hostname);
 
+/** Envoyés avec chaque page. */
+const enTetes = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Un autre site n'apprend que l'adresse websteem.com. YouTube refuse la vidéo s'il ne la reçoit pas.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Aucun site ne peut afficher celui-ci dans un cadre
+  { key: "X-Frame-Options", value: "DENY" },
+];
+
 const nextConfig: NextConfig = {
   // Build autonome pour le déploiement Passenger (repris de develop)
   output: "standalone",
@@ -16,6 +26,9 @@ const nextConfig: NextConfig = {
   // Lue ici, au moment du build : la même réponse vaut pour toutes les pages,
   // y compris celles que Next reconstruit plus tard. Voir README.md.
   env: { SITE_INDEXABLE: process.env.SITE_INDEXABLE ?? "" },
+
+  headers: async () => [{ source: "/:chemin*", headers: enTetes }],
+  poweredByHeader: false,
 
   // Une vidéo déposée dans Strapi : le navigateur la lit à travers le site
   rewrites: async () => [{ source: "/uploads/:chemin*", destination: new URL("/uploads/:chemin*", strapi).href }],
