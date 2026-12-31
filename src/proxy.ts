@@ -22,5 +22,5 @@ export async function proxy({ nextUrl }: NextRequest) {
 /** Les adresses des dossiers de src/app et de public/, à compléter quand on en ajoute un. Next exige un texte fixe. */
 export const config = {
   matcher:
-    "/((?!_next/|images/|brand/|uploads/|(?:favicon\\.ico|robots\\.txt|sitemap\\.xml|equipe|references|engagements-rse|faq|contact|rendez-vous|espace-client|plan-du-site|mentions-legales|cgv|politique-de-confidentialite)$|(?:portfolio|services|offres|blog)(?:/[^/]+)?$|blog/(?:page/[^/]+|categorie/[^/]+(?:/page/[^/]+)?)$).+)",
+    "/((?!_next/|images/|brand/|uploads/|(?:favicon\\.ico|icon\\.svg|apple-icon\\.png|robots\\.txt|sitemap\\.xml|equipe|references|engagements-rse|faq|contact|rendez-vous|espace-client|plan-du-site|mentions-legales|cgv|politique-de-confidentialite)$|(?:portfolio|services|offres|blog)(?:/[^/]+)?$|blog/(?:page/[^/]+|categorie/[^/]+(?:/page/[^/]+)?)$).+)",
 };
