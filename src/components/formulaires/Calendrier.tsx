@@ -4,7 +4,16 @@ import { useSyncExternalStore } from "react";
 import { pageRendezVous } from "@/content/pages/rendez-vous";
 import { Bouton } from "../ui/Bouton";
 import styles from "./Calendrier.module.css";
-import { aujourdhui, estOuvre, joursDuMois, nomDuJour, nomDuMois, rangDansLaSemaine, type Creneau } from "./creneau";
+import {
+  aujourdhui,
+  estOuvre,
+  joursDuMois,
+  nomDuJour,
+  nomDuMois,
+  premierMois,
+  rangDansLaSemaine,
+  type Creneau,
+} from "./creneau";
 
 const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 const { creneaux, mois: nombreDeMois } = pageRendezVous.calendrier;
@@ -31,7 +40,9 @@ const inconnu = () => null;
 /** Un mois à la fois, avec ses jours ouvrés. */
 export function Calendrier({ choix, surChoix }: Props) {
   const cejour = useSyncExternalStore(suisLaDate, aujourdhui, inconnu);
-  const jours = cejour ? joursDuMois(cejour, choix.mois) : [];
+  const premier = cejour ? premierMois(cejour) : 0;
+  const mois = Math.max(choix.mois, premier);
+  const jours = cejour ? joursDuMois(cejour, mois) : [];
   // Avant de connaître la date : cinq semaines vides, pour garder la place
   const vides = cejour ? rangDansLaSemaine(jours[0]) : 35;
 
@@ -41,8 +52,8 @@ export function Calendrier({ choix, surChoix }: Props) {
         <button
           type="button"
           aria-label="Mois précédent"
-          disabled={choix.mois === 0}
-          onClick={() => surChoix({ ...choix, mois: choix.mois - 1 })}
+          disabled={mois === premier}
+          onClick={() => surChoix({ ...choix, mois: mois - 1 })}
         >
           ‹
         </button>
@@ -50,8 +61,8 @@ export function Calendrier({ choix, surChoix }: Props) {
         <button
           type="button"
           aria-label="Mois suivant"
-          disabled={choix.mois === nombreDeMois - 1}
-          onClick={() => surChoix({ ...choix, mois: choix.mois + 1 })}
+          disabled={mois === nombreDeMois - 1}
+          onClick={() => surChoix({ ...choix, mois: mois + 1 })}
         >
           ›
         </button>

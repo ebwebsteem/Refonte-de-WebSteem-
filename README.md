@@ -140,6 +140,7 @@ Le coller dans `.env.local`, à la racine du projet, après `STRAPI_DEMANDES_TOK
 - **Contact** : la demande part à la fin de la quatrième étape. Le visiteur peut ensuite ajouter un créneau à la même demande, pendant une heure.
 - **Rendez-vous** : le créneau est proposé, jamais réservé. Emmanuel le confirme par e-mail.
 - **Jours fériés** : les 11 jours fériés de France métropolitaine ne se choisissent pas. Ils sont calculés pour chaque année, il n'y a rien à mettre à jour.
+- **Fin de mois** : le calendrier s'ouvre sur le premier mois qui a encore un jour libre.
 - « Votre demande est partie » ne s'affiche que si Strapi a confirmé l'enregistrement. Sinon, le visiteur garde son texte, un bouton « Réessayer », le téléphone et l'e-mail de l'agence.
 - **5 envois par heure et par visiteur** au plus. Le compteur est en mémoire : il repart à zéro quand le site redémarre. Il se sert de l'en-tête `X-Forwarded-For` : vérifier en préproduction que l'hébergeur le transmet, sinon tous les visiteurs partageraient la même limite.
 - Une réponse du formulaire, ou une longueur de champ, se change à deux endroits : `src/` et `back-end/src/api/demande/`.

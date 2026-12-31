@@ -46,6 +46,9 @@ function estFerie(jour: string) {
 export const estOuvre = (jour: string, cejour: string) =>
   jour > cejour && rangDansLaSemaine(jour) < 5 && !estFerie(jour);
 
+/** Le premier mois à montrer : 0, ou 1 quand il ne reste aucun jour libre dans le mois en cours. */
+export const premierMois = (cejour: string) => (joursDuMois(cejour, 0).some((jour) => estOuvre(jour, cejour)) ? 0 : 1);
+
 /** Ce jour et cette heure figurent bien dans le calendrier d'aujourd'hui. */
 export function estProposable({ jour, heure }: Creneau): boolean {
   const cejour = aujourdhui();
