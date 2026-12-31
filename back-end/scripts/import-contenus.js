@@ -15,7 +15,8 @@
  *
  * On peut relancer le script sans risque : une fiche qui existe déjà est
  * laissée telle quelle. Le script note aussi ce qu'il a créé : une fiche
- * renommée ou supprimée depuis n'est pas recréée.
+ * renommée ou supprimée depuis n'est pas recréée. Seule exception : un champ
+ * ajouté à Strapi depuis (voir « completer ») est rempli une fois, s'il est vide.
  *
  * Les articles du blog ont leur propre script : npm run import:wordpress
  * ──────────────────────────────────────────────────────────────────────
@@ -99,11 +100,14 @@ async function importer(strapi) {
   const carnet = strapi.store({ type: "script", name: "import_contenus", key: "fiches" });
   /** Ce que les imports précédents ont créé ou trouvé : clé de la fiche → documentId */
   const connues = (await carnet.get()) ?? {};
+  const carnetChamps = strapi.store({ type: "script", name: "import_contenus", key: "champs" });
+  /** Les champs déjà passés par « completer » : on n'y revient pas */
+  const passes = new Set((await carnetChamps.get()) ?? []);
   const bilan = {};
 
   const compter = (type, resultat) => {
     bilan[type] ??= { créées: 0, ignorées: 0 };
-    bilan[type][resultat] += 1;
+    bilan[type][resultat] = (bilan[type][resultat] ?? 0) + 1;
   };
 
   /** Envoie une image de public/ dans la médiathèque, sauf si elle y est déjà. Renvoie son identifiant. */
@@ -172,6 +176,25 @@ async function importer(strapi) {
     return (...valeurs) => valeurs.map((valeur) => ids.get(valeur)).filter(Boolean);
   }
 
+  /**
+   * Remplit un champ ajouté à Strapi après le premier import, dans le brouillon et
+   * dans la version en ligne. Une seule fois : une valeur effacée à la main ne
+   * revient pas. L'écriture directe ne publie rien et ne change pas la date de
+   * modification : une fiche en cours de correction le reste.
+   */
+  async function completer(type, documentId, champ, valeur) {
+    const cle = `${type} ${documentId} ${champ}`;
+    if (!documentId || !valeur || passes.has(cle)) return;
+    const uid = `api::${type}.${type}`;
+    const versions = await strapi.db.query(uid).findMany({ where: { documentId } });
+    if (versions.every((version) => !version[champ])) {
+      await strapi.db.queryBuilder(uid).where({ documentId }).update({ [champ]: valeur }).execute();
+      compter(type, "champs remplis");
+    }
+    passes.add(cle);
+    await carnetChamps.set({ value: [...passes] });
+  }
+
   const lien = ({ texte, href }) => ({ texte, adresse: href });
 
   /** Réglages de référencement d'une page. Rien de saisi : le composant reste vide et le site calcule. */
@@ -225,11 +248,16 @@ async function importer(strapi) {
   const personne = (groupe) => async (membre, ordre) => ({
     poste: membre.role,
     photo: await image(membre.photo),
+    linkedin: membre.linkedin,
     groupe,
     ordre,
   });
   const lAgence = await fiches("team-member", equipe, ({ nom }) => ["nom", nom], personne("equipe"));
   const lesPartenaires = await fiches("team-member", partenaires, ({ nom }) => ["nom", nom], personne("partenaire"));
+  for (const { nom, linkedin } of [...equipe, ...partenaires]) {
+    const [documentId] = [...lAgence(nom), ...lesPartenaires(nom)];
+    await completer("team-member", documentId, "linkedin", linkedin);
+  }
   const nomDe = (id) => [...equipe, ...partenaires].find((membre) => membre.id === id).nom;
 
   const lesServices = await fiches(
