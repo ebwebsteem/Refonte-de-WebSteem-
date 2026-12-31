@@ -12,7 +12,7 @@ type Demande = {
 };
 
 const { useEnvoieReponseMutation } = adminApi
-  .enhanceEndpoints({ addTagTypes: ['Document'] })
+  .enhanceEndpoints({ addTagTypes: ['Document', 'CountDocuments'] })
   .injectEndpoints({
     endpoints: (faire) => ({
       envoieReponse: faire.mutation<unknown, { documentId: string; data: Demande }>({
@@ -28,6 +28,7 @@ const { useEnvoieReponseMutation } = adminApi
             : [
                 { type: 'Document', id: `${DEMANDE}_${documentId}` },
                 { type: 'Document', id: `${DEMANDE}_LIST` },
+                'CountDocuments',
               ],
       }),
     }),

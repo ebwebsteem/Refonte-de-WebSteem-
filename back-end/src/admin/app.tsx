@@ -2,6 +2,7 @@ import type { ContentManagerPlugin, DocumentActionComponent } from '@strapi/cont
 import type { StrapiApp } from '@strapi/strapi/admin';
 import { colonneCreneau } from './colonneCreneau';
 import { EnvoyerReponse } from './EnvoyerReponse';
+import { lienDemandes } from './lienDemandes';
 
 /** Le bouton des demandes vient juste après « Enregistrer ». */
 function apresEnregistrer(actions: DocumentActionComponent[]) {
@@ -12,6 +13,9 @@ function apresEnregistrer(actions: DocumentActionComponent[]) {
 export default {
   config: {
     locales: ['fr'],
+  },
+  register(app: StrapiApp) {
+    app.addMenuLink(lienDemandes);
   },
   bootstrap(app: StrapiApp) {
     const { apis } = app.getPlugin('content-manager') as unknown as ContentManagerPlugin['config'];
