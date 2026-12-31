@@ -582,6 +582,106 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiDemandeDemande extends Struct.CollectionTypeSchema {
+  collectionName: 'demandes';
+  info: {
+    displayName: 'Demandes re\u00E7ues';
+    pluralName: 'demandes';
+    singularName: 'demande';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    besoin: Schema.Attribute.Enumeration<
+      [
+        'Un nouveau site',
+        'Une refonte',
+        'De la maintenance',
+        'Plus de visibilit\u00E9 (SEO, publicit\u00E9)',
+        'Une application mobile',
+        'Je ne sais pas encore',
+      ]
+    >;
+    budget: Schema.Attribute.Enumeration<
+      [
+        'Oui, d\u00E9j\u00E0 fix\u00E9',
+        'Une id\u00E9e approximative',
+        'Pas encore',
+        'J\u2019ai besoin d\u2019un conseil',
+      ]
+    >;
+    cle: Schema.Attribute.String & Schema.Attribute.Private;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    delai: Schema.Attribute.Enumeration<
+      [
+        'D\u00E8s que possible',
+        'Dans les 3 mois',
+        'Dans l\u2019ann\u00E9e',
+        'Rien ne presse',
+      ]
+    >;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    entreprise: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    fonction: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    heure: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+      }>;
+    jour: Schema.Attribute.Date;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::demande.demande'
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3000;
+      }>;
+    nom: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    notes: Schema.Attribute.Text;
+    origine: Schema.Attribute.Enumeration<['Contact', 'Rendez-vous']> &
+      Schema.Attribute.Required;
+    prenom: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    reponse: Schema.Attribute.Text;
+    reponseEnvoyeeLe: Schema.Attribute.DateTime;
+    statut: Schema.Attribute.Enumeration<
+      ['\u00C0 traiter', 'En cours', 'Termin\u00E9e']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'\u00C0 traiter'>;
+    telephone: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 30;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiLogoClientLogoClient extends Struct.CollectionTypeSchema {
   collectionName: 'logo_clients';
   info: {
@@ -1643,6 +1743,7 @@ declare module '@strapi/strapi' {
       'api::article.article': ApiArticleArticle;
       'api::avis-client.avis-client': ApiAvisClientAvisClient;
       'api::category.category': ApiCategoryCategory;
+      'api::demande.demande': ApiDemandeDemande;
       'api::logo-client.logo-client': ApiLogoClientLogoClient;
       'api::offre.offre': ApiOffreOffre;
       'api::page-engagements.page-engagements': ApiPageEngagementsPageEngagements;
