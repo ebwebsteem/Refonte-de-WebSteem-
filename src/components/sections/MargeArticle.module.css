@@ -47,7 +47,7 @@
   scrollbar-width: thin;
   /* Place du contour au clavier, que le défilement couperait */
   margin-inline: -0.5rem;
-  padding-inline: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
   /*
    * Un dégradé montre qu'il reste des lignes, en haut ou en bas. Les deux
    * premiers fonds défilent avec la liste et le cachent quand elle est au bout.
@@ -55,8 +55,8 @@
   background:
     linear-gradient(var(--blanc) 40%, transparent) top / 100% 3rem local,
     linear-gradient(transparent, var(--blanc) 60%) bottom / 100% 3rem local,
-    linear-gradient(var(--filet), transparent) top / 100% 1.25rem,
-    linear-gradient(transparent, var(--filet)) bottom / 100% 1.25rem;
+    linear-gradient(var(--filet), transparent) top / 100% 0.75rem,
+    linear-gradient(transparent, var(--filet)) bottom / 100% 0.75rem;
   background-repeat: no-repeat;
 }
 

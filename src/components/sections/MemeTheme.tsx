@@ -13,7 +13,7 @@ export function MemeTheme({ titre, articles }: Props) {
       <h2 className={texteCommun.titreListe}>{titre}</h2>
       <div>
         {articles.map((article) => (
-          <LigneArticle key={article.slug} article={article} />
+          <LigneArticle key={article.slug} article={article} imageLarge />
         ))}
       </div>
     </Section>
