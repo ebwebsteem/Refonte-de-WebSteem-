@@ -44,6 +44,7 @@ export function FormulaireRendezVous({ invite, joindre }: Props) {
 
   function signale({ champ, message }: Erreur) {
     setErreur(message);
+    oublieEchec();
     const cible = formulaire.current?.elements.namedItem(champ);
     if (cible instanceof HTMLElement) cible.focus();
   }

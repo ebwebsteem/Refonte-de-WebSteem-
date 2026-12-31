@@ -60,6 +60,7 @@ export function FormulaireContact({ questions, adresse, joindre }: Props) {
 
   function signale({ champ, message }: Erreur) {
     setErreur(message);
+    oublieEchec();
     const cible = boite.current?.elements.namedItem(champ);
     if (cible instanceof HTMLElement) cible.focus();
   }
