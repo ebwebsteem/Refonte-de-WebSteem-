@@ -1,0 +1,131 @@
+.section {
+  padding-top: calc(var(--v) * 0.42);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+  gap: 4rem clamp(2.5rem, 6vw, 6rem);
+}
+
+.chemin {
+  margin-bottom: 1.25rem;
+}
+
+/* Une image en hauteur tient dans l'écran */
+.image {
+  max-width: min(100%, 80svh * var(--ar));
+}
+
+.titre {
+  max-width: 19em;
+  margin-bottom: 1.125rem;
+  font-size: clamp(30 * var(--t), 3.7vw, 3.375rem);
+  line-height: 1.08;
+}
+
+.image + .titre {
+  margin-top: 2.25rem;
+}
+
+.signature {
+  padding-bottom: 2rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--filet);
+}
+
+.site {
+  margin-top: 2.25rem;
+}
+
+.partage {
+  margin-top: 3.5rem;
+}
+
+.auteur {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.portrait {
+  flex: none;
+  width: 10.5rem;
+}
+
+.auteur h2 {
+  font-size: 1.625rem;
+}
+
+.auteur p {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  color: var(--gris);
+}
+
+.voisins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--filet);
+}
+
+/* Juste après le partage, son filet suffit */
+.partage + .voisins {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.voisins a {
+  text-decoration: none;
+}
+
+.voisins b {
+  display: block;
+  margin-top: 0.375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.voisins a:hover b {
+  color: var(--bleu);
+  text-decoration: underline;
+}
+
+.suivant {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 1000px) {
+  .grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .image + .titre {
+    margin-top: 26px;
+  }
+
+  .auteur {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .portrait {
+    width: 132px;
+  }
+
+  .voisins {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .suivant {
+    grid-column: 1;
+    text-align: left;
+  }
+}

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { CorpsArticle } from "@/components/sections/CorpsArticle";
-import { ImageArticle } from "@/components/sections/ImageArticle";
-import { TitrePage } from "@/components/sections/TitrePage";
+import { ArticleBlog } from "@/components/sections/ArticleBlog";
+import { MemeTheme } from "@/components/sections/MemeTheme";
 import { Page } from "@/components/structure/Page";
 import { pageArticle } from "@/content/pages/blog";
 import { adressesConnues } from "@/lib/adresses";
 import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
-import { lisArticle, lisArticles } from "@/lib/strapi/articles";
+import { lisArticle, lisArticles, lisAutour, lisCategories } from "@/lib/strapi/articles";
 import { lisTextes } from "@/lib/strapi/pages";
 import { introuvable } from "@/lib/strapi/redirections";
 
@@ -41,23 +40,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PageArticle({ params }: Props) {
   const article = (await trouve(params)) ?? (await introuvable(`/blog/${(await params).slug}`));
-  const { slug, titre, date, auteur, image } = article;
-  const blog = await lisTextes("/blog");
+  const { slug, titre, categorie } = article;
+  const [blog, autour, categories] = await Promise.all([lisTextes("/blog"), lisAutour(article), lisCategories()]);
+
+  // Sans la page du blog, celles des catégories sont fermées aussi
+  const rubriques = (blog ? categories : []).map((une) => ({
+    texte: une.nom,
+    href: `/blog/categorie/${une.slug}`,
+    actif: une.slug === categorie?.slug,
+  }));
+  const chemin = blog ? [{ texte: blog.nom, href: "/blog" }, ...rubriques.filter(({ actif }) => actif)] : [];
 
   return (
-    <Page
-      donnees={[
-        filDAriane(...(blog ? [{ texte: blog.nom, href: "/blog" }] : []), { texte: titre, href: `/blog/${slug}` }),
-        donneesArticle(article),
-      ]}
-    >
-      <TitrePage
-        variante="article"
-        titre={titre}
-        surtitre={[date, auteur && `par ${auteur.nom}`].filter(Boolean).join(", ")}
-      />
-      <ImageArticle image={image} />
-      <CorpsArticle article={article} textes={pageArticle} />
+    <Page donnees={[filDAriane(...chemin, { texte: titre, href: `/blog/${slug}` }), donneesArticle(article)]}>
+      <ArticleBlog article={article} autour={autour} chemin={chemin} categories={rubriques} textes={pageArticle} />
+      <MemeTheme titre={pageArticle.proches} articles={autour.proches} />
     </Page>
   );
 }

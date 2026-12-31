@@ -1,7 +1,0 @@
-/* La dernière colonne : celle du texte, ou la seule sur un téléphone */
-.image {
-  grid-column: -2 / -1;
-  width: 100%;
-  /* Même largeur que le texte ; une image en hauteur tient dans l'écran */
-  max-width: min(47.5rem, 80svh * var(--ar));
-}

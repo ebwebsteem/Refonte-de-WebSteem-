@@ -10,7 +10,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Long texte et son sommaire : articles et pages légales. */
+/** Long texte et son sommaire, pour les pages légales. Un article reprend le style du texte. */
 export function TexteLong({ nomSommaire, sommaire, children }: Props) {
   return (
     <Section colle>

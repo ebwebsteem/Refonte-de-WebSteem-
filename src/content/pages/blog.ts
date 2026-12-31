@@ -1,5 +1,3 @@
-import { rendezVous } from "../navigation";
-
 /** Pages /blog et /blog/categorie/[slug]. */
 export const pageBlog = {
   nom: "Blog",
@@ -9,7 +7,17 @@ export const pageBlog = {
 
 /** Textes communs à tous les articles. */
 export const pageArticle = {
+  partage: {
+    titre: "Partager",
+    email: "E-mail",
+    copier: "Copier le lien",
+    copie: "Lien copié",
+    echec: "Copie impossible",
+  },
+  precedent: "Article précédent",
+  suivant: "Article suivant",
+  categories: "Catégories",
+  recents: "Articles récents",
   sommaire: "Dans cet article",
-  retour: { texte: "Tous les articles", href: "/blog" },
-  bouton: { texte: "Prendre rendez-vous avec Emmanuel", href: rendezVous.href },
+  proches: "Sur le même thème.",
 };
