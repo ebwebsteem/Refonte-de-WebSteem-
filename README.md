@@ -119,6 +119,8 @@ Restent dans le code : les menus, l'espace client, la page 404, les décors de f
 
 Dans Strapi, « Demandes reçues » garde chaque demande de contact et de rendez-vous, la plus récente en premier. « Filtres » permet de n'afficher que celles « À traiter ».
 
+Le lien « Demandes reçues », dans la barre de gauche, montre combien il en reste « À traiter ». Le nombre se met à jour chaque minute et après chaque changement. Le lien n'apparaît que pour un compte qui a le droit de lire les demandes.
+
 - **Ce que le visiteur a rempli** ne se modifie pas.
 - **Votre réponse**, puis « Envoyer la réponse » : le texte est enregistré, puis part par e-mail au visiteur. La demande passe de « À traiter » à « En cours ». « Terminée » se choisit à la main.
 - **Si l'envoi échoue**, un message le dit, le texte est gardé et le statut ne change pas.
@@ -137,6 +139,7 @@ Le coller dans `.env.local`, à la racine du projet, après `STRAPI_DEMANDES_TOK
 
 - **Contact** : la demande part à la fin de la quatrième étape. Le visiteur peut ensuite ajouter un créneau à la même demande, pendant une heure.
 - **Rendez-vous** : le créneau est proposé, jamais réservé. Emmanuel le confirme par e-mail.
+- **Jours fériés** : les 11 jours fériés de France métropolitaine ne se choisissent pas. Ils sont calculés pour chaque année, il n'y a rien à mettre à jour.
 - « Votre demande est partie » ne s'affiche que si Strapi a confirmé l'enregistrement. Sinon, le visiteur garde son texte, un bouton « Réessayer », le téléphone et l'e-mail de l'agence.
 - **5 envois par heure et par visiteur** au plus. Le compteur est en mémoire : il repart à zéro quand le site redémarre. Il se sert de l'en-tête `X-Forwarded-For` : vérifier en préproduction que l'hébergeur le transmet, sinon tous les visiteurs partageraient la même limite.
 - Une réponse du formulaire, ou une longueur de champ, se change à deux endroits : `src/` et `back-end/src/api/demande/`.
@@ -173,6 +176,8 @@ Le coller dans `.env.local`, à la racine du projet, après `STRAPI_DEMANDES_TOK
 | `src/lib/` | Les autres fonctions : référencement, plan du site, dates |
 | `src/proxy.ts` | Les redirections des anciennes adresses |
 | `public/` | Les images et les logos |
+| `src/app/` : `favicon.ico`, `icon.svg`, `apple-icon.png` | Les icônes de l'onglet et de l'iPhone |
+| `back-end/src/admin/logos/` | Les logos affichés dans Strapi, tirés du même tracé que `src/components/structure/Logo.tsx` |
 | `back-end/src/api/` | Les types de contenu de Strapi |
 | `back-end/src/components/` | Les blocs réutilisés dans ces types |
 | `back-end/scripts/` | Les imports, et les libellés français des formulaires |
