@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { controleAdresses } from './pages';
 
 export default {
   /** Avant l'initialisation de Strapi : ajustements de ses propres types de contenu. */
@@ -9,6 +10,8 @@ export default {
       ...visiteurs.pluginOptions,
       'content-manager': { visible: false },
     };
+
+    controleAdresses(strapi);
   },
 
   bootstrap() {},
