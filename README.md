@@ -18,6 +18,8 @@ Au 31 décembre 2026.
 - Les pages légales
 - Le back-office : tous les types de contenu, l'administration en français, l'import des contenus actuels
 - Le site branché sur Strapi : textes, images, référencement et redirections
+- La page article du blog : catégories, sommaire qui suit la lecture, partage, auteur, articles du même thème
+- Les profils LinkedIn sur la page Équipe
 
 **À faire**
 
@@ -97,6 +99,7 @@ npm run develop            # http://localhost:1337/admin
   - Un projet, un service, une offre, un article ou une personne dont le nom est à fournir ne s'affiche pas.
   - Dès que la mention est remplacée par un vrai texte et la fiche publiée, il s'affiche.
 - **Un passage à vérifier** : écrire `[À CONFIRMER]` ou `[À COMPLÉTER]` à côté, avec une précision si besoin. Seuls les crochets et leur contenu sont masqués, le texte autour reste. Une ligne qui ne contient que la mention disparaît, avec son titre s'il ne reste rien dessous.
+- **Article du blog** : le sommaire se fait tout seul avec les titres du texte. Les articles voisins, récents et du même thème aussi. La présentation de l'auteur vient de sa fiche, dans « Membres de l'équipe ».
 - **LinkedIn** : sur la page Équipe, la carte d'une personne mène à son profil. Seules les adresses `https://` de linkedin.com sont acceptées. Champ vide : ni logo, ni lien.
 - **Titres et introductions** : une fiche par page existante. Strapi refuse une adresse inconnue ou déjà prise.
 - **Redirections** : une page en ligne passe toujours avant une redirection.
