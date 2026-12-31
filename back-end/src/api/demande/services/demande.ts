@@ -43,8 +43,8 @@ const EN_PLUS = new Map<string | undefined, Champ[]>([
 
 const EMAIL = /^[\w!#$%&'*+/=?^`{|}~-]+(\.[\w!#$%&'*+/=?^`{|}~-]+)*@([a-z\d]([a-z\d-]*[a-z\d])?\.)+[a-z]([a-z\d-]*[a-z])?$/i;
 const HEURE = /^([01]?\d|2[0-3]) h( [0-5]\d)?$/;
-/** La clé est tirée au hasard par le navigateur du visiteur, au format UUID. */
-const CLE = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i;
+/** La clé est tirée au hasard par le navigateur du visiteur : 16 octets, en hexadécimal. */
+const CLE = /^[\da-f]{32}$/;
 
 function refuse(message: string): never {
   throw new errors.ValidationError(message);
@@ -80,7 +80,7 @@ function verifieCreneau({ jour, heure }: Demande) {
 /** Seule l'empreinte de la clé est gardée. */
 function empreinte(cle: string | undefined) {
   if (!cle || !CLE.test(cle)) refuse('Clé refusée');
-  return createHash('sha256').update(cle.toLowerCase()).digest('hex');
+  return createHash('sha256').update(cle).digest('hex');
 }
 
 const enLettres = (jour: string) =>
