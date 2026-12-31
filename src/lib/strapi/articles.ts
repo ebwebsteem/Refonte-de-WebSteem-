@@ -46,7 +46,7 @@ function depuisLocal({ slug, titre, date, image }: local.ArticleLocal): ResumeAr
     titre,
     date: dateEnFrancais(date),
     publieLe: date,
-    image: visuelLocal(image),
+    image: { ...image, alt: "" },
     categorie: null,
     masquer: false,
   };
