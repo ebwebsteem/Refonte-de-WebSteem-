@@ -5,6 +5,7 @@
  * Un jour s'écrit « 2027-01-05 » : deux jours se comparent comme deux textes.
  */
 import { pageRendezVous } from "@/content/pages/rendez-vous";
+import { paques } from "@/lib/fetes";
 
 export type Creneau = { jour: string; heure: string };
 
@@ -25,8 +26,25 @@ export function joursDuMois(cejour: string, decalage: number): string[] {
 /** 0 pour lundi, 6 pour dimanche. */
 export const rangDansLaSemaine = (jour: string) => (new Date(jour).getUTCDay() + 6) % 7;
 
-/** Du lundi au vendredi, à partir de demain. */
-export const estOuvre = (jour: string, cejour: string) => jour > cejour && rangDansLaSemaine(jour) < 5;
+/** Les jours fériés de France métropolitaine : huit dates fixes (« mois-jour »)… */
+const FERIES_FIXES = ["01-01", "05-01", "05-08", "07-14", "08-15", "11-01", "11-11", "12-25"];
+/** … et trois qui suivent Pâques, en nombre de jours : lundi de Pâques, Ascension, lundi de Pentecôte. */
+const FERIES_APRES_PAQUES = [1, 39, 50];
+
+function estFerie(jour: string) {
+  const annee = Number(jour.slice(0, 4));
+  const dimanche = paques(annee);
+  return (
+    FERIES_FIXES.includes(jour.slice(5)) ||
+    FERIES_APRES_PAQUES.some(
+      (jours) => jour === enTexte(new Date(Date.UTC(annee, dimanche.getMonth(), dimanche.getDate() + jours))),
+    )
+  );
+}
+
+/** Du lundi au vendredi, sauf les jours fériés, à partir de demain. */
+export const estOuvre = (jour: string, cejour: string) =>
+  jour > cejour && rangDansLaSemaine(jour) < 5 && !estFerie(jour);
 
 /** Ce jour et cette heure figurent bien dans le calendrier d'aujourd'hui. */
 export function estProposable({ jour, heure }: Creneau): boolean {
