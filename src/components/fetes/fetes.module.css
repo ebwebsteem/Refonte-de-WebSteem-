@@ -472,10 +472,13 @@
   width: 240rem;
 }
 
+/* Accrochés sous l'en-tête : leur hauteur suit l'espace libre au-dessus du titre de la page */
 .titre .fanions {
-  top: 0;
-  height: 3.625rem;
-  width: 154.6875rem;
+  --h: clamp(2rem, 4.1vw, 3.625rem);
+  top: -0.25rem;
+  height: var(--h);
+  /* Proportions du dessin : 3840 × 90 */
+  width: calc(var(--h) * 42.667);
 }
 
 .fanions.haut {
@@ -559,7 +562,6 @@
   }
 
   .fanions,
-  .titre .fanions,
   .fanions.haut {
     height: 60px;
   }
@@ -696,14 +698,6 @@
 
   .voeux .annee {
     justify-content: flex-end;
-  }
-}
-
-/* Les fanions s'arrêtent au-dessus du titre de la page */
-@media (max-width: 389px), (max-width: 900px) and (max-height: 500px) {
-  .titre .fanions {
-    height: 38px;
-    width: 1622px;
   }
 }
 

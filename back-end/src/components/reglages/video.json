@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_reglages_videos",
+  "info": {
+    "displayName": "Vidéo de présentation"
+  },
+  "options": {},
+  "attributes": {
+    "youtube": {
+      "type": "string"
+    },
+    "fichier": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "titre": {
+      "type": "string"
+    },
+    "miseEnLigne": {
+      "type": "date"
+    },
+    "minutes": {
+      "type": "integer"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "texteBouton": {
+      "type": "string"
+    },
+    "texteBoutonCourt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

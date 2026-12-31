@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { accesIa } from "@/content/seo";
 import { adresseComplete, siteIndexable } from "@/lib/seo";
+import { lisReglages } from "@/lib/strapi/reglages";
 
 /*
  * Noms relevés le 30 décembre 2026 dans les documentations officielles :
@@ -35,7 +35,8 @@ const recherche = [
 const entrainement = ["GPTBot", "ClaudeBot", "Google-Extended"];
 
 /** /robots.txt */
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { accesIa } = await lisReglages();
   const acces = (ouvert: boolean) => (ouvert && siteIndexable ? { allow: "/" } : { disallow: "/" });
   return {
     rules: [

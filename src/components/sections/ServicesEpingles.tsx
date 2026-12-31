@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { Service } from "@/content/services";
+import type { Service } from "@/types/contenus";
 import { useParcours } from "../animations/Parcours";
 import { Fleche } from "../ui/Fleche";
 import { Lien } from "../ui/Lien";
@@ -21,12 +21,14 @@ type Props = { titre: string; services: ServiceEpingle[] };
  */
 export function ServicesEpingles({ titre, services }: Props) {
   const { actif, vise } = useParcours();
+  const choisi = services[Math.min(actif, services.length - 1)];
+  if (!choisi) return null;
 
   return (
     <section className={styles.services} data-services="">
       <div className={styles.epingle}>
         <div className={styles.large}>
-          <h2>{titre}</h2>
+          {titre && <h2>{titre}</h2>}
           <ul>
             {services.map(({ id, nomCourt }, rang) => (
               <li key={id}>
@@ -48,12 +50,12 @@ export function ServicesEpingles({ titre, services }: Props) {
           </ul>
 
           <div className={styles.fiche}>
-            <Fiche service={services[actif]} />
+            <Fiche service={choisi} />
           </div>
           {/* Les autres fiches sont dans la page, masquées : on peut les lire sans JavaScript */}
           {services.map(
-            (service, rang) =>
-              rang !== actif && (
+            (service) =>
+              service !== choisi && (
                 <div key={service.id} className={`${styles.fiche} ${styles.autre}`}>
                   <Fiche service={service} />
                 </div>
@@ -69,18 +71,20 @@ function Fiche({ service: { id, titre, intro, points, avec } }: { service: Servi
   return (
     <>
       <h3>{titre}</h3>
-      <p>{intro}</p>
+      {intro && <p>{intro}</p>}
       <dl>
         {points.map((point, rang) => (
           <div key={point.titre} className={rang > 1 ? styles.plus : undefined}>
             <dt>{point.titre}</dt>
-            <dd>{point.texte}</dd>
+            {point.texte && <dd>{point.texte}</dd>}
           </div>
         ))}
-        <div className={styles.plus}>
-          <dt>Avec</dt>
-          <dd>{avec}</dd>
-        </div>
+        {avec && (
+          <div className={styles.plus}>
+            <dt>Avec</dt>
+            <dd>{avec}</dd>
+          </div>
+        )}
       </dl>
       <Lien href={`/services/${id}`}>Voir ce service</Lien>
     </>

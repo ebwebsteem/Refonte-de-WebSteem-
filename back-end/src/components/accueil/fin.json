@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_accueil_fins",
+  "info": {
+    "displayName": "Fin de page"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

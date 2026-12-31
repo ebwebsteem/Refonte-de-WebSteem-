@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "redirections",
+  "info": {
+    "singularName": "redirection",
+    "pluralName": "redirections",
+    "displayName": "Technique : redirections"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ancienneAdresse": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^/[^\\s]*$"
+    },
+    "nouvelleAdresse": {
+      "type": "string",
+      "required": true,
+      "regex": "^(/|https?://)[^\\s]*$"
+    }
+  }
+}

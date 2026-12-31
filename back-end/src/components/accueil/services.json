@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_accueil_services",
+  "info": {
+    "displayName": "Services"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

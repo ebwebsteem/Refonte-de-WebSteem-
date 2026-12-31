@@ -2,13 +2,16 @@ import { rendezVous } from "../navigation";
 import type { Offre } from "../offres";
 import { prochain } from "./commun";
 
+/** Bouton en haut de chaque offre. */
+export const boutonOffre = { texte: "En parler avec Emmanuel", href: rendezVous.href };
+
 /** Contenu d'une page /offres/[slug]. */
 export function pageOffre({ titre, intro, points, site, lien }: Offre) {
   return {
     ouverture: {
       titre,
       intro,
-      bouton: { texte: "En parler avec Emmanuel", href: rendezVous.href },
+      bouton: boutonOffre,
       site,
     },
     points: { titre: "Ce que ça comprend.", points },

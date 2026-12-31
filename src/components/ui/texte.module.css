@@ -10,13 +10,6 @@
   color: var(--texte-second);
 }
 
-/* Contenu encore à fournir : signalé par un filet à gauche */
-.aFournir {
-  color: var(--gris);
-  border-left: 1px solid var(--gris);
-  padding-left: 1rem;
-}
-
 /* Bouton et liens côte à côte */
 .gestes {
   display: flex;

@@ -21,8 +21,8 @@
   background: var(--bleu);
 }
 
-/* Dans un lien, la photo grossit légèrement au survol */
+/* Dans un lien, la photo grossit légèrement au survol. « --zoom: 1 » la laisse en place */
 :global(a):hover > .photo img,
 :global(a):focus-visible > .photo img {
-  transform: scale(1.035);
+  transform: scale(var(--zoom, 1.035));
 }

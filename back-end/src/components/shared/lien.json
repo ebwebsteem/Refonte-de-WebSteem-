@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_liens",
+  "info": {
+    "displayName": "Lien"
+  },
+  "options": {},
+  "attributes": {
+    "texte": {
+      "type": "string"
+    },
+    "adresse": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

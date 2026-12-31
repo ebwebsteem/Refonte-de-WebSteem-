@@ -1,13 +1,14 @@
 import { TexteLegal } from "@/components/sections/TexteLegal";
-import { mentionsLegales } from "@/content/legales/mentions-legales";
 import { agence } from "@/lib/donnees-structurees";
-import { metadonnees } from "@/lib/seo";
+import { metadonneesLegales } from "@/lib/page";
+import { lisPied } from "@/lib/strapi/pied";
+import { lisReglages } from "@/lib/strapi/reglages";
 
-const { nom, adresse } = mentionsLegales;
+const adresse = "/mentions-legales";
 
-export const generateMetadata = () =>
-  metadonnees({ adresse, titre: nom, description: `${nom} du site WebSteem.` });
+export const generateMetadata = () => metadonneesLegales(adresse);
 
-export default function PageMentionsLegales() {
-  return <TexteLegal page={mentionsLegales} donnees={[agence({ complete: true })]} />;
+export default async function PageMentionsLegales() {
+  const [reglages, pied] = await Promise.all([lisReglages(), lisPied()]);
+  return <TexteLegal adresse={adresse} donnees={[agence(reglages, pied, { complete: true })]} />;
 }

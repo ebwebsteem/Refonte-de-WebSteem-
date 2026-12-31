@@ -1,0 +1,48 @@
+{
+  "kind": "singleType",
+  "collectionName": "page_equipe",
+  "info": {
+    "singularName": "page-equipe",
+    "pluralName": "pages-equipe",
+    "displayName": "Page Équipe"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "gerantTexte": {
+      "type": "text"
+    },
+    "gerantNote": {
+      "type": "text"
+    },
+    "gerantBouton": {
+      "type": "string"
+    },
+    "gerantVideo": {
+      "type": "string"
+    },
+    "titreEquipe": {
+      "type": "string"
+    },
+    "titrePartenaires": {
+      "type": "string"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

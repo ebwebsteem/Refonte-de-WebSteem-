@@ -9,12 +9,12 @@
     "metaTitle": {
       "type": "string",
       "maxLength": 70,
-      "required": true
+      "required": false
     },
     "metaDescription": {
       "type": "text",
       "maxLength": 160,
-      "required": true
+      "required": false
     },
     "shareImage": {
       "type": "media",
@@ -25,6 +25,9 @@
     },
     "canonicalUrl": {
       "type": "string"
+    },
+    "masquer": {
+      "type": "boolean"
     }
   },
   "config": {}

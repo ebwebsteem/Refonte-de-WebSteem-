@@ -3,12 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { tailles } from "@/lib/tailles";
+import type { Video } from "@/types/contenus";
 import { mouvementReduit, position, suisDefilement, suisTaille } from "../animations/defilement";
 import { TRACE_FLECHE } from "../ui/Fleche";
 import { BoutonFilm } from "./BoutonFilm";
 import styles from "./Vignette.module.css";
-
-type Props = { image: string; titre: string; action: string; actionCourte: string };
 
 /** Une fois fermée, la vignette ne revient pas avant le prochain chargement du site. */
 let masquee = false;
@@ -17,7 +16,8 @@ let masquee = false;
  * Vignette vidéo de l'accueil, en bas à droite. Elle sort de l'écran pendant
  * l'ouverture, la liste des services et le passage au bleu, où elle gênerait.
  */
-export function Vignette({ image, titre, action, actionCourte }: Props) {
+export function Vignette({ film }: { film: Video }) {
+  const { image, titre, action, actionCourte } = film;
   const racine = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -62,9 +62,9 @@ export function Vignette({ image, titre, action, actionCourte }: Props) {
       className={`${styles.vignette} ${visible ? styles.visible : ""}`.trim()}
       aria-label="Vidéo de présentation"
     >
-      <BoutonFilm className={styles.voir}>
+      <BoutonFilm film={film} className={styles.voir}>
         <span className={styles.image}>
-          <Image src={image} alt="" width={96} height={96} sizes={tailles(96)} />
+          {image && <Image src={image.src} alt="" width={96} height={96} sizes={tailles(96)} />}
           <svg viewBox="0 0 185 185" aria-hidden="true">
             <path fill="var(--fleche)" d={TRACE_FLECHE} />
           </svg>

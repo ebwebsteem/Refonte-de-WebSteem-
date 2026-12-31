@@ -1,12 +1,19 @@
 /** Textes et choix de la page d'accueil, dans l'ordre des sections. */
-import { avis } from "./avis";
 import { logosParId } from "./clients";
 import { rendezVous } from "./navigation";
 import { siteCapCroissance } from "./offres";
-import { projets, projetsParId } from "./projets";
-import { site } from "./site";
+import { projetsParId } from "./projets";
 
 const [foulards, siladen, caldo, vraac] = projetsParId(["foulards", "siladen", "caldo", "vraac"]);
+
+/** Liens dont le texte donne un nombre. */
+export const liensAccueil = {
+  projets: (nombre: number) => ({
+    texte: nombre > 1 ? `Voir les ${nombre} projets` : "Voir le projet",
+    href: "/portfolio",
+  }),
+  avis: (nombre: number) => ({ texte: nombre > 1 ? `Lire les ${nombre} avis` : "Lire l’avis", href: "/references" }),
+};
 
 export const accueil = {
   ouverture: {
@@ -34,13 +41,7 @@ export const accueil = {
   projets: {
     titre: "Du café, de la soie, des séminaires au lac.",
     /** Le premier prend deux colonnes et deux lignes, le deuxième deux colonnes */
-    choix: [
-      { projet: foulards, ratio: 0.84 },
-      { projet: siladen, ratio: 1.55 },
-      { projet: caldo, ratio: 0.75 },
-      { projet: vraac, ratio: 0.75 },
-    ],
-    action: { texte: `Voir les ${projets.length} projets`, href: "/portfolio" },
+    choix: [{ projet: foulards }, { projet: siladen }, { projet: caldo }, { projet: vraac }],
   },
   equipe: {
     titre: "Trois à l’agence, seize partenaires autour.",
@@ -62,18 +63,14 @@ export const accueil = {
   final: {
     titre: "On en parle ?",
     texte: "Emmanuel se fera un plaisir de vous répondre.",
-    action: rendezVous,
-    telephone: site.telephone,
   },
 };
 
-/** « Ce qu'ils disent de nous » : repris sur l'accueil et d'autres pages. */
+/** Les avis montrés sur l'accueil : leur titre et leur photo. */
 export const paroles = {
   titre: "Ce qu’ils disent de nous.",
   photo: {
     src: "/images/p-caf.webp",
     alt: "Une adhérente du Club Alpin sur une corde, au-dessus de l’eau",
   },
-  avis: avis.slice(0, 4),
-  lien: { texte: `Lire les ${avis.length} avis`, href: "/references" },
 };

@@ -1,0 +1,87 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projets",
+  "info": {
+    "singularName": "projet",
+    "pluralName": "projets",
+    "displayName": "Projets"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "resume": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "photoSurFondBlanc": {
+      "type": "boolean",
+      "default": false
+    },
+    "prestations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::prestation.prestation"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "faits": {
+      "type": "component",
+      "component": "projet.fait",
+      "repeatable": true
+    },
+    "masquerPrestations": {
+      "type": "boolean",
+      "default": false
+    },
+    "site": {
+      "type": "component",
+      "component": "shared.lien",
+      "repeatable": false
+    },
+    "captures": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "suiviTitre": {
+      "type": "string"
+    },
+    "suiviTexte": {
+      "type": "text"
+    },
+    "suiviPoints": {
+      "type": "text"
+    },
+    "ordre": {
+      "type": "integer"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

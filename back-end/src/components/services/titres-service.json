@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_services_titres_services",
+  "info": {
+    "displayName": "Titres des pages de service"
+  },
+  "options": {},
+  "attributes": {
+    "titrePoints": {
+      "type": "string"
+    },
+    "titreEquipe": {
+      "type": "string"
+    },
+    "titreProjets": {
+      "type": "string"
+    },
+    "titreFin": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

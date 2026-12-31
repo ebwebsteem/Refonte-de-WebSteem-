@@ -43,8 +43,9 @@ const AUTHOR = {
   nom: "Emmanuel Bertrand",
   poste: "Gérant de WebSteem, webmaster",
   bio: "26 ans d'expérience dans la communication digitale. Il pilote votre projet du premier appel à la mise en ligne.",
-  // Photo déjà présente dans le front (public/equipe)
-  photo: path.join(__dirname, "..", "..", "public", "equipe", "emmanuel-bertrand.jpg"),
+  groupe: "equipe",
+  // Photo déjà présente dans le front (public/images), sous le même nom que dans import-contenus.js
+  photo: path.join(__dirname, "..", "..", "public", "images", "e-emmanuel.webp"),
 };
 
 /** Limites du composant SEO (src/components/shared/seo.json). */
@@ -264,6 +265,8 @@ async function uploadImage(strapi, { url, filePath, name, alt }) {
     fs.writeFileSync(localPath, Buffer.from(await res.arrayBuffer()));
   } else if (localPath.endsWith(".png")) {
     mimetype = "image/png";
+  } else if (localPath.endsWith(".webp")) {
+    mimetype = "image/webp";
   }
 
   const [file] = await strapi
@@ -351,10 +354,10 @@ async function getAuthor(strapi) {
   const existing = await strapi.documents("api::team-member.team-member").findFirst({ filters: { nom: AUTHOR.nom } });
   if (existing) return existing;
   const photo = fs.existsSync(AUTHOR.photo)
-    ? await uploadImage(strapi, { filePath: AUTHOR.photo, name: "equipe-emmanuel-bertrand.jpg", alt: AUTHOR.nom })
+    ? await uploadImage(strapi, { filePath: AUTHOR.photo, name: "e-emmanuel.webp", alt: AUTHOR.nom })
     : null;
   return strapi.documents("api::team-member.team-member").create({
-    data: { nom: AUTHOR.nom, poste: AUTHOR.poste, bio: AUTHOR.bio, photo: photo?.id ?? null },
+    data: { nom: AUTHOR.nom, poste: AUTHOR.poste, bio: AUTHOR.bio, groupe: AUTHOR.groupe, photo: photo?.id ?? null },
     status: "published",
   });
 }

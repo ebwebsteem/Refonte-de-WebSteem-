@@ -1,12 +1,15 @@
-import type { Question } from "@/content/faq";
-import type { LienTexte } from "@/content/types";
+import type { LienTexte, Question } from "@/types/contenus";
 import { Colonnes } from "../ui/Colonnes";
 import { Lien } from "../ui/Lien";
 import { Section } from "../ui/Section";
 import texteCommun from "../ui/texte.module.css";
 import styles from "./QuestionsFrequentes.module.css";
 
-type Props = { aide: { texte: string; lien: LienTexte }; questions: Question[] };
+type Props = {
+  /** Que faire si la réponse n'y est pas */
+  aide: { texte: string; lien: LienTexte | null };
+  questions: Question[];
+};
 
 /** Questions à déplier ; la première est ouverte. */
 export function QuestionsFrequentes({ aide, questions }: Props) {
@@ -14,12 +17,12 @@ export function QuestionsFrequentes({ aide, questions }: Props) {
     <Section colle>
       <Colonnes>
         <div className={styles.aide}>
-          <p className={texteCommun.intro}>{aide.texte}</p>
-          <Lien href={aide.lien.href}>{aide.lien.texte}</Lien>
+          {aide.texte && <p className={texteCommun.intro}>{aide.texte}</p>}
+          {aide.lien && <Lien href={aide.lien.href}>{aide.lien.texte}</Lien>}
         </div>
         <div>
-          {questions.map(({ question, reponse }, rang) => (
-            <details key={question} className={styles.question} open={rang === 0}>
+          {questions.map(({ id, question, reponse }, rang) => (
+            <details key={id} className={styles.question} open={rang === 0}>
               <summary>{question}</summary>
               <p>{reponse}</p>
             </details>

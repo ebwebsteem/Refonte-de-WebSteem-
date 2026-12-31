@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import type { Projet } from "@/content/projets";
+import type { ResumeProjet } from "@/types/contenus";
 import styles from "./CarteProjet.module.css";
 import { Fleche } from "./Fleche";
 import { PhotoProjet, VERS_PROJET } from "./PhotoProjet";
 
 type Props = {
-  projet: Projet;
+  projet: ResumeProjet;
   /** Proportions de la photo ; par défaut, celles du projet */
   ratio?: number;
   sizes: string;
@@ -16,7 +16,7 @@ type Props = {
 export function CarteProjet({ projet, ratio, sizes }: Props) {
   return (
     <Link className={styles.carte} href={`/portfolio/${projet.id}`} transitionTypes={VERS_PROJET}>
-      <PhotoProjet projet={projet} alt="" ratio={ratio ?? projet.ratio} sizes={sizes}>
+      <PhotoProjet projet={projet} voisin={projet.nom} ratio={ratio ?? projet.ratio} sizes={sizes}>
         <i className={styles.voile} aria-hidden="true">
           <Fleche />
           <strong>{projet.nom}</strong>
@@ -31,7 +31,7 @@ export function CarteProjet({ projet, ratio, sizes }: Props) {
         </i>
       </PhotoProjet>
       <b>{projet.nom}</b>
-      <span>{projet.fait}</span>
+      {projet.fait && <span>{projet.fait}</span>}
     </Link>
   );
 }

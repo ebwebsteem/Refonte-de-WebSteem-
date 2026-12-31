@@ -35,20 +35,10 @@
   }
 }
 
-.contenu.large,
-.contenu.article {
+.contenu.large {
   display: block;
 }
 
 .large h1 {
   max-width: none;
-}
-
-.article p {
-  margin-bottom: 1.125rem;
-}
-
-.article h1 {
-  font-size: clamp(34 * var(--t), 4.6vw, 4.125rem);
-  max-width: 17em;
 }

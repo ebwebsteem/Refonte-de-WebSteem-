@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { CorpsArticle } from "@/components/sections/CorpsArticle";
-import { PhotoLarge } from "@/components/sections/PhotoLarge";
-import { TitrePage } from "@/components/sections/TitrePage";
+import { ArticleBlog } from "@/components/sections/ArticleBlog";
+import { MemeTheme } from "@/components/sections/MemeTheme";
 import { Page } from "@/components/structure/Page";
-import { pageArticle, pageBlog } from "@/content/pages/blog";
-import { getArticle, getSlugs } from "@/lib/articles";
+import { pageArticle } from "@/content/pages/blog";
+import { adressesConnues } from "@/lib/adresses";
 import { article as donneesArticle, filDAriane } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
-import { insecables } from "@/lib/typographie";
+import { lisArticle, lisArticles, lisAutour, lisCategories } from "@/lib/strapi/articles";
+import { lisTextes } from "@/lib/strapi/pages";
+import { introuvable } from "@/lib/strapi/redirections";
 
 type Props = PageProps<"/blog/[slug]">;
 
@@ -17,11 +17,11 @@ export const ensureStatic = "navigation";
 /** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
 export const instant = false;
 
-export const generateStaticParams = async () => (await getSlugs()).map((slug) => ({ slug }));
+export const generateStaticParams = async () => adressesConnues((await lisArticles()).map(({ slug }) => slug));
 
 async function trouve(params: Props["params"]) {
   const { slug } = await params;
-  return getArticle(slug);
+  return lisArticle(slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,29 +33,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     titre,
     description: resume,
     image,
-    article: { publieLe, auteur },
+    article: { publieLe, auteur: auteur?.nom ?? null },
     seo,
   });
 }
 
 export default async function PageArticle({ params }: Props) {
-  const article = (await trouve(params)) ?? notFound();
-  const { slug, titre, date, auteur, image } = article;
+  const article = (await trouve(params)) ?? (await introuvable(`/blog/${(await params).slug}`));
+  const { slug, titre, categorie } = article;
+  const [blog, autour, categories] = await Promise.all([lisTextes("/blog"), lisAutour(article), lisCategories()]);
+
+  // Sans la page du blog, celles des catégories sont fermées aussi
+  const rubriques = (blog ? categories : []).map((une) => ({
+    texte: une.nom,
+    href: `/blog/categorie/${une.slug}`,
+    actif: une.slug === categorie?.slug,
+  }));
+  const chemin = blog ? [{ texte: blog.nom, href: "/blog" }, ...rubriques.filter(({ actif }) => actif)] : [];
 
   return (
-    <Page
-      donnees={[
-        filDAriane({ texte: pageBlog.nom, href: "/blog" }, { texte: titre, href: `/blog/${slug}` }),
-        donneesArticle(article),
-      ]}
-    >
-      <TitrePage
-        variante="article"
-        titre={insecables(titre)}
-        surtitre={[date, auteur && `par ${auteur}`].filter(Boolean).join(", ")}
-      />
-      <PhotoLarge image={image} ratio={2.3} />
-      <CorpsArticle article={article} textes={pageArticle} />
+    <Page donnees={[filDAriane(...chemin, { texte: titre, href: `/blog/${slug}` }), donneesArticle(article)]}>
+      <ArticleBlog article={article} autour={autour} chemin={chemin} categories={rubriques} textes={pageArticle} />
+      <MemeTheme titre={pageArticle.proches} articles={autour.proches} />
     </Page>
   );
 }

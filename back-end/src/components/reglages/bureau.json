@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_reglages_bureaus",
+  "info": {
+    "displayName": "Bureau"
+  },
+  "options": {},
+  "attributes": {
+    "ville": {
+      "type": "string",
+      "required": true
+    },
+    "departement": {
+      "type": "string"
+    },
+    "rue": {
+      "type": "string"
+    },
+    "codePostal": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

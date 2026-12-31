@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_accueil_projets",
+  "info": {
+    "displayName": "Projets choisis"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "projets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::projet.projet"
+    }
+  },
+  "config": {}
+}

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "team-member",
     "pluralName": "team-members",
-    "displayName": "Membre d'équipe"
+    "displayName": "Membres de l'équipe"
   },
   "options": {
     "draftAndPublish": true
@@ -26,6 +26,10 @@
         "files"
       ]
     },
+    "linkedin": {
+      "type": "string",
+      "regex": "^https://([a-z]+\\.)?linkedin\\.com/\\S+$"
+    },
     "bio": {
       "type": "text"
     },
@@ -34,6 +38,17 @@
       "relation": "oneToMany",
       "target": "api::article.article",
       "mappedBy": "auteur"
+    },
+    "groupe": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "equipe",
+        "partenaire"
+      ]
+    },
+    "ordre": {
+      "type": "integer"
     }
   }
 }

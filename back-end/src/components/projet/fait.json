@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_projet_faits",
+  "info": {
+    "displayName": "Ligne de la fiche"
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "valeur": {
+      "type": "string",
+      "required": true
+    },
+    "adresse": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

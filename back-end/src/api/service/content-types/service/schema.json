@@ -4,24 +4,49 @@
   "info": {
     "singularName": "service",
     "pluralName": "services",
-    "displayName": "Service"
+    "displayName": "Services"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "nomCourt": {
+      "type": "string"
+    },
     "titre": {
       "type": "string",
       "required": true
     },
     "slug": {
       "type": "uid",
-      "targetField": "titre",
+      "targetField": "nom",
       "required": true
     },
     "descriptionCourte": {
       "type": "text"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "points": {
+      "type": "component",
+      "component": "shared.point",
+      "repeatable": true
+    },
+    "equipe": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::team-member.team-member"
+    },
+    "projets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::projet.projet"
     },
     "contenu": {
       "type": "blocks"
@@ -42,7 +67,14 @@
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
+    }
+  },
+  "config": {
+    "attributes": {
+      "contenu": {
+        "hidden": true
+      }
     }
   }
 }

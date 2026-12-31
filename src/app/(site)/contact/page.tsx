@@ -6,19 +6,46 @@ import { AvecAparte } from "@/components/ui/AvecAparte";
 import { Section } from "@/components/ui/Section";
 import { pageContact } from "@/content/pages/contact";
 import { agence, filDAriane } from "@/lib/donnees-structurees";
-import { metadonnees } from "@/lib/seo";
+import { metadonneesPage } from "@/lib/page";
+import { lisEquipe } from "@/lib/strapi/equipe";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { lisTextes } from "@/lib/strapi/pages";
+import { lisPied } from "@/lib/strapi/pied";
+import { introuvable } from "@/lib/strapi/redirections";
+import { lisReglages } from "@/lib/strapi/reglages";
 
-const { nom, titre, description, coordonnees, formulaire } = pageContact;
+const adresse = "/contact";
 
-export const generateMetadata = () => metadonnees({ adresse: "/contact", titre: nom, description });
+export const generateMetadata = () => metadonneesPage(adresse);
 
-export default function PageContact() {
+export default async function PageContact() {
+  const { nom, titre, intro, encadre } = (await lisTextes(adresse)) ?? (await introuvable(adresse));
+  const [reglages, pied, { gerant }, ouvert] = await Promise.all([
+    lisReglages(),
+    lisPied(),
+    lisEquipe(),
+    lisLiensOuverts(),
+  ]);
+  const { questions, adresse: intitule } = pageContact.formulaire;
+  const { telephone, email } = reglages;
+
   return (
-    <Page donnees={[filDAriane({ texte: nom, href: "/contact" }), agence()]}>
-      <TitrePage titre={titre} variante="large" />
+    <Page donnees={[filDAriane({ texte: nom, href: adresse }), agence(reglages, pied)]}>
+      <TitrePage titre={titre} intro={intro} variante="large" />
       <Section colle>
-        <AvecAparte aparte={<Coordonnees {...coordonnees} />}>
-          <FormulaireContact {...formulaire} />
+        <AvecAparte
+          aparte={
+            <Coordonnees
+              personne={gerant}
+              titre={encadre.titre}
+              telephone={telephone}
+              email={email}
+              bureaux={encadre.texte}
+              lien={ouvert(encadre.lien)}
+            />
+          }
+        >
+          <FormulaireContact questions={questions} adresse={intitule} joindre={{ telephone, email }} />
         </AvecAparte>
       </Section>
     </Page>

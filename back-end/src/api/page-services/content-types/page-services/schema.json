@@ -1,0 +1,48 @@
+{
+  "kind": "singleType",
+  "collectionName": "page_services",
+  "info": {
+    "singularName": "page-services",
+    "pluralName": "pages-services",
+    "displayName": "Page Services"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "familles": {
+      "type": "component",
+      "component": "services.famille",
+      "repeatable": true
+    },
+    "titreOffres": {
+      "type": "string"
+    },
+    "titresService": {
+      "type": "component",
+      "component": "services.titres-service",
+      "repeatable": false
+    },
+    "titresOffre": {
+      "type": "component",
+      "component": "services.titres-offre",
+      "repeatable": false
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

@@ -1,20 +1,25 @@
 /**
  * Données structurées (schema.org) : le contenu des pages, dans la forme que
- * lisent les moteurs de recherche et les IA. Tout vient de src/content : rien
- * n'est ajouté qui ne soit pas affiché dans la page.
+ * lisent les moteurs de recherche et les IA. Rien n'est ajouté qui ne soit pas
+ * affiché dans la page.
  */
-import type { Membre } from "@/content/equipe";
-import type { Question } from "@/content/faq";
-import type { Offre } from "@/content/offres";
-import type { pageProjet } from "@/content/pages/projet";
-import { pied } from "@/content/pied";
-import type { Projet } from "@/content/projets";
-import type { Service } from "@/content/services";
-import { reseauxSociaux, site } from "@/content/site";
-import type { LienTexte, Point } from "@/content/types";
-import { video } from "@/content/video";
-import type { ArticleComplet, ResumeArticle } from "./articles";
-import { adresseComplete } from "./seo";
+import { site } from "@/content/site";
+import type {
+  ArticleComplet,
+  LienTexte,
+  Membre,
+  Offre,
+  Pied,
+  Point,
+  Projet,
+  Question,
+  Reglages,
+  ResumeArticle,
+  ResumeProjet,
+  Service,
+  Video,
+} from "@/types/contenus";
+import { adresseComplete, adresseImage } from "./seo";
 
 export type Donnee = { "@type": string } & Record<string, unknown>;
 
@@ -27,26 +32,27 @@ const agenceCitee: Donnee = {
 };
 
 /** L'agence. Les rues et le numéro de TVA ne sont donnés que là où ils sont affichés : les mentions légales. */
-export function agence({ complete = false } = {}): Donnee {
+export function agence(reglages: Reglages, pied: Pied, { complete = false } = {}): Donnee {
+  const { telephone, email, depuis, tva, bureaux, reseaux, partage } = reglages;
   return {
     ...agenceCitee,
     "@type": "LocalBusiness",
-    description: pied.presentation,
+    description: pied.presentation || undefined,
     logo: adresseComplete("/brand/logo-websteem-bleu.png"),
-    image: adresseComplete("/images/partage.png"),
-    telephone: site.telephone.href.replace("tel:", ""),
-    email: site.email,
-    foundingDate: String(site.depuis),
-    vatID: complete ? site.tva.replaceAll(" ", "") : undefined,
-    address: site.bureaux.map(({ ville, departement, rue, codePostal }) => ({
+    image: partage ? adresseImage(partage.src) : undefined,
+    telephone: telephone?.href.replace("tel:", ""),
+    email: email || undefined,
+    foundingDate: depuis ? String(depuis) : undefined,
+    vatID: (complete && tva.replaceAll(" ", "")) || undefined,
+    address: bureaux.map(({ ville, departement, rue, codePostal }) => ({
       "@type": "PostalAddress",
-      ...(complete && { streetAddress: rue, postalCode: codePostal }),
+      ...(complete && { streetAddress: rue || undefined, postalCode: codePostal || undefined }),
       addressLocality: ville,
-      addressRegion: departement,
+      addressRegion: departement || undefined,
       addressCountry: "FR",
     })),
     areaServed: { "@type": "Country", name: "France" },
-    sameAs: reseauxSociaux.map(({ href }) => href),
+    sameAs: reseaux.map(({ href }) => href),
   };
 }
 
@@ -76,21 +82,22 @@ export function filDAriane(...etapes: LienTexte[]): Donnee {
 function liste(nom: string, fiches: Donnee[]): Donnee {
   return {
     "@type": "ItemList",
-    name: nom,
+    name: nom || undefined,
     itemListElement: fiches.map((item, rang) => ({ "@type": "ListItem", position: rang + 1, item })),
   };
 }
 
-/** La vidéo d'Emmanuel. */
-export function filmEmmanuel(): Donnee {
-  const { titre, youtube, fichier, miseEnLigne, minutes, vignette } = video;
-  return {
+/** La vidéo d'Emmanuel, quand il y en a une. */
+export function filmEmmanuel(video: Video | null): Donnee[] {
+  if (!video) return [];
+  const { titre, youtube, fichier, miseEnLigne, minutes, image } = video;
+  const film = {
     "@type": "VideoObject",
     name: titre,
     description: titre,
-    thumbnailUrl: adresseComplete(vignette.image),
+    thumbnailUrl: image ? adresseImage(image.src) : undefined,
     uploadDate: miseEnLigne || undefined,
-    duration: `PT${minutes}M`,
+    duration: minutes ? `PT${minutes}M` : undefined,
     ...(fichier
       ? { contentUrl: adresseComplete(fichier) }
       : {
@@ -100,6 +107,7 @@ export function filmEmmanuel(): Donnee {
     inLanguage: "fr",
     publisher: agenceCitee,
   };
+  return [film];
 }
 
 /** Une prestation : service ou offre. */
@@ -107,7 +115,7 @@ function prestation(nom: string, description: string, adresse: string, points: P
   return {
     "@type": "Service",
     name: nom,
-    description,
+    description: description || undefined,
     url: adresseComplete(adresse),
     provider: agenceCitee,
     hasOfferCatalog: points.length
@@ -116,7 +124,7 @@ function prestation(nom: string, description: string, adresse: string, points: P
           name: nom,
           itemListElement: points.map(({ titre, texte }) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: titre, description: texte },
+            itemOffered: { "@type": "Service", name: titre, description: texte || undefined },
           })),
         }
       : undefined,
@@ -139,30 +147,29 @@ export function offre({ id, nom, intro }: Offre): Donnee {
 }
 
 /** Le récit d'un projet, et le site du client dont il parle. */
-export function projet({ id, nom, image, categories }: Projet, contenu: ReturnType<typeof pageProjet>): Donnee {
-  const { titre, intro, faits } = contenu.presentation;
+export function projet({ id, nom, image, categories, titre, intro, faits }: Projet): Donnee {
   return {
     "@type": "CreativeWork",
     name: titre,
-    description: intro,
+    description: intro || undefined,
     url: adresseComplete(`/portfolio/${id}`),
-    image: adresseComplete(image),
-    keywords: categories.join(", "),
+    image: image ? adresseImage(image.src) : undefined,
+    keywords: categories.join(", ") || undefined,
     inLanguage: "fr",
     about: { "@type": "WebSite", name: nom, url: faits.find(({ href }) => href)?.href },
     publisher: agenceCitee,
   };
 }
 
-export function listeProjets(nom: string, projets: Projet[]): Donnee {
+export function listeProjets(nom: string, projets: ResumeProjet[]): Donnee {
   return liste(
     nom,
     projets.map((p) => ({
       "@type": "CreativeWork",
       name: p.nom,
-      description: p.fait,
+      description: p.fait || undefined,
       url: adresseComplete(`/portfolio/${p.id}`),
-      image: adresseComplete(p.image),
+      image: p.image ? adresseImage(p.image.src) : undefined,
     })),
   );
 }
@@ -174,15 +181,18 @@ export function personnes(nom: string, gens: Membre[], lien: "worksFor" | "affil
     gens.map((m) => ({
       "@type": "Person",
       name: m.nom,
-      jobTitle: m.role,
-      image: adresseComplete(m.photo),
+      jobTitle: m.role || undefined,
+      image: m.photo ? adresseImage(m.photo.src) : undefined,
+      sameAs: m.linkedin || undefined,
       [lien]: agenceCitee,
     })),
   );
 }
 
-export function questionsReponses(questions: Question[]): Donnee {
-  return {
+/** Les questions et leurs réponses, quand il y en a. */
+export function questionsReponses(questions: Question[]): Donnee[] {
+  if (questions.length === 0) return [];
+  const page = {
     "@type": "FAQPage",
     mainEntity: questions.map(({ question, reponse }) => ({
       "@type": "Question",
@@ -190,6 +200,7 @@ export function questionsReponses(questions: Question[]): Donnee {
       acceptedAnswer: { "@type": "Answer", text: reponse },
     })),
   };
+  return [page];
 }
 
 export function article({ slug, titre, resume, publieLe, auteur, image }: ArticleComplet): Donnee {
@@ -198,18 +209,18 @@ export function article({ slug, titre, resume, publieLe, auteur, image }: Articl
     description: resume,
     inLanguage: "fr",
     mainEntityOfPage: adresseComplete(`/blog/${slug}`),
-    author: auteur ? { "@type": "Person", name: auteur } : undefined,
+    author: auteur ? { "@type": "Person", name: auteur.nom, sameAs: auteur.linkedin || undefined } : undefined,
     publisher: agenceCitee,
   };
 }
 
-function articleCite({ slug, titre, publieLe, image }: Omit<ResumeArticle, "date">): Donnee {
+function articleCite({ slug, titre, publieLe, image }: Pick<ResumeArticle, "slug" | "titre" | "publieLe" | "image">): Donnee {
   return {
     "@type": "BlogPosting",
     headline: titre,
     url: adresseComplete(`/blog/${slug}`),
     datePublished: publieLe ?? undefined,
-    image: image ? adresseComplete(image) : undefined,
+    image: image ? adresseImage(image.src) : undefined,
   };
 }
 
@@ -217,7 +228,7 @@ export function blog(nom: string, description: string, articles: ResumeArticle[]
   return {
     "@type": "Blog",
     name: nom,
-    description,
+    description: description || undefined,
     url: adresseComplete("/blog"),
     inLanguage: "fr",
     publisher: agenceCitee,

@@ -1,16 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { video } from "@/content/video";
+import type { Video } from "@/types/contenus";
 import styles from "./BoutonFilm.module.css";
+
+type Film = Pick<Video, "titre" | "youtube" | "fichier">;
 
 /**
  * Bouton qui ouvre la vidéo d'Emmanuel en grand. Le lecteur n'existe dans la
  * page qu'entre le clic et la fermeture : rien n'est chargé avant, et le son
  * s'arrête en fermant.
  */
-export function BoutonFilm(props: React.ComponentProps<"button">) {
+export function BoutonFilm({ film, ...props }: React.ComponentProps<"button"> & { film: Film }) {
   const fenetre = useRef<HTMLDialogElement>(null);
   const [ouvert, setOuvert] = useState(false);
 
@@ -31,7 +32,7 @@ export function BoutonFilm(props: React.ComponentProps<"button">) {
       <dialog
         ref={fenetre}
         className={styles.film}
-        aria-label={video.titre}
+        aria-label={film.titre}
         onClose={() => setOuvert(false)}
         // Un clic à côté de la vidéo la ferme aussi
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
@@ -39,32 +40,20 @@ export function BoutonFilm(props: React.ComponentProps<"button">) {
         <button type="button" className={styles.fermer} aria-label="Fermer la vidéo" onClick={() => fenetre.current?.close()}>
           ×
         </button>
-        <div className={styles.ecran}>{ouvert && <Lecteur />}</div>
+        <div className={styles.ecran}>{ouvert && <Lecteur {...film} />}</div>
       </dialog>
     </>
   );
 }
 
-function Lecteur() {
-  if (video.fichier) return <video src={video.fichier} controls autoPlay playsInline />;
-  if (video.youtube) {
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
-        title={video.titre}
-        allow="autoplay; encrypted-media"
-        allowFullScreen
-      />
-    );
-  }
-  const { image, titre, manque } = video.attente;
+function Lecteur({ titre, youtube, fichier }: Film) {
+  if (fichier) return <video src={fichier} controls autoPlay playsInline />;
   return (
-    <div className={styles.attente}>
-      <Image src={image} alt="" width={280} height={280} loading="eager" />
-      <p>
-        <b>{titre}</b>
-        {manque}
-      </p>
-    </div>
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`}
+      title={titre}
+      allow="autoplay; encrypted-media"
+      allowFullScreen
+    />
   );
 }

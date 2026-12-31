@@ -1,103 +1,61 @@
 /**
- * Client HTTP minimal pour l'API REST de Strapi.
+ * Appels à l'API REST de Strapi. Seul lecture.ts s'en sert : les pages ne
+ * manipulent ni adresse, ni jeton. Les demandes des visiteurs, elles, partent
+ * par demandes.ts, avec leur propre jeton.
  *
- * Toutes les requêtes vers Strapi passent par `fetchStrapi()`. Avantages :
- * - un seul endroit pour l'URL de base, le token et la gestion d'erreurs ;
- * - les composants ne manipulent jamais d'URL ou de `fetch` directement.
- *
- * Ce fichier n'est utilisé QUE côté serveur (Server Components).
- * L'import "server-only" ferait planter le build si un Client Component
- * l'importait par erreur, ce qui exposerait le token au navigateur.
+ * « server-only » arrête le build si un composant du navigateur importe ce
+ * fichier par erreur : le jeton ne peut pas quitter le serveur.
  */
 import "server-only";
+import { sansMentions } from "./mentions";
 
-/** URL du back-office, sans slash final. */
+/** Adresse du back-office, sans barre oblique à la fin. */
 export const STRAPI_URL = (process.env.STRAPI_URL ?? "http://localhost:1337").replace(/\/$/, "");
 
-/** Erreur dédiée : permet de distinguer une erreur Strapi d'un bug de code. */
-export class StrapiError extends Error {
+/** Au-delà, Strapi est considéré comme éteint. */
+export const DELAI = 10_000;
+
+/** Strapi a refusé la question. Sans code, il n'a pas répondu du tout. */
+export class ErreurStrapi extends Error {
   constructor(
     message: string,
-    public status?: number,
+    readonly code?: number,
   ) {
     super(message);
-    this.name = "StrapiError";
+    this.name = "ErreurStrapi";
   }
 }
 
-/**
- * Appelle un endpoint Strapi et renvoie le JSON typé.
- *
- * @param path   Chemin de l'API, ex. "/api/articles"
- * @param query  Paramètres de requête (filters, populate, sort…)
- *
- * @example
- *   const res = await fetchStrapi<StrapiCollectionResponse<Article>>(
- *     "/api/articles",
- *     new URLSearchParams({ "sort[0]": "datePublication:desc" }),
- *   );
- *
- * Note sur le cache : ici on ne gère PAS le cache. Avec `cacheComponents`
- * activé (next.config.ts), c'est la directive 'use cache' posée sur les
- * fonctions de queries.ts qui décide combien de temps garder le résultat.
- */
-export async function fetchStrapi<T>(path: string, query?: URLSearchParams): Promise<T> {
-  const url = `${STRAPI_URL}${path}${query ? `?${query.toString()}` : ""}`;
-
-  const headers: HeadersInit = { "Content-Type": "application/json" };
-  const token = process.env.STRAPI_API_TOKEN;
-  if (token) headers.Authorization = `Bearer ${token}`;
-
-  let response: Response;
+/** Pose une question à Strapi, par exemple « /api/projets?sort=ordre ». La réponse arrive sans ses mentions [À FOURNIR]. */
+export async function interroge<T>(adresse: string): Promise<T> {
+  const jeton = process.env.STRAPI_API_TOKEN;
+  let reponse: Response;
   try {
-    response = await fetch(url, { headers });
-  } catch (error) {
-    // Strapi est éteint, mauvaise URL, problème réseau…
-    // On logue ICI : en production, Next masque le message des erreurs qui
-    // sortent d'une fonction 'use cache', le log serait donc illisible plus haut.
-    const message = `Strapi injoignable sur ${STRAPI_URL} (${String(error)})`;
-    console.error("[Strapi]", message);
-    throw new StrapiError(message);
-  }
-
-  if (!response.ok) {
-    // 403 = la permission "find" n'est pas cochée pour le rôle Public
-    // 400 = paramètre invalide (strictParams est activé côté Strapi)
-    const message = `Strapi a répondu ${response.status} sur ${path}`;
-    console.error("[Strapi]", message);
-    throw new StrapiError(message, response.status);
-  }
-
-  return (await response.json()) as T;
-}
-
-/**
- * Exécute une requête Strapi et renvoie `fallback` en cas d'erreur.
- *
- * Pourquoi ? Si Strapi est éteint, on préfère afficher la page sans la
- * section concernée plutôt qu'une page d'erreur complète. L'erreur a déjà
- * été affichée dans le terminal par fetchStrapi().
- *
- * Important : on attrape l'erreur EN DEHORS de la fonction 'use cache'.
- * Une erreur n'est pas mise en cache, donc Strapi sera rappelé au prochain
- * rendu. Si on renvoyait [] depuis la fonction cachée, ce tableau vide
- * resterait en cache pendant des heures.
- */
-export async function withFallback<T>(promise: Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await promise;
+    reponse = await fetch(`${STRAPI_URL}${adresse}`, {
+      headers: jeton ? { Authorization: `Bearer ${jeton}` } : {},
+      signal: AbortSignal.timeout(DELAI),
+    });
   } catch {
-    return fallback;
+    throw new ErreurStrapi(`Strapi ne répond pas sur ${STRAPI_URL}`);
   }
+  if (!reponse.ok) {
+    // 401 ou 403 : jeton absent, faux ou sans droit de lecture. 400 : question mal posée.
+    throw new ErreurStrapi(`Strapi a répondu ${reponse.status} à ${adresse.split("?")[0]}`, reponse.status);
+  }
+  return sansMentions((await reponse.json()) as T);
+}
+
+/** Chemin d'un fichier que le navigateur lit lui-même, comme une vidéo. next.config.ts le relie à Strapi. */
+export function cheminMedia(url: string): string {
+  const { pathname } = new URL(url, STRAPI_URL);
+  return pathname.startsWith("/uploads/") ? pathname : url;
 }
 
 /**
- * Transforme l'URL d'un média Strapi en URL absolue.
- * En local, Strapi renvoie "/uploads/photo.jpg" : il faut ajouter le domaine.
- * Avec un provider cloud (S3, Cloudinary…), l'URL est déjà absolue.
+ * Adresse complète d'un média. Selon l'endroit, Strapi donne « /uploads/photo.jpg »
+ * ou l'adresse complète vue depuis l'administration : seule la fin compte.
  */
-export function getStrapiMediaUrl(url: string | null | undefined): string | null {
-  if (!url) return null;
-  if (url.startsWith("http") || url.startsWith("//")) return url;
-  return `${STRAPI_URL}${url}`;
+export function adresseMedia(url: string): string {
+  const chemin = cheminMedia(url);
+  return chemin.startsWith("/") ? `${STRAPI_URL}${chemin}` : chemin;
 }

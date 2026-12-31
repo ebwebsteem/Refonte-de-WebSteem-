@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AvisProjet } from "@/components/sections/AvisProjet";
 import { Captures } from "@/components/sections/Captures";
 import { PhotoPleine } from "@/components/sections/PhotoPleine";
@@ -7,53 +6,66 @@ import { PresentationProjet } from "@/components/sections/PresentationProjet";
 import { ProjetSuivant } from "@/components/sections/ProjetSuivant";
 import { SuiviProjet } from "@/components/sections/SuiviProjet";
 import { Page } from "@/components/structure/Page";
-import { pageProjet } from "@/content/pages/projet";
-import { pageProjets } from "@/content/pages/projets";
-import { projets } from "@/content/projets";
+import { textesProjet } from "@/content/pages/projet";
+import { adressesConnues } from "@/lib/adresses";
 import { filDAriane, projet as donneesProjet } from "@/lib/donnees-structurees";
 import { metadonnees, metadonneesIntrouvable } from "@/lib/seo";
+import { lisAvis } from "@/lib/strapi/clients";
+import { lisTextes } from "@/lib/strapi/pages";
+import { lisProjets } from "@/lib/strapi/projets";
+import { introuvable } from "@/lib/strapi/redirections";
 
 type Props = PageProps<"/portfolio/[slug]">;
 
-/** Pages entièrement construites à l'avance : une adresse inconnue répond une vraie 404. */
+/** Une adresse inconnue répond une vraie 404 ; un projet ajouté après le build est construit à sa première visite. */
 export const ensureStatic = "navigation";
 /** La page arrive d'un bloc, sans écran d'attente : c'est ce qui permet la vraie 404. */
 export const instant = false;
 
-export const generateStaticParams = () => projets.map(({ id }) => ({ slug: id }));
-
-async function trouve(params: Props["params"]) {
-  const { slug } = await params;
-  return projets.find((p) => p.id === slug);
-}
+export const generateStaticParams = async () => adressesConnues((await lisProjets()).map(({ id }) => id));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const projet = await trouve(params);
+  const { slug } = await params;
+  const projet = (await lisProjets()).find(({ id }) => id === slug);
   if (!projet) return metadonneesIntrouvable;
-  const { id, nom, fait, image } = projet;
-  return metadonnees({ adresse: `/portfolio/${id}`, titre: nom, description: `${nom} : ${fait}.`, image });
+  const { id, nom, fait, image, seo } = projet;
+  return metadonnees({
+    adresse: `/portfolio/${id}`,
+    titre: nom,
+    description: fait ? `${nom} : ${fait}.` : nom,
+    image,
+    seo,
+  });
 }
 
 export default async function PageProjet({ params }: Props) {
-  const projet = (await trouve(params)) ?? notFound();
-  const contenu = pageProjet(projet);
-  const { presentation, captures, suivi, avis, suivant } = contenu;
+  const [{ slug }, projets, tousLesAvis, page] = await Promise.all([
+    params,
+    lisProjets(),
+    lisAvis(),
+    lisTextes("/portfolio"),
+  ]);
+  const projet = projets.find(({ id }) => id === slug) ?? (await introuvable(`/portfolio/${slug}`));
+  const { id, nom, titre, intro, faits, captures, suivi } = projet;
+  const avis = tousLesAvis.find((a) => a.projet === id);
+  const suivant = projets[(projets.indexOf(projet) + 1) % projets.length];
 
   return (
     <Page
       donnees={[
-        filDAriane(
-          { texte: pageProjets.nom, href: "/portfolio" },
-          { texte: projet.nom, href: `/portfolio/${projet.id}` },
-        ),
-        donneesProjet(projet, contenu),
+        filDAriane(...(page ? [{ texte: page.nom, href: "/portfolio" }] : []), { texte: nom, href: `/portfolio/${id}` }),
+        donneesProjet(projet),
       ]}
     >
       <PhotoPleine projet={projet} />
-      <PresentationProjet {...presentation} />
-      {captures && <Captures captures={captures} />}
-      {suivi ? <SuiviProjet {...suivi} avis={avis} colle={!captures} /> : avis && <AvisProjet avis={avis} />}
-      <ProjetSuivant {...suivant} />
+      <PresentationProjet titre={titre} intro={intro} faits={faits} />
+      {captures.length > 0 && <Captures captures={captures} />}
+      {suivi ? (
+        <SuiviProjet {...suivi} avis={avis} colle={captures.length === 0} />
+      ) : (
+        avis && <AvisProjet avis={avis} />
+      )}
+      {suivant.id !== id && <ProjetSuivant {...textesProjet.suivant} projet={suivant} />}
     </Page>
   );
 }

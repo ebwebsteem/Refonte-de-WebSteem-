@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages_legales",
+  "info": {
+    "singularName": "page-legale",
+    "pluralName": "pages-legales",
+    "displayName": "Pages : pages légales"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "adresse": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^/[^\\s]*$"
+    },
+    "misAJour": {
+      "type": "date"
+    },
+    "texte": {
+      "type": "richtext"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

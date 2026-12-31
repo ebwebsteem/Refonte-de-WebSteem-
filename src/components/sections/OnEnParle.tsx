@@ -1,4 +1,4 @@
-import type { LienTexte } from "@/content/types";
+import type { LienTexte, Reglages } from "@/types/contenus";
 import { Decor } from "../fetes/Decor";
 import { BoutonLien } from "../ui/Bouton";
 import relief from "../ui/relief.module.css";
@@ -6,7 +6,12 @@ import texteCommun from "../ui/texte.module.css";
 import tons from "../ui/tons.module.css";
 import styles from "./OnEnParle.module.css";
 
-type Props = { titre: string; texte: string; action: LienTexte; telephone: LienTexte };
+type Props = {
+  titre: string;
+  texte: string;
+  action: LienTexte | null;
+  telephone: Reglages["telephone"];
+};
 
 /**
  * Dernière section de l'accueil, plein écran. Elle n'a pas de fond à elle : le
@@ -18,13 +23,15 @@ export function OnEnParle({ titre, texte, action, telephone }: Props) {
       <Decor place="fin" />
       <div className={styles.contenu}>
         <div>
-          <h2>{titre}</h2>
-          <p>{texte}</p>
+          {titre && <h2>{titre}</h2>}
+          {texte && <p>{texte}</p>}
           <div className={texteCommun.gestes}>
-            <BoutonLien href={action.href}>{action.texte}</BoutonLien>
-            <a className={styles.telephone} href={telephone.href}>
-              {telephone.texte}
-            </a>
+            {action && <BoutonLien href={action.href}>{action.texte}</BoutonLien>}
+            {telephone && (
+              <a className={styles.telephone} href={telephone.href}>
+                {telephone.texte}
+              </a>
+            )}
           </div>
         </div>
         <i className={styles.halte} data-halte={225} aria-hidden="true" />

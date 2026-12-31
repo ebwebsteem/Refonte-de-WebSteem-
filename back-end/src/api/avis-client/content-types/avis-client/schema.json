@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "avis_clients",
+  "info": {
+    "singularName": "avis-client",
+    "pluralName": "avis-clients",
+    "displayName": "Avis clients"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "role": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "projet": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::projet.projet"
+    },
+    "ordre": {
+      "type": "integer"
+    }
+  }
+}

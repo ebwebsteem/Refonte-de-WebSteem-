@@ -1,0 +1,27 @@
+.partage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.875rem 0;
+  border-block: 1px solid var(--filet);
+}
+
+/* 44 px de haut, pour le doigt */
+.partage :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  color: var(--bleu);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.partage :is(a, button):hover {
+  text-decoration-thickness: 2px;
+}

@@ -21,7 +21,33 @@
 }
 
 .gens li:hover img {
-  transform: scale(1.06);
+  transform: scale(var(--zoom, 1.06));
+}
+
+/* Avec les profils : toute la carte se clique, fonction comprise, et la photo reste en place */
+.profils {
+  --zoom: 1;
+}
+
+.profils li {
+  position: relative;
+}
+
+.profil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Au clavier, le contour entoure la carte entière */
+.profil:focus-visible {
+  outline: none;
+}
+
+.profil:focus-visible::after {
+  outline: 3px solid var(--contour);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
 }
 
 .huit {

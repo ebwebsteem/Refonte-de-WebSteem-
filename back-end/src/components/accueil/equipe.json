@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_accueil_equipes",
+  "info": {
+    "displayName": "Équipe"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "titreAgence": {
+      "type": "string"
+    },
+    "titrePartenaires": {
+      "type": "string"
+    },
+    "texteLien": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

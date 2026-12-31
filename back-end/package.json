@@ -9,6 +9,7 @@
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
+    "import:contenus": "node scripts/import-contenus.js",
     "import:wordpress": "node scripts/import-wordpress.js",
     "start": "strapi start",
     "strapi": "strapi",
@@ -17,8 +18,8 @@
   },
   "dependencies": {
     "@strapi/database": "5.60.0",
-    "@strapi/plugin-cloud": "5.60.0",
     "@strapi/plugin-users-permissions": "5.60.0",
+    "@strapi/provider-email-nodemailer": "5.60.0",
     "@strapi/strapi": "5.60.0",
     "better-sqlite3": "12.11.1",
     "mysql2": "^3.24.6",

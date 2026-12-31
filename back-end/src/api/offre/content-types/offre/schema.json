@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "offres",
+  "info": {
+    "singularName": "offre",
+    "pluralName": "offres",
+    "displayName": "Offres"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "points": {
+      "type": "component",
+      "component": "shared.point",
+      "repeatable": true
+    },
+    "site": {
+      "type": "component",
+      "component": "shared.lien",
+      "repeatable": false
+    },
+    "annonceLien": {
+      "type": "string"
+    },
+    "lien": {
+      "type": "component",
+      "component": "shared.lien",
+      "repeatable": false
+    },
+    "ordre": {
+      "type": "integer"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

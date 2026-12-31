@@ -10,7 +10,7 @@ export interface Fait {
   href?: string;
 }
 
-/** Récit complet d'un projet. Un projet sans récit garde sa mention [À FOURNIR]. */
+/** Récit complet d'un projet. */
 interface Recit {
   titre: string;
   intro: string;
@@ -328,6 +328,9 @@ function fiche({ nom, categories }: Projet, recit?: Recit): Fait[] {
   return faits;
 }
 
+/** Textes communs à toutes les pages de projet. */
+export const textesProjet = { suivant: { surtitre: "Projet suivant", action: "Voir le projet" } };
+
 /** Contenu d'une page /portfolio/[slug]. */
 export function pageProjet(projet: Projet) {
   const recit = recits[projet.id];
@@ -335,15 +338,13 @@ export function pageProjet(projet: Projet) {
     presentation: {
       titre: recit?.titre ?? projet.nom,
       intro: recit?.intro ?? `${projet.fait}.`,
-      manque: recit ? undefined : "[À FOURNIR : le besoin du client, ce qui a été fait, le résultat]",
       faits: fiche(projet, recit),
     },
     captures: recit?.captures,
     suivi: recit?.suivi,
     avis: avis.find((a) => a.projet === projet.id),
     suivant: {
-      surtitre: "Projet suivant",
-      action: "Voir le projet",
+      ...textesProjet.suivant,
       projet: projets[(projets.indexOf(projet) + 1) % projets.length],
     },
   };

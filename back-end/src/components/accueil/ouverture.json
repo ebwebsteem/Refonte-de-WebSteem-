@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_accueil_ouvertures",
+  "info": {
+    "displayName": "Ouverture"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "texteLien": {
+      "type": "string"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "ecrans": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "recitTitre": {
+      "type": "string"
+    },
+    "recitTexte": {
+      "type": "text"
+    },
+    "recitLien": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

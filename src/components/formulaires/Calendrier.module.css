@@ -88,3 +88,18 @@
   background: var(--bleu);
   color: var(--blanc);
 }
+
+/* Sous le calendrier, dans la même boîte */
+.dessous h2 {
+  margin: 1.75rem 0 0;
+  font-size: 1.6875rem;
+}
+
+.dessous .heures {
+  grid-template-columns: repeat(auto-fit, minmax(6.875rem, 1fr));
+}
+
+.dessous .heures button {
+  padding: 0 0.75rem;
+  text-align: center;
+}

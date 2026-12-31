@@ -1,20 +1,22 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
+import { controleAdresses } from './pages';
+import { routeReponse } from './reponse';
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  /** Avant l'initialisation de Strapi : ajustements de ses propres types de contenu. */
+  register({ strapi }: { strapi: Core.Strapi }) {
+    // Le site n'a pas de comptes visiteurs : « User » n'a rien à faire parmi les contenus…
+    const visiteurs = strapi.contentType('plugin::users-permissions.user');
+    visiteurs.pluginOptions = {
+      ...visiteurs.pluginOptions,
+      'content-manager': { visible: false },
+    };
+    // … et personne ne peut s'inscrire ni se connecter par l'API. Pour rouvrir : voir README.md
+    Object.assign(strapi.plugin('users-permissions').routes, { 'content-api': { type: 'content-api', routes: [] } });
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+    controleAdresses(strapi);
+    routeReponse(strapi);
+  },
+
+  bootstrap() {},
 };

@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "pied_de_page",
+  "info": {
+    "singularName": "pied-de-page",
+    "pluralName": "pieds-de-page",
+    "displayName": "Pied de page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "presentation": {
+      "type": "text"
+    },
+    "question": {
+      "type": "text"
+    },
+    "texteContact": {
+      "type": "string"
+    },
+    "coordonneesTitre": {
+      "type": "string"
+    },
+    "coordonneesTexte": {
+      "type": "text"
+    },
+    "reseauxTitre": {
+      "type": "string"
+    },
+    "partenaires": {
+      "type": "component",
+      "component": "pied.groupe",
+      "repeatable": true
+    }
+  }
+}

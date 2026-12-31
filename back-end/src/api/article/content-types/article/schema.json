@@ -4,7 +4,7 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Article"
+    "displayName": "Blog : articles"
   },
   "options": {
     "draftAndPublish": true
@@ -40,7 +40,7 @@
       "type": "component",
       "component": "shared.seo",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "categorie": {
       "type": "relation",

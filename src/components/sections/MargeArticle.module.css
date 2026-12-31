@@ -1,0 +1,78 @@
+.marge {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  /* En face de l'image, sous la ligne du chemin */
+  padding-top: 2.75rem;
+}
+
+.marge ul {
+  margin-top: 0.625rem;
+}
+
+.marge li {
+  border-top: 1px solid var(--filet);
+}
+
+.marge li a {
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.marge li a:hover {
+  color: var(--bleu);
+  text-decoration: underline;
+}
+
+.marge a[aria-current] {
+  color: var(--bleu);
+  font-weight: 600;
+}
+
+/* Le reste de la hauteur de l'article : le sommaire y descend, et s'arrête avec lui */
+.suivi {
+  flex: 1;
+}
+
+.sommaire {
+  --haut: calc(var(--tete) + 1.875rem);
+  position: sticky;
+  top: var(--haut);
+  /* Un long sommaire défile dans l'écran au lieu d'en sortir */
+  max-height: calc(100svh - var(--haut) - 1.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Place du contour au clavier, que le défilement couperait */
+  margin-inline: -0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  /*
+   * Un dégradé montre qu'il reste des lignes, en haut ou en bas. Les deux
+   * premiers fonds défilent avec la liste et le cachent quand elle est au bout.
+   */
+  background:
+    linear-gradient(var(--blanc) 40%, transparent) top / 100% 3rem local,
+    linear-gradient(transparent, var(--blanc) 60%) bottom / 100% 3rem local,
+    linear-gradient(var(--filet), transparent) top / 100% 0.75rem,
+    linear-gradient(transparent, var(--filet)) bottom / 100% 0.75rem;
+  background-repeat: no-repeat;
+}
+
+/* Sous l'article, côte à côte tant qu'il y a la place */
+@media (max-width: 1000px) {
+  .marge {
+    flex-flow: row wrap;
+    gap: 40px;
+    padding-top: 0;
+  }
+
+  .marge > * {
+    flex: 1 1 260px;
+  }
+
+  .marge > .suivi {
+    display: none;
+  }
+}

@@ -12,63 +12,104 @@ import { Page } from "@/components/structure/Page";
 import { Lien } from "@/components/ui/Lien";
 import { LienExterne } from "@/components/ui/LienExterne";
 import { Vignette } from "@/components/video/Vignette";
-import { accueil, paroles } from "@/content/accueil";
-import { equipe, membres, partenaires } from "@/content/equipe";
-import { services } from "@/content/services";
-import { site } from "@/content/site";
-import { video } from "@/content/video";
-import { getDerniersArticles } from "@/lib/articles";
+import { liensAccueil } from "@/content/accueil";
+import { rendezVous } from "@/content/navigation";
 import { agence as donneesAgence, filmEmmanuel, siteWeb } from "@/lib/donnees-structurees";
 import { metadonnees } from "@/lib/seo";
+import { lisAccueil } from "@/lib/strapi/accueil";
+import { lisDerniersArticles } from "@/lib/strapi/articles";
+import { lisAvis } from "@/lib/strapi/clients";
+import { lisEquipe, membres } from "@/lib/strapi/equipe";
+import { lisLiensOuverts } from "@/lib/strapi/ouverture";
+import { lisPied } from "@/lib/strapi/pied";
+import { lisProjets, resumeProjet } from "@/lib/strapi/projets";
+import { lisReglages } from "@/lib/strapi/reglages";
+import { lisServices } from "@/lib/strapi/services";
+import type { Equipe, Membre, Service } from "@/types/contenus";
 
-export const generateMetadata = () =>
-  metadonnees({ adresse: "/", titre: site.titre, description: site.description });
+export async function generateMetadata() {
+  const [{ titre, description }, { seo }] = await Promise.all([lisReglages(), lisAccueil()]);
+  return metadonnees({ adresse: "/", titre, description, seo });
+}
 
 /** Les noms à la suite. Au-delà de cinq personnes, les quatre premiers puis « et 3 autres ». */
-function noms(ids: string[]): string {
-  const tous = membres(ids).map(({ nom }) => nom);
+function noms(gens: Membre[]): string {
+  const tous = gens.map(({ nom }) => nom);
   if (tous.length <= 5) return tous.join(", ");
   return `${tous.slice(0, 4).join(", ")} et ${tous.length - 4} autres`;
 }
 
 /** Seuls les champs affichés partent vers le navigateur. */
-const servicesEpingles: ServiceEpingle[] = services.map((s) => ({
-  id: s.id,
-  nomCourt: s.nomCourt,
-  titre: s.titre,
-  intro: s.intro,
-  points: s.points,
-  avec: noms(s.equipe),
-}));
+function epingle({ id, nomCourt, titre, intro, points, equipe }: Service, tous: Equipe): ServiceEpingle {
+  return { id, nomCourt, titre, intro, points, avec: noms(membres(tous, equipe)) };
+}
 
 export default async function PageAccueil() {
-  const articles = await getDerniersArticles(3);
-  const { agence, partenaires: autour, ...apercu } = accueil.equipe;
-  const { site: siteOffre, lien, ...capCroissance } = accueil.capCroissance;
+  const [accueil, reglages, pied, gens, services, projets, avis, articles, ouvert] = await Promise.all([
+    lisAccueil(),
+    lisReglages(),
+    lisPied(),
+    lisEquipe(),
+    lisServices(),
+    lisProjets(),
+    lisAvis(),
+    lisDerniersArticles(3),
+    lisLiensOuverts(),
+  ]);
+  const { ouverture, equipe, capCroissance, blog, fin } = accueil;
+  const { recit } = ouverture;
+  const { video, telephone } = reglages;
 
   return (
-    <Page donnees={[siteWeb, donneesAgence(), filmEmmanuel()]}>
+    <Page donnees={[siteWeb, donneesAgence(reglages, pied), ...filmEmmanuel(video)]}>
       <Parcours>
-        <Ouverture {...accueil.ouverture} />
-        <BandeLogos logos={accueil.logos} />
-        <ServicesEpingles {...accueil.services} services={servicesEpingles} />
-        <ChoixProjets {...accueil.projets} />
-        <ApercuEquipe
-          {...apercu}
-          groupes={[
-            { nom: agence, gens: equipe, colonnes: "trois" },
-            { nom: autour, gens: partenaires, colonnes: "huit" },
-          ]}
+        <Ouverture
+          titre={ouverture.titre || reglages.titre}
+          intro={ouverture.intro}
+          action={ouvert(rendezVous)}
+          lien={ouvert({ texte: ouverture.lien, href: "/portfolio" })}
+          photo={ouverture.photo}
+          ecrans={ouverture.ecrans}
+          recit={{ ...recit, action: ouvert({ texte: recit.lien, href: "/services" }) }}
         />
-        <Paroles {...paroles} />
-        <Appel ton="bleu" {...capCroissance}>
-          <LienExterne bouton {...siteOffre} />
-          <Lien href={lien.href}>{lien.texte}</Lien>
-        </Appel>
-        <DerniersArticles {...accueil.blog} articles={articles} />
-        <OnEnParle {...accueil.final} />
+        <BandeLogos logos={accueil.logos} />
+        <ServicesEpingles
+          titre={accueil.services.titre}
+          services={services.map((service) => epingle(service, gens))}
+        />
+        <ChoixProjets
+          titre={accueil.projets.titre}
+          choix={accueil.projets.choix.map(resumeProjet)}
+          action={ouvert(liensAccueil.projets(projets.length))}
+        />
+        <ApercuEquipe
+          titre={equipe.titre}
+          groupes={[
+            { nom: equipe.agence, gens: gens.agence, colonnes: "trois" },
+            { nom: equipe.partenaires, gens: gens.partenaires, colonnes: "huit" },
+          ]}
+          lien={ouvert({ texte: equipe.lien, href: "/equipe" })}
+        />
+        <Paroles
+          titre={accueil.avis.titre}
+          photo={accueil.avis.photo}
+          avis={avis.slice(0, 4)}
+          lien={ouvert(liensAccueil.avis(avis.length))}
+        />
+        {capCroissance && (
+          <Appel ton="bleu" titre={capCroissance.titre} texte={capCroissance.texte}>
+            {capCroissance.offre.site && <LienExterne bouton {...capCroissance.offre.site} />}
+            {capCroissance.lien && <Lien href={`/offres/${capCroissance.offre.id}`}>{capCroissance.lien}</Lien>}
+          </Appel>
+        )}
+        <DerniersArticles
+          titre={blog.titre}
+          articles={articles}
+          lien={ouvert({ texte: blog.lien, href: "/blog" })}
+        />
+        <OnEnParle titre={fin.titre} texte={fin.texte} action={ouvert(rendezVous)} telephone={telephone} />
       </Parcours>
-      <Vignette titre={video.titre} {...video.vignette} />
+      {video && <Vignette film={video} />}
     </Page>
   );
 }

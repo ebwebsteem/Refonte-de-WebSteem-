@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_accueil_cap_croissances",
+  "info": {
+    "displayName": "Cap Croissance"
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text"
+    },
+    "offre": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::offre.offre"
+    },
+    "texteLien": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

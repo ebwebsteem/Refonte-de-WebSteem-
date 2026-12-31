@@ -1,7 +1,10 @@
 import { membres } from "../equipe";
-import { site } from "../site";
 
-/** Les trois questions à choix du formulaire, dans l'ordre des étapes. */
+/**
+ * Les trois questions à choix du formulaire, dans l'ordre des étapes. Strapi
+ * n'accepte que ces réponses : une réponse changée ici se change aussi dans
+ * back-end/src/api/demande/content-types/demande/schema.json.
+ */
 export const questionsContact = [
   {
     nom: "besoin",
@@ -41,10 +44,5 @@ export const pageContact = {
   formulaire: {
     questions: questionsContact,
     adresse: "Où peut-on vous répondre ?",
-    /** L'envoi par e-mail n'est pas branché : on ne laisse jamais croire que la demande est partie */
-    fin: {
-      titre: "Votre demande n’est pas partie.",
-      texte: `L’envoi en ligne n’est pas encore ouvert. Appelez le ${site.telephone.texte} ou écrivez à ${site.email}.`,
-    },
   },
 };

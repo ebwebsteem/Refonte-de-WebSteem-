@@ -1,0 +1,133 @@
+{
+  "kind": "collectionType",
+  "collectionName": "demandes",
+  "info": {
+    "singularName": "demande",
+    "pluralName": "demandes",
+    "displayName": "Demandes reçues"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "config": {
+    "settings": {
+      "searchable": true,
+      "filterable": true,
+      "bulkable": true,
+      "pageSize": 10,
+      "mainField": "nom",
+      "defaultSortBy": "createdAt",
+      "defaultSortOrder": "DESC"
+    },
+    "attributes": {
+      "cle": { "hidden": true }
+    },
+    "metadatas": {
+      "origine": { "edit": { "editable": false } },
+      "jour": { "edit": { "editable": false } },
+      "heure": { "edit": { "editable": false } },
+      "prenom": { "edit": { "editable": false } },
+      "nom": { "edit": { "editable": false } },
+      "email": { "edit": { "editable": false } },
+      "telephone": { "edit": { "editable": false } },
+      "entreprise": { "edit": { "editable": false } },
+      "fonction": { "edit": { "editable": false } },
+      "besoin": { "edit": { "editable": false } },
+      "budget": { "edit": { "editable": false } },
+      "delai": { "edit": { "editable": false } },
+      "message": { "edit": { "editable": false } },
+      "reponseEnvoyeeLe": { "edit": { "editable": false } }
+    },
+    "layouts": {
+      "list": ["createdAt", "nom", "origine", "besoin", "jour", "statut"],
+      "edit": [
+        [{ "name": "statut", "size": 6 }, { "name": "origine", "size": 6 }],
+        [{ "name": "jour", "size": 6 }, { "name": "heure", "size": 6 }],
+        [{ "name": "prenom", "size": 6 }, { "name": "nom", "size": 6 }],
+        [{ "name": "email", "size": 6 }, { "name": "telephone", "size": 6 }],
+        [{ "name": "entreprise", "size": 6 }, { "name": "fonction", "size": 6 }],
+        [{ "name": "besoin", "size": 4 }, { "name": "budget", "size": 4 }, { "name": "delai", "size": 4 }],
+        [{ "name": "message", "size": 12 }],
+        [{ "name": "reponse", "size": 12 }],
+        [{ "name": "reponseEnvoyeeLe", "size": 6 }],
+        [{ "name": "notes", "size": 12 }]
+      ]
+    }
+  },
+  "attributes": {
+    "statut": {
+      "type": "enumeration",
+      "enum": ["À traiter", "En cours", "Terminée"],
+      "default": "À traiter",
+      "required": true
+    },
+    "origine": {
+      "type": "enumeration",
+      "enum": ["Contact", "Rendez-vous"],
+      "required": true
+    },
+    "jour": {
+      "type": "date"
+    },
+    "heure": {
+      "type": "string"
+    },
+    "prenom": {
+      "type": "string",
+      "required": true
+    },
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "telephone": {
+      "type": "string"
+    },
+    "entreprise": {
+      "type": "string"
+    },
+    "fonction": {
+      "type": "string"
+    },
+    "besoin": {
+      "type": "enumeration",
+      "enum": [
+        "Un nouveau site",
+        "Une refonte",
+        "De la maintenance",
+        "Plus de visibilité (SEO, publicité)",
+        "Une application mobile",
+        "Je ne sais pas encore"
+      ]
+    },
+    "budget": {
+      "type": "enumeration",
+      "enum": ["Oui, déjà fixé", "Une idée approximative", "Pas encore", "J’ai besoin d’un conseil"]
+    },
+    "delai": {
+      "type": "enumeration",
+      "enum": ["Dès que possible", "Dans les 3 mois", "Dans l’année", "Rien ne presse"]
+    },
+    "message": {
+      "type": "text"
+    },
+    "reponse": {
+      "type": "text"
+    },
+    "reponseEnvoyeeLe": {
+      "type": "datetime"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "cle": {
+      "type": "string",
+      "private": true
+    }
+  }
+}
