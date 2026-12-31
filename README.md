@@ -165,6 +165,16 @@ Le coller dans `.env.local`, à la racine du projet, après `STRAPI_DEMANDES_TOK
 - **La base contient maintenant des données personnelles.** Ne jamais la partager, ni la copier dans ce dépôt, qui est public. Les sauvegardes sont concernées aussi.
 - **Une fois le site en ligne, ne plus jamais lancer `strapi import` sur le serveur** : cette commande vide la base avant de la remplir, et effacerait les demandes reçues. `npm run import:contenus` ne touche pas aux demandes.
 
+## Les comptes de visiteurs
+
+Le site n'en a pas. Strapi est livré avec une inscription, une connexion et un « mot de passe oublié » ouverts à tous par l'API : ils sont fermés dans `back-end/src/index.ts`. Les comptes de l'administration et les jetons d'API n'ont rien à voir avec eux.
+
+Pour les rouvrir, si l'espace client en a besoin un jour :
+
+1. Dans `back-end/src/index.ts`, retirer la ligne `Object.assign(strapi.plugin('users-permissions').routes, …)`, et celles qui cachent « User » pour voir les comptes parmi les contenus. Redémarrer Strapi.
+2. Dans Paramètres → Users & Permissions Plugin → Paramètres avancés, choisir si n'importe qui peut s'inscrire : c'est permis au départ.
+3. Au même endroit, dans Rôles, ne cocher que les actions nécessaires.
+
 ## S'y retrouver
 
 | Dossier | Contenu |
