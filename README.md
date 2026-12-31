@@ -8,7 +8,7 @@ Le nouveau site de l'agence WebSteem et son back-office.
 
 ## Où en est le projet
 
-Au 30 décembre 2026.
+Au 31 décembre 2026.
 
 **Fait**
 
@@ -66,7 +66,7 @@ npm run develop            # http://localhost:1337/admin
 ```
 
 - Strapi doit être **arrêté** pendant les imports.
-- `import:contenus` peut être relancé : il n'écrase jamais une fiche existante.
+- `import:contenus` peut être relancé, et doit l'être après une mise à jour du code. Il n'écrase jamais une fiche existante. Il remplit une seule fois les champs ajoutés depuis (profil LinkedIn, présentation), et seulement s'ils sont vides. Une disposition de formulaire changée à la main est gardée.
 - `import:wordpress` **remplace** les articles déjà importés. Ne pas le relancer après les avoir modifiés dans Strapi.
 - Au premier démarrage, Strapi demande de créer un compte. Il reste sur l'ordinateur.
 - Pour l'interface en français : son profil, puis « Interface language ».
@@ -80,6 +80,14 @@ npm run develop            # http://localhost:1337/admin
 
 ## Du back-office au site
 
+| Pour… | Ouvrir, dans le gestionnaire de contenu |
+|---|---|
+| Écrire un article | « Blog : articles », puis « Créer une entrée » |
+| Changer le titre ou l'introduction d'une page | « Pages : titres et introductions », ou la page elle-même dans les pages uniques |
+| Changer les mentions légales, les CGV ou la FAQ | « Pages : pages légales », « Pages : questions fréquentes » |
+| Ajouter une personne, son profil LinkedIn ou sa présentation | « Membres de l'équipe » |
+| Rediriger une ancienne adresse | « Technique : redirections » |
+
 - **Publier** suffit. Le changement est prêt en une minute environ, sans reconstruire. Le premier visiteur qui passe ensuite voit encore l'ancienne version, le suivant voit la nouvelle.
 - **Dépublier ou supprimer** une fiche la retire partout : sa page, les listes, le plan du site et `sitemap.xml`.
 - **Un champ vide** masque ce qu'il devait afficher.
@@ -89,6 +97,8 @@ npm run develop            # http://localhost:1337/admin
   - Un projet, un service, une offre, un article ou une personne dont le nom est à fournir ne s'affiche pas.
   - Dès que la mention est remplacée par un vrai texte et la fiche publiée, il s'affiche.
 - **Un passage à vérifier** : écrire `[À CONFIRMER]` ou `[À COMPLÉTER]` à côté, avec une précision si besoin. Seuls les crochets et leur contenu sont masqués, le texte autour reste. Une ligne qui ne contient que la mention disparaît, avec son titre s'il ne reste rien dessous.
+- **LinkedIn** : sur la page Équipe, la carte d'une personne mène à son profil. Seules les adresses `https://` de linkedin.com sont acceptées. Champ vide : ni logo, ni lien.
+- **Titres et introductions** : une fiche par page existante. Strapi refuse une adresse inconnue ou déjà prise.
 - **Redirections** : une page en ligne passe toujours avant une redirection.
 - **Strapi éteint** : le site garde sa dernière bonne version. Un build fait à ce moment-là prend les contenus de `src/content/`.
 
@@ -99,6 +109,7 @@ Restent dans le code : les menus, l'espace client, la page 404, les décors de f
 1. Le type que renvoie Strapi va dans `src/types/strapi.ts`, celui du site dans `src/types/contenus.ts`.
 2. La lecture va dans `src/lib/strapi/`, avec `lisFiches` ou `lisUnique` : ces fonctions gèrent le cache et les pannes.
 3. Pour un nouveau dossier de page, compléter la liste de `src/proxy.ts`.
+4. Pour une page dont les textes vont dans « Pages : titres et introductions », ajouter son adresse dans `back-end/src/pages.ts`.
 
 ## S'y retrouver
 
