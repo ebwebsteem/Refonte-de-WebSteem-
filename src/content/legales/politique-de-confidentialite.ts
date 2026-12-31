@@ -10,11 +10,11 @@ WebSteem, SARL dont le siège est au 115 cours de la Libération et du Général
 
 ## Les données que nous recueillons
 
-Uniquement celles que vous nous donnez dans le formulaire de contact :
+Uniquement celles que vous nous donnez dans le formulaire de contact ou en proposant un rendez-vous :
 
 - votre prénom, votre nom et votre adresse e-mail ;
-- si vous le souhaitez, votre entreprise ou association et votre fonction ;
-- votre besoin, votre budget, votre délai et votre message.
+- si vous le souhaitez, votre téléphone, votre entreprise ou association et votre fonction ;
+- votre besoin, votre budget, votre délai, votre message et le créneau que vous proposez.
 
 Les champs marqués d’un astérisque sont nécessaires pour vous répondre. Comme pour tout site, notre hébergeur garde aussi des journaux techniques (adresse IP, date, page demandée) pour la sécurité.
 
@@ -24,7 +24,7 @@ Les champs marqués d’un astérisque sont nécessaires pour vous répondre. Co
 
 ## Qui peut les lire
 
-L’équipe WebSteem et, si votre projet le demande, le partenaire concerné. Le site est hébergé en France par o2switch. Nous suivons les demandes dans Axonaut, notre logiciel de gestion. [À CONFIRMER : la messagerie qui reçoit les demandes]
+L’équipe WebSteem et, si votre projet le demande, le partenaire concerné. Vos demandes sont enregistrées dans le back-office du site, hébergé en France par o2switch. Nous suivons les demandes dans Axonaut, notre logiciel de gestion. [À CONFIRMER : la messagerie qui reçoit les demandes]
 
 ## Combien de temps nous les gardons
 
