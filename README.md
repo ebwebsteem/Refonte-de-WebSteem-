@@ -20,13 +20,14 @@ Au 31 décembre 2026.
 - Le site branché sur Strapi : textes, images, référencement et redirections
 - La page article du blog : catégories, sommaire qui suit la lecture, partage, auteur, articles du même thème
 - Les profils LinkedIn sur la page Équipe
+- Dans Strapi, le coin « Demandes reçues » : suivre une demande et y répondre par e-mail
 
 **À faire**
 
 - [ ] Envoi du formulaire de contact
 - [ ] Prise de rendez-vous : les créneaux affichés sont des exemples
 - [ ] Espace client : contenu à définir
-- [ ] Envoi des e-mails de Strapi (mot de passe oublié)
+- [ ] Régler les e-mails de Strapi sur le serveur (voir « Les demandes reçues »)
 - [ ] Pilote `mysql2` pour MariaDB (PR #12)
 - [ ] Préproduction, puis mise en ligne
 - [ ] Remplacer les photos trop petites et compléter les mentions `[À FOURNIR]`, que le site n'affiche pas
@@ -113,6 +114,43 @@ Restent dans le code : les menus, l'espace client, la page 404, les décors de f
 2. La lecture va dans `src/lib/strapi/`, avec `lisFiches` ou `lisUnique` : ces fonctions gèrent le cache et les pannes.
 3. Pour un nouveau dossier de page, compléter la liste de `src/proxy.ts`.
 4. Pour une page dont les textes vont dans « Pages : titres et introductions », ajouter son adresse dans `back-end/src/pages.ts`.
+
+## Les demandes reçues
+
+Dans Strapi, « Demandes reçues » garde chaque demande de contact et de rendez-vous, la plus récente en premier. « Filtres » permet de n'afficher que celles « À traiter ».
+
+- **Ce que le visiteur a rempli** ne se modifie pas.
+- **Votre réponse**, puis « Envoyer la réponse » : le texte est enregistré, puis part par e-mail au visiteur. La demande passe de « À traiter » à « En cours ». « Terminée » se choisit à la main.
+- **Si l'envoi échoue**, un message le dit, le texte est gardé et le statut ne change pas.
+- **Si le visiteur répond à son tour**, son message arrive dans la messagerie, pas dans Strapi.
+- **Notes internes** : jamais envoyées au visiteur.
+
+### Le jeton des demandes
+
+Pour enregistrer une demande, le site a besoin d'un second jeton. Il ne peut rien lire.
+
+Dans Strapi : Paramètres → Jetons d'API → Ajouter une entrée, de type **Personnalisé** et de durée **Illimitée** (un jeton expiré bloquerait les demandes). Dans « Demande », cocher seulement `cree` et `ajouteCreneau`. Aucun autre type de jeton n'est accepté.
+
+### Les e-mails
+
+À remplir dans `back-end/.env`, puis redémarrer Strapi. L'hébergeur de la messagerie donne ces valeurs.
+
+| Variable | Contenu |
+|---|---|
+| `SMTP_HOST` | Le serveur d'envoi |
+| `SMTP_PORT` | 465 (par défaut) ou 587 |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | L'identifiant et le mot de passe de la boîte qui envoie |
+| `SMTP_FROM` | L'adresse d'expédition |
+| `DEMANDES_EMAIL` | L'adresse qui reçoit les demandes, et les réponses des visiteurs |
+
+- L'agence reçoit un e-mail à chaque demande, et un autre si le visiteur propose ensuite un créneau. « Répondre » écrit directement au visiteur.
+- Sans ces réglages, ou si la messagerie est en panne, la demande est quand même enregistrée. Seul un avertissement apparaît dans les journaux de Strapi.
+- Le mot de passe oublié de Strapi passe par la même messagerie.
+
+### Deux précautions
+
+- **La base contient maintenant des données personnelles.** Ne jamais la partager, ni la copier dans ce dépôt, qui est public. Les sauvegardes sont concernées aussi.
+- **Une fois le site en ligne, ne plus jamais lancer `strapi import` sur le serveur** : cette commande vide la base avant de la remplir, et effacerait les demandes reçues. `npm run import:contenus` ne touche pas aux demandes.
 
 ## S'y retrouver
 
