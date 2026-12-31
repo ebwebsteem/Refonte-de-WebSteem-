@@ -107,6 +107,32 @@ const LIBELLES = {
     ],
     seo: SEO,
   },
+  "api::demande.demande": {
+    createdAt: ["Reçue le"],
+    statut: [
+      "Statut",
+      "« À traiter » devient « En cours » quand votre réponse part. Mettez « Terminée » vous-même.",
+    ],
+    origine: ["Origine"],
+    jour: ["Créneau proposé"],
+    heure: ["Heure proposée"],
+    prenom: ["Prénom"],
+    nom: ["Nom"],
+    email: ["E-mail"],
+    telephone: ["Téléphone"],
+    entreprise: ["Entreprise"],
+    fonction: ["Fonction"],
+    besoin: ["Besoin"],
+    budget: ["Budget"],
+    delai: ["Délai"],
+    message: ["Message"],
+    reponse: [
+      "Votre réponse",
+      "Si le visiteur répond à son tour, son message arrive dans la messagerie, pas ici.",
+    ],
+    reponseEnvoyeeLe: ["Réponse envoyée le"],
+    notes: ["Notes internes", "Jamais envoyées au visiteur."],
+  },
   "api::redirection.redirection": {
     ancienneAdresse: [
       "Ancienne adresse",
