@@ -4,7 +4,7 @@
   "info": {
     "singularName": "redirection",
     "pluralName": "redirections",
-    "displayName": "Redirection"
+    "displayName": "Technique : redirections"
   },
   "options": {
     "draftAndPublish": true

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "page-legale",
     "pluralName": "pages-legales",
-    "displayName": "Page légale"
+    "displayName": "Pages : pages légales"
   },
   "options": {
     "draftAndPublish": true

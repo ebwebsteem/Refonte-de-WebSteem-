@@ -483,7 +483,7 @@ export interface ApiAccueilAccueil extends Struct.SingleTypeSchema {
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
-    displayName: 'Article';
+    displayName: 'Blog : articles';
     pluralName: 'articles';
     singularName: 'article';
   };
@@ -522,7 +522,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
 export interface ApiAvisClientAvisClient extends Struct.CollectionTypeSchema {
   collectionName: 'avis_clients';
   info: {
-    displayName: 'Avis client';
+    displayName: 'Avis clients';
     pluralName: 'avis-clients';
     singularName: 'avis-client';
   };
@@ -555,7 +555,7 @@ export interface ApiAvisClientAvisClient extends Struct.CollectionTypeSchema {
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
-    displayName: 'Cat\u00E9gorie';
+    displayName: 'Blog : cat\u00E9gories';
     pluralName: 'categories';
     singularName: 'category';
   };
@@ -585,7 +585,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
 export interface ApiLogoClientLogoClient extends Struct.CollectionTypeSchema {
   collectionName: 'logo_clients';
   info: {
-    displayName: 'Logo client';
+    displayName: 'Logos clients';
     pluralName: 'logo-clients';
     singularName: 'logo-client';
   };
@@ -616,7 +616,7 @@ export interface ApiLogoClientLogoClient extends Struct.CollectionTypeSchema {
 export interface ApiOffreOffre extends Struct.CollectionTypeSchema {
   collectionName: 'offres';
   info: {
-    displayName: 'Offre';
+    displayName: 'Offres';
     pluralName: 'offres';
     singularName: 'offre';
   };
@@ -724,7 +724,7 @@ export interface ApiPageEquipePageEquipe extends Struct.SingleTypeSchema {
 export interface ApiPageLegalePageLegale extends Struct.CollectionTypeSchema {
   collectionName: 'pages_legales';
   info: {
-    displayName: 'Page l\u00E9gale';
+    displayName: 'Pages : pages l\u00E9gales';
     pluralName: 'pages-legales';
     singularName: 'page-legale';
   };
@@ -794,7 +794,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
     description: 'Titre, introduction et r\u00E9f\u00E9rencement des pages du site. Ajouter une fiche ne cr\u00E9e pas de page sur le site.';
-    displayName: 'Textes des pages';
+    displayName: 'Pages : titres et introductions';
     pluralName: 'pages';
     singularName: 'page';
   };
@@ -861,7 +861,7 @@ export interface ApiPiedDePagePiedDePage extends Struct.SingleTypeSchema {
 export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
   collectionName: 'prestations';
   info: {
-    displayName: 'Prestation';
+    displayName: 'Projets : prestations';
     pluralName: 'prestations';
     singularName: 'prestation';
   };
@@ -892,7 +892,7 @@ export interface ApiPrestationPrestation extends Struct.CollectionTypeSchema {
 export interface ApiProjetProjet extends Struct.CollectionTypeSchema {
   collectionName: 'projets';
   info: {
-    displayName: 'Projet';
+    displayName: 'Projets';
     pluralName: 'projets';
     singularName: 'projet';
   };
@@ -942,7 +942,7 @@ export interface ApiQuestionFrequenteQuestionFrequente
   extends Struct.CollectionTypeSchema {
   collectionName: 'questions_frequentes';
   info: {
-    displayName: 'Question fr\u00E9quente';
+    displayName: 'Pages : questions fr\u00E9quentes';
     pluralName: 'questions-frequentes';
     singularName: 'question-frequente';
   };
@@ -972,7 +972,7 @@ export interface ApiQuestionFrequenteQuestionFrequente
 export interface ApiRedirectionRedirection extends Struct.CollectionTypeSchema {
   collectionName: 'redirections';
   info: {
-    displayName: 'Redirection';
+    displayName: 'Technique : redirections';
     pluralName: 'redirections';
     singularName: 'redirection';
   };
@@ -1047,7 +1047,7 @@ export interface ApiReglagesReglages extends Struct.SingleTypeSchema {
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
-    displayName: 'Service';
+    displayName: 'Services';
     pluralName: 'services';
     singularName: 'service';
   };
@@ -1090,7 +1090,7 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
 export interface ApiTeamMemberTeamMember extends Struct.CollectionTypeSchema {
   collectionName: 'team_members';
   info: {
-    displayName: "Membre d'\u00E9quipe";
+    displayName: "Membres de l'\u00E9quipe";
     pluralName: 'team-members';
     singularName: 'team-member';
   };
@@ -1580,6 +1580,11 @@ export interface PluginUsersPermissionsUser
   options: {
     draftAndPublish: false;
     timestamps: true;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;

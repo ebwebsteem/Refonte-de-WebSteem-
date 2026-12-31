@@ -4,7 +4,7 @@
   "info": {
     "singularName": "team-member",
     "pluralName": "team-members",
-    "displayName": "Membre d'équipe"
+    "displayName": "Membres de l'équipe"
   },
   "options": {
     "draftAndPublish": true

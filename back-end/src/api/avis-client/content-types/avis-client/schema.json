@@ -4,7 +4,7 @@
   "info": {
     "singularName": "avis-client",
     "pluralName": "avis-clients",
-    "displayName": "Avis client"
+    "displayName": "Avis clients"
   },
   "options": {
     "draftAndPublish": true

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "page",
     "pluralName": "pages",
-    "displayName": "Textes des pages",
+    "displayName": "Pages : titres et introductions",
     "description": "Titre, introduction et référencement des pages du site. Ajouter une fiche ne crée pas de page sur le site."
   },
   "options": {

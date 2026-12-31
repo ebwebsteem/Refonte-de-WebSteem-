@@ -3,6 +3,8 @@
  *
  * Posés par import-contenus.js, une seule fois par champ : ce qui a été changé
  * à la main dans Strapi (« Configurer la vue ») n'est jamais remplacé.
+ * Pour changer une aide déjà posée : écrire la nouvelle ici, et ajouter
+ * l'ancienne à ANCIENNES_AIDES.
  *
  * Pour chaque type ou composant : champ → [libellé, aide]. Un bloc (composant)
  * n'a pas d'aide : Strapi ne l'affiche pas. Elle est sous les champs du bloc.
@@ -17,7 +19,7 @@ const ADRESSE_WEB = "Adresse complète, avec https://";
 const SEO = ["Référencement (facultatif)"];
 const SLUG = [
   "Fin de l’adresse de la page",
-  "Ne la changez pas sans raison : les liens existants vers cette page seraient cassés. Si vous la changez, ajoutez une Redirection de l’ancienne adresse vers la nouvelle.",
+  "Ne la changez pas sans raison : les liens existants vers cette page seraient cassés. Si vous la changez, ajoutez une fiche dans « Technique : redirections », de l’ancienne adresse vers la nouvelle.",
 ];
 const ADRESSE_PAGE = [
   "Adresse de la page",
@@ -209,7 +211,7 @@ const LIBELLES = {
     titre: ["Titre du site", "Celui de l’accueil dans Google. 60 caractères au plus."],
     description: ["Description du site", "Le texte sous le titre dans Google. 150 caractères au plus."],
     email: ["E-mail", "L’adresse affichée sur le site."],
-    telephone: ["Téléphone", "Comme il doit s’afficher : 06 78 28 19 27. Il est aussi écrit dans les Textes des pages (FAQ) et les mentions légales."],
+    telephone: ["Téléphone", "Comme il doit s’afficher : 06 78 28 19 27. Il est aussi écrit dans « Pages : titres et introductions » (FAQ) et dans les mentions légales."],
     bureaux: ["Adresses des bureaux"],
     tva: ["Numéro de TVA", "Transmis à Google. Il est aussi écrit dans les mentions légales."],
     anneeCreation: ["Année de création", "La première année du copyright."],
@@ -262,9 +264,9 @@ const LIBELLES = {
     recitTexte: ["Texte suivant", "Affiché sous ce deuxième titre."],
     recitLien: ["Texte du bouton suivant", "Le bouton vers les services."],
   },
-  "accueil.logos": { logos: ["Logos", "Choisis parmi les fiches Logo client, dans cet ordre."] },
+  "accueil.logos": { logos: ["Logos", "Choisis dans « Logos clients », dans cet ordre."] },
   "accueil.services": {
-    titre: ["Titre", "La liste vient des fiches Service. Si le titre contient un nombre, pensez à le changer avec elles."],
+    titre: ["Titre", "La liste vient de « Services ». Si le titre contient un nombre, pensez à le changer avec elles."],
   },
   "accueil.projets": {
     titre: ["Titre", "Au-dessus des projets."],
@@ -273,14 +275,14 @@ const LIBELLES = {
   "accueil.equipe": {
     titre: [
       "Titre",
-      "Les personnes viennent des fiches Membre d’équipe. Si le titre contient un nombre, pensez à le changer avec elles.",
+      "Les personnes viennent de « Membres de l’équipe ». Si le titre contient un nombre, pensez à le changer avec elles.",
     ],
     titreAgence: ["Titre de l’équipe", "Au-dessus des personnes de l’agence."],
     titrePartenaires: ["Titre des partenaires", "Au-dessus des partenaires."],
     texteLien: ["Texte du lien", "Le lien vers la page Équipe."],
   },
   "accueil.avis": {
-    titre: ["Titre", "Au-dessus des quatre premiers avis. Ils viennent des fiches Avis client."],
+    titre: ["Titre", "Au-dessus des quatre premiers avis. Ils viennent de « Avis clients »."],
     photo: ["Photo", "Affichée à côté des avis."],
   },
   "accueil.cap-croissance": {
@@ -343,6 +345,16 @@ const LIBELLES = {
   },
 };
 
+/** Aides posées par une version précédente de ce fichier : la nouvelle les remplace. */
+const ANCIENNES_AIDES = new Set([
+  "Ne la changez pas sans raison : les liens existants vers cette page seraient cassés. Si vous la changez, ajoutez une Redirection de l’ancienne adresse vers la nouvelle.",
+  "Comme il doit s’afficher : 06 78 28 19 27. Il est aussi écrit dans les Textes des pages (FAQ) et les mentions légales.",
+  "Choisis parmi les fiches Logo client, dans cet ordre.",
+  "La liste vient des fiches Service. Si le titre contient un nombre, pensez à le changer avec elles.",
+  "Les personnes viennent des fiches Membre d’équipe. Si le titre contient un nombre, pensez à le changer avec elles.",
+  "Au-dessus des quatre premiers avis. Ils viennent des fiches Avis client.",
+]);
+
 /**
  * Service existait avant son champ « nom ». Là où personne n'a changé la vue,
  * le nom passe en tête au lieu d'arriver tout en bas du formulaire.
@@ -388,8 +400,9 @@ module.exports = async function poserLibelles(strapi) {
 
     for (const [champ, [libelle, aide]] of Object.entries(champs)) {
       const cle = `${uid} ${champ}`;
-      if (poses.has(cle)) continue;
       const { edit, list } = vue.metadatas[champ];
+      if (aide && ANCIENNES_AIDES.has(edit.description)) edit.description = aide;
+      if (poses.has(cle)) continue;
       // Strapi met le nom du champ par défaut : un autre texte a été choisi à la main
       if (edit.label === champ) edit.label = libelle;
       if (list.label === champ) list.label = libelle;

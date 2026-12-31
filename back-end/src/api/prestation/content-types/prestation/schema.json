@@ -4,7 +4,7 @@
   "info": {
     "singularName": "prestation",
     "pluralName": "prestations",
-    "displayName": "Prestation"
+    "displayName": "Projets : prestations"
   },
   "options": {
     "draftAndPublish": true

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "question-frequente",
     "pluralName": "questions-frequentes",
-    "displayName": "Question fréquente"
+    "displayName": "Pages : questions fréquentes"
   },
   "options": {
     "draftAndPublish": true
