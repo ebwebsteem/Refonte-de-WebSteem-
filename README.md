@@ -43,7 +43,10 @@ npm install
 npm run dev     # travailler, sur http://localhost:3000
 npm run build   # construire
 npm run start   # lancer le site construit
+npm test        # vérifier les créneaux, les redirections et les mentions entre crochets
 ```
+
+`npm test` demande Node 22.18 ou plus récent.
 
 ### Le back-office
 
@@ -173,7 +176,7 @@ Le site n'en a pas. Strapi est livré avec une inscription, une connexion et un 
 Pour les rouvrir, si l'espace client en a besoin un jour :
 
 1. Dans `back-end/src/index.ts`, retirer la ligne `Object.assign(strapi.plugin('users-permissions').routes, …)`, et celles qui cachent « User » pour voir les comptes parmi les contenus. Redémarrer Strapi.
-2. Dans Paramètres → Users & Permissions Plugin → Paramètres avancés, choisir si n'importe qui peut s'inscrire : c'est permis au départ.
+2. Dans Paramètres → Users & Permissions plugin → Paramètres avancés, choisir si n'importe qui peut s'inscrire : c'est permis au départ.
 3. Au même endroit, dans Rôles, ne cocher que les actions nécessaires.
 
 ## S'y retrouver
@@ -186,6 +189,7 @@ Pour les rouvrir, si l'espace client en a besoin un jour :
 | `src/lib/strapi/` | La lecture de Strapi, et l'envoi des demandes : tout le site passe par là |
 | `src/lib/` | Les autres fonctions : référencement, plan du site, dates |
 | `src/proxy.ts` | Les redirections des anciennes adresses |
+| `src/tests/` | Les tests lancés par `npm test` |
 | `public/` | Les images et les logos |
 | `next.config.ts` | Les réglages du site, dont les en-têtes de sécurité envoyés avec chaque page |
 | `src/app/` : `favicon.ico`, `icon.svg`, `apple-icon.png` | Les icônes de l'onglet et de l'iPhone |
